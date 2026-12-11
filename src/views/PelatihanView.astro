@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PilihKota from '../components/PilihKota.astro';
+import DaftarJadwal from '../components/DaftarJadwal.astro';
+import KartuPerusahaan from '../components/KartuPerusahaan.astro';
+import Kosong from '../components/Kosong.astro';
+import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { denganLayanan, hariIniJakarta, jadwalMendatang } from '../lib/perusahaan';
+
+const path = '/pelatihan/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Pelatihan K3', path }];
+const penyelenggara = denganLayanan('pelatihan');
+const jadwal = jadwalMendatang(hariIniJakarta());
+const site = getSiteUrl();
+---
+<BaseLayout
+  title="Pelatihan K3: Jadwal dan Penyelenggara di Kota Besar | Pusat K3"
+  description="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan daftar penyelenggara, dengan tautan ke sumber setiap jadwal."
+  path={path}
+  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, 'Penyelenggara pelatihan K3', penyelenggara.map((p) => ({ nama: p.nama, path: `/perusahaan/${p.slug}/` })))]}
+>
+  <PageHeader crumbs={crumbs} title="Pelatihan K3" lead="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar." />
+  <section class="container-site pt-8" aria-labelledby="judul-kota">
+    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Per kota</h2>
+    <PilihKota />
+  </section>
+  <section id="jadwal" class="container-site py-8" aria-labelledby="judul-jadwal">
+    <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">Jadwal terdekat</h2>
+    <DaftarJadwal jadwal={jadwal} path={path} />
+  </section>
+  <section id="penyelenggara" class="container-site pb-14" aria-labelledby="judul-penyelenggara">
+    <h2 id="judul-penyelenggara" class="mb-3 text-xl font-extrabold">Penyelenggara pelatihan K3</h2>
+    {penyelenggara.length ? (
+      <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{penyelenggara.map((p) => <KartuPerusahaan p={p} />)}</ul>
+    ) : (
+      <Kosong apa="penyelenggara pelatihan K3" path={path} />
+    )}
+  </section>
+</BaseLayout>

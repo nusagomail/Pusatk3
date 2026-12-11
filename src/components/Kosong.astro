@@ -1,0 +1,15 @@
+---
+// Pesan saat daftar kosong, dengan ajakan mengusulkan data lewat WhatsApp.
+import { pesanKoreksi, waLink } from '../data/situs';
+import { getSiteUrl } from '../lib/site';
+interface Props { apa: string; path: string; cadangan?: boolean }
+const { apa, path, cadangan = false } = Astro.props;
+const url = new URL(path, getSiteUrl()).href;
+---
+<div class="rounded-[var(--radius-card)] border border-dashed border-border bg-surface p-5 text-sm" data-kosong={cadangan ? '' : undefined} hidden={cadangan}>
+  <p class="font-semibold">Belum ada {apa}.</p>
+  <p class="mt-1 text-muted">
+    Tahu perusahaan atau jadwal yang belum masuk?{" "}
+    <a href={waLink(pesanKoreksi(`Usul data: ${apa}`, url))} target="_blank" rel="noopener" class="tautan">Usulkan lewat WhatsApp</a>.
+  </p>
+</div>

@@ -1,0 +1,101 @@
+---
+// Beranda: desain gabungan A + C (pemilik, 2026-12-11). Hero hijau dengan dua pintu, garis rambu, lalu isi terang.
+// Netral: tidak ada perusahaan yang ditonjolkan; beranda hanya menampilkan jadwal per tanggal dan jumlah per kota.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PilihKota from '../components/PilihKota.astro';
+import DaftarJadwal from '../components/DaftarJadwal.astro';
+import { websiteJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { hariIniJakarta, jadwalMendatang, semuaPerusahaan } from '../lib/perusahaan';
+import { KATEGORI } from '../data/kategori';
+import { KOTA } from '../data/kota';
+import PostCard from '../components/PostCard.astro';
+import { semuaArtikel } from '../lib/blog';
+
+const semua = semuaPerusahaan();
+const jumlah = Object.fromEntries(KOTA.map((k) => [k.slug, semua.filter((p) => p.kota === k.slug).length]));
+const jadwal = jadwalMendatang(hariIniJakarta());
+const pintu = [
+  { href: '/pelatihan/', judul: 'Cari pelatihan K3', ket: 'Ahli K3 Umum, operator, juru ikat, dan lainnya', kelas: 'btn-kuning' },
+  { href: '/jasa/', judul: 'Cari jasa riksa uji & audit', ket: 'Pesawat angkat, bejana tekan, listrik, SMK3', kelas: 'bg-surface text-hijau-teks hover:bg-surface-2' },
+];
+const artikel = (await semuaArtikel()).slice(0, 3);
+---
+<BaseLayout
+  title="Pusat K3: Direktori Pelatihan dan Jasa K3"
+  description="Direktori K3 yang netral: cari pelatihan dan jasa K3 (riksa uji, audit SMK3, konsultan K3) di kota-kota besar Indonesia, dengan sumber setiap data."
+  path="/"
+  jsonld={[websiteJsonLd(getSiteUrl())]}
+>
+  <section class="bg-hijau text-di-hijau">
+    <div class="container-site pt-10 pb-8 sm:pt-16 sm:pb-12">
+      <h1 class="max-w-3xl text-[1.75rem] leading-tight font-extrabold sm:text-5xl">Cari pelatihan dan jasa K3 terdekat</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-di-hijau-2 sm:text-lg">
+        Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 (riksa uji, audit SMK3, dan konsultan
+        K3) di kota-kota besar Indonesia, dengan tautan ke sumber setiap data.
+      </p>
+      <div class="mt-7 grid gap-3 sm:max-w-3xl sm:grid-cols-2">
+        {pintu.map((p) => (
+          <a href={p.href} class:list={['flex items-center justify-between gap-3 rounded-xl p-4 font-bold transition-colors', p.kelas]}>
+            <span>
+              <span class="block text-base">{p.judul}</span>
+              <span class="mt-0.5 block text-xs font-medium opacity-85">{p.ket}</span>
+            </span>
+            <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="strip-rambu" aria-hidden="true"></div>
+
+  <section class="container-site py-8" aria-labelledby="judul-kota">
+    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Pilih kota</h2>
+    <PilihKota jumlah={jumlah} />
+  </section>
+
+  <section id="jadwal" class="container-site pb-10" aria-labelledby="judul-jadwal">
+    <div class="mb-3 flex items-baseline justify-between gap-3">
+      <h2 id="judul-jadwal" class="text-xs font-bold tracking-[0.14em] text-muted uppercase">Jadwal pelatihan terdekat</h2>
+      <a href="/pelatihan/" class="tautan text-sm">Semua jadwal</a>
+    </div>
+    <DaftarJadwal jadwal={jadwal} path="/" batas={6} />
+  </section>
+
+  <section class="container-site pb-10" aria-labelledby="judul-layanan">
+    <h2 id="judul-layanan" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Jenis layanan</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {KATEGORI.map((k) => (
+        <li>
+          <a href={k.slug === 'pelatihan' ? '/pelatihan/' : `/jasa/#${k.slug}`} class="block h-full rounded-[var(--radius-card)] border border-border bg-surface p-4 hover:border-hijau-teks">
+            <span class="block font-bold text-hijau-teks">{k.label}</span>
+            <span class="mt-1 block text-sm text-muted">{k.ringkas}</span>
+            <span class="mt-2 block text-xs font-semibold text-text">{semua.filter((p) => p.layanan.includes(k.slug)).length} perusahaan</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {artikel.length > 0 && (
+    <section class="container-site pb-10" aria-labelledby="judul-artikel">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="judul-artikel" class="text-2xl font-extrabold">Artikel K3</h2>
+        <a href="/blog/" class="tautan text-sm font-semibold">Semua artikel</a>
+      </div>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {artikel.map((a) => <li><PostCard post={a} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="container-site pb-14" aria-labelledby="judul-peraturan">
+    <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <h2 id="judul-peraturan" class="text-lg font-extrabold">Peraturan K3</h2>
+        <p class="mt-1 text-sm text-muted">UU Keselamatan Kerja, PP SMK3, Permenaker PJK3, dan K3 teknis, dengan status dan tautan ke JDIH.</p>
+      </div>
+      <a href="/peraturan/" class="btn btn-hijau mt-4 sm:mt-0">Lihat peraturan</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+// Label kuning bertulisan K3 dengan tepi garis rambu (bagian logo). Tanpa tepi untuk ukuran kecil.
+interface Props { class?: string; tepi?: boolean; idPola?: string }
+const { class: className = '', tepi = true, idPola = 'rambu-logo' } = Astro.props;
+---
+<svg class={className} viewBox="0 0 46 30" width="46" height="30" aria-hidden="true" focusable="false">
+  {tepi && (
+    <>
+      <defs>
+        <pattern id={idPola} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="4" height="8" fill="#1a1f1c" />
+          <rect x="4" width="4" height="8" fill="#ffc20e" />
+        </pattern>
+      </defs>
+      <rect width="46" height="30" rx="6" fill={`url(#${idPola})`} />
+    </>
+  )}
+  <rect x={tepi ? 3 : 0} y={tepi ? 3 : 0} width={tepi ? 40 : 46} height={tepi ? 24 : 30} rx={tepi ? 4 : 6} fill="#ffc20e" />
+  <path fill="#0b6b3a" d="M13.6 8.4h3.1v5.5l4.6-5.5h3.8l-5 5.7 5.3 7.5h-3.8l-3.6-5.3-1.3 1.5v3.8h-3.1z" />
+  <path fill="#0b6b3a" d="M30.6 8.2c2.7 0 4.4 1.3 4.4 3.3 0 1.3-.8 2.3-2 2.7 1.5.4 2.4 1.5 2.4 3 0 2.3-1.9 3.7-4.8 3.7-2.7 0-4.7-1.4-4.9-3.7h3c.2.9.9 1.4 1.9 1.4 1.1 0 1.8-.6 1.8-1.5s-.7-1.5-2-1.5h-1.3v-2.1h1.2c1.1 0 1.8-.5 1.8-1.4 0-.8-.6-1.3-1.5-1.3s-1.6.5-1.7 1.3h-2.9c.2-2.2 2-3.9 4.6-3.9z" />
+</svg>

@@ -1,0 +1,45 @@
+---
+import { MENU, pesanKoreksi, situs, waLink } from '../data/situs';
+import { getSiteUrl } from '../lib/site';
+import Logo from './Logo.astro';
+import WaIcon from './WaIcon.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const url = new URL(path, getSiteUrl()).href;
+const year = new Date().getFullYear();
+const heading = 'mb-4 text-xs font-bold uppercase tracking-[0.14em] text-di-hijau-2';
+---
+<footer class="bg-hijau mt-auto text-di-hijau">
+  <div class="strip-rambu" aria-hidden="true"></div>
+  <div class="container-site grid gap-10 pt-12 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="sm:col-span-2 lg:col-span-6">
+      <a href="/" class="inline-block text-di-hijau" aria-label="Pusat K3, ke beranda"><Logo idPola="rambu-footer" /></a>
+      <p class="mt-4 max-w-md text-sm leading-relaxed text-di-hijau-2">{situs.ringkas}</p>
+      <p class="mt-3 max-w-md text-sm leading-relaxed text-di-hijau-2">
+        Data diambil dari sumber publik dan ditautkan ke sumbernya. Pusat K3 tidak terafiliasi dengan perusahaan mana pun
+        di direktori ini.
+      </p>
+    </div>
+
+    <nav class="lg:col-span-3" aria-label="Halaman">
+      <h2 class={heading}>Halaman</h2>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="/" class="hover:underline">Beranda</a></li>
+        {MENU.map((m) => <li><a href={m.href} class="hover:underline">{m.label}</a></li>)}
+        <li><a href="/kebijakan-privasi/" class="hover:underline">Kebijakan Privasi</a></li>
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class={heading}>Koreksi data</h2>
+      <p class="text-sm leading-relaxed text-di-hijau-2">Ada data yang keliru, perusahaan yang belum masuk, atau ingin datanya dihapus?</p>
+      <a href={waLink(pesanKoreksi('Data di Pusat K3', url))} target="_blank" rel="noopener" class="btn btn-kuning mt-4">
+        <WaIcon /> Kirim lewat WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="container-site py-6 text-xs text-di-hijau-2">© {year} Pusat K3 ({situs.domain})</div>
+  </div>
+</footer>

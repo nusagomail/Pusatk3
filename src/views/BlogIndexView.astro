@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import { PER_HALAMAN, semuaArtikel, urlHalamanBlog } from '../lib/blog';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { page?: number }
+const { page = 1 } = Astro.props;
+const all = await semuaArtikel();
+const last = Math.max(1, Math.ceil(all.length / PER_HALAMAN));
+const posts = all.slice((page - 1) * PER_HALAMAN, page * PER_HALAMAN);
+const path = urlHalamanBlog(page);
+const crumbs = [
+  { name: 'Beranda', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  ...(page > 1 ? [{ name: `Halaman ${page}`, path }] : []),
+];
+---
+<BaseLayout
+  title={page > 1 ? `Artikel K3, Halaman ${page} | Pusat K3` : 'Artikel K3: PJK3, Riksa Uji, dan Pelatihan | Pusat K3'}
+  description={page > 1
+    ? `Artikel K3 dari Pusat K3, halaman ${page}: PJK3, riksa uji, pelatihan K3, dan peraturan K3 dengan bahasa sehari-hari.`
+    : 'Artikel K3 dengan bahasa sehari-hari: apa itu PJK3, bidang riksa uji, pelatihan K3, dan isi peraturan K3, lengkap dengan pasalnya.'}
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Artikel K3" lead="Artikel K3 dengan bahasa sehari-hari, ditulis dari teks peraturan dan selalu menyebut pasalnya." />
+  <div class="container-site py-10 sm:py-14">
+    {posts.length > 0 ? (
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => <li><PostCard post={p} headingLevel="h2" /></li>)}
+      </ul>
+    ) : (
+      <p class="text-muted">Belum ada artikel.</p>
+    )}
+    <div class="mt-10"><Pagination current={page} last={last} /></div>
+    <p class="mt-10 text-sm text-muted">Ikuti artikel baru lewat <a class="tautan" href="/rss.xml">RSS</a>.</p>
+  </div>
+</BaseLayout>

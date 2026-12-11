@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { pesanKoreksi, waLink } from '../data/situs';
+
+const path = '/tentang/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Tentang', path }];
+const url = new URL(path, getSiteUrl()).href;
+---
+<BaseLayout
+  title="Tentang Pusat K3: Direktori K3 yang Netral"
+  description="Pusat K3 adalah direktori K3 yang netral: perusahaan pelatihan, riksa uji, audit SMK3, dan konsultasi K3 dari sumber publik, dengan tautan sumber."
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Tentang Pusat K3" lead="Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 di kota-kota besar Indonesia." />
+  <section class="container-site py-12">
+    <div class="prose-k3">
+      <h2>Untuk siapa</h2>
+      <p>Untuk karyawan atau calon ahli K3 yang mencari pelatihan, dan untuk HRD atau HSE perusahaan yang mencari jasa riksa uji, audit SMK3, atau konsultan K3.</p>
+      <h2>Netral</h2>
+      <p>Pusat K3 tidak punya kaitan dengan perusahaan mana pun di direktori ini dan tidak menerima listing berbayar. Perusahaan diurutkan per abjad dan jadwal per tanggal. Pusat K3 tidak menjual pelatihan atau jasa; hubungi perusahaannya langsung.</p>
+      <h2>Dari mana datanya</h2>
+      <p>Data perusahaan dan jadwal diambil dari sumber publik, terutama situs web perusahaan itu sendiri. Setiap data ditautkan ke sumbernya dan diberi tanggal dicek. Jadwal bisa berubah sewaktu-waktu, jadi pastikan lagi ke penyelenggara sebelum mendaftar.</p>
+      <p>Pusat K3 tidak menyebut sebuah perusahaan "PJK3 resmi" atau "terakreditasi" kecuali ada sumber yang bisa ditunjukkan. Peraturan ditautkan ke sumber resminya.</p>
+      <h2>Koreksi dan hapus data</h2>
+      <p>Ada data yang keliru, perusahaan yang belum masuk, atau perusahaan Anda ingin datanya diubah atau dihapus? <a href={waLink(pesanKoreksi('Koreksi data', url))} target="_blank" rel="noopener">Kirim lewat WhatsApp</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

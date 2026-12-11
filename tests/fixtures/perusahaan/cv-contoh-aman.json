@@ -1,0 +1,9 @@
+{
+  "nama": "CV Contoh Aman",
+  "kota": "surabaya",
+  "wa": "+62 811 0000 0000",
+  "layanan": ["audit-smk3", "konsultasi"],
+  "jadwal": [],
+  "sumber": ["https://contoh-aman.example/profil/"],
+  "dicek": "2026-12-09"
+}

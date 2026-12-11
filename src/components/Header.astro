@@ -1,0 +1,62 @@
+---
+import { MENU } from '../data/situs';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const links = MENU.map((m) => ({ ...m, current: path.startsWith(m.href), exact: path === m.href }));
+---
+<header class="sticky top-0 z-40 border-b-4 border-kuning bg-surface">
+  <div class="container-site flex h-16 items-center justify-between gap-3">
+    <a href="/" class="-m-1 shrink-0 rounded-md p-1 text-hijau-teks" aria-label="Pusat K3, ke beranda">
+      <Logo idPola="rambu-header" />
+    </a>
+
+    <nav aria-label="Menu utama" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={l.exact ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3 py-2 text-[0.9375rem] font-semibold transition-colors',
+                l.current ? 'text-hijau-teks underline decoration-kuning decoration-[3px] underline-offset-[10px]' : 'text-muted hover:text-text',
+              ]}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle class="size-11" />
+      <details class="group lg:hidden">
+        <summary class="inline-flex h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-border px-3 font-semibold text-hijau-teks hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+          <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          <span>Menu</span>
+        </summary>
+        <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-surface shadow-xl shadow-black/10">
+          <nav aria-label="Menu utama" class="container-site py-3">
+            <ul class="divide-y divide-border">
+              {links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    aria-current={l.exact ? 'page' : undefined}
+                    class:list={['flex items-center justify-between py-3.5 text-base font-semibold', l.current ? 'text-hijau-teks' : 'text-text']}
+                  >
+                    <span>{l.label}</span>
+                    <svg class="size-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

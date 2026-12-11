@@ -1,0 +1,18 @@
+{
+  "nama": "PT Mitra Dinamis Yang Utama (Midiatama Academy)",
+  "kota": "jabodetabek",
+  "alamat": "Gedung Wisma Presisi, Lantai 1 No. 4, Jalan Taman Aries, Meruya Utara, Kembangan, Jakarta Barat 11620",
+  "telepon": "021-22545432",
+  "situs": "https://www.midiatama.co.id/",
+  "layanan": [
+    "pelatihan",
+    "konsultasi"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum"
+  ],
+  "sumber": [
+    "https://www.midiatama.co.id/jadwal?group_id=2&trainJenis=1"
+  ],
+  "dicek": "2026-12-11"
+}

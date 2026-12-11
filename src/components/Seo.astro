@@ -1,0 +1,36 @@
+---
+import { getSiteUrl, isIndexable } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, image = '/og-default.png', type = 'website', jsonld = [], noindex = false } = Astro.props;
+const site = getSiteUrl();
+const canonical = new URL(path, site).href;
+const ogImage = new URL(image, site).href;
+const robots = !isIndexable(site) || noindex;
+const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{robots && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Pusat K3" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{ld.map((j) => <script type="application/ld+json" set:html={j} />)}

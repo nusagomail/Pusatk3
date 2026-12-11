@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PilihKota from '../components/PilihKota.astro';
+import KartuPerusahaan from '../components/KartuPerusahaan.astro';
+import Kosong from '../components/Kosong.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { denganLayanan } from '../lib/perusahaan';
+import { KATEGORI } from '../data/kategori';
+
+const path = '/jasa/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Jasa K3', path }];
+const bagian = KATEGORI.filter((k) => k.slug !== 'pelatihan').map((k) => ({ ...k, daftar: denganLayanan(k.slug) }));
+---
+<BaseLayout
+  title="Jasa Riksa Uji K3, Audit SMK3, dan Konsultan K3 | Pusat K3"
+  description="Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia, diurutkan per abjad, dengan tautan ke sumber setiap data."
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Jasa riksa uji K3, audit SMK3, dan konsultan" lead="Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia. Hubungi perusahaannya langsung.">
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {bagian.map((b) => <li><a href={`#${b.slug}`} class="inline-flex min-h-10 items-center rounded-full bg-white/10 px-3.5 text-sm font-semibold text-di-hijau hover:bg-white/20">{b.label}</a></li>)}
+    </ul>
+  </PageHeader>
+  <section class="container-site pt-8" aria-labelledby="judul-kota">
+    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Per kota</h2>
+    <PilihKota />
+  </section>
+  {bagian.map((b) => (
+    <section id={b.slug} class="container-site scroll-mt-24 py-8" aria-labelledby={`judul-${b.slug}`}>
+      <h2 id={`judul-${b.slug}`} class="text-xl font-extrabold">{b.label}</h2>
+      <p class="mt-1 text-sm text-muted">{b.ringkas}</p>
+      <p class="mt-1 mb-4 text-xs text-muted">Dalam <a class="tautan" href="/peraturan/#permenaker-4-1995">{b.dasar.replace(' Pasal', ', Pasal')}</a> disebut “{b.istilahResmi}”.</p>
+      {b.daftar.length ? (
+        <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{b.daftar.map((p) => <KartuPerusahaan p={p} />)}</ul>
+      ) : (
+        <Kosong apa={`perusahaan ${b.label.toLowerCase().replace('smk3', 'SMK3').replace('k3', 'K3')}`} path={path} />
+      )}
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,331 @@
+@import 'tailwindcss';
+
+/* Plus Jakarta Sans (variable), self-hosted, Latin subset only. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallback to keep layout shift near zero while the web font loads. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 106%;
+  ascent-override: 96%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+ * Design tokens. Light values live here (Tailwind emits them on :root);
+ * dark values override them under [data-theme="dark"] below.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', ui-sans-serif,
+    system-ui, sans-serif;
+
+  --color-bg: #fafaf7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f4f0;
+  --color-text: #1a1f1c;
+  --color-muted: #56605a;
+  --color-border: #e3e6e1;
+  /* Hijau K3: latar hero, footer, tombol kedua. Tetap hijau di mode gelap. */
+  --color-hijau: #0b6b3a;
+  --color-hijau-gelap: #084d2a;
+  --color-di-hijau: #ffffff;
+  --color-di-hijau-2: #d7eadf;
+  /* Hijau untuk teks dan tautan di atas latar halaman (berubah di mode gelap). */
+  --color-hijau-teks: #0b6b3a;
+  --color-hijau-muda: #e8f3ec;
+  /* Kuning K3: tombol utama, garis header, garis rambu. */
+  --color-kuning: #ffc20e;
+  --color-kuning-hover: #ffd04a;
+  --color-di-kuning: #1a1f1c;
+  --color-rambu: #1a1f1c;
+  --color-focus: #0b6b3a;
+
+  --radius-card: 0.875rem;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0d1410;
+  --color-surface: #141d18;
+  --color-surface-2: #1b2620;
+  --color-text: #e6ede8;
+  --color-muted: #a5b3aa;
+  --color-border: #2a3830;
+  --color-hijau: #0b5c33;
+  --color-hijau-gelap: #08401f;
+  --color-hijau-teks: #7dd8a5;
+  --color-hijau-muda: #163324;
+  --color-focus: #ffc20e;
+}
+
+/* Tanpa JavaScript: ikuti setelan perangkat. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0d1410;
+    --color-surface: #141d18;
+    --color-surface-2: #1b2620;
+    --color-text: #e6ede8;
+    --color-muted: #a5b3aa;
+    --color-border: #2a3830;
+    --color-hijau: #0b5c33;
+    --color-hijau-gelap: #08401f;
+    --color-hijau-teks: #7dd8a5;
+    --color-hijau-muda: #163324;
+    --color-focus: #ffc20e;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-kuning);
+    color: var(--color-di-kuning);
+  }
+}
+
+@layer components {
+  /* Garis rambu kuning-hitam: pemisah hero dan isi. */
+  .strip-rambu {
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--color-kuning) 0 12px, var(--color-rambu) 12px 24px);
+  }
+
+  /* Latar hijau K3: fokus kuning agar kontras. */
+  .bg-hijau {
+    --color-focus: var(--color-kuning);
+  }
+
+  .container-site {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .tautan {
+    color: var(--color-hijau-teks);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.625rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .btn-kuning {
+    background-color: var(--color-kuning);
+    color: var(--color-di-kuning);
+  }
+
+  .btn-kuning:hover {
+    background-color: var(--color-kuning-hover);
+  }
+
+  .btn-hijau {
+    background-color: var(--color-hijau);
+    color: var(--color-di-hijau);
+  }
+
+  .btn-hijau:hover {
+    background-color: var(--color-hijau-gelap);
+  }
+
+  .btn-ghost {
+    border: 1.5px solid currentColor;
+    color: inherit;
+  }
+
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Theme toggle needs JS; hide it when the init script never ran. */
+  html:not([data-theme]) [data-theme-toggle] {
+    display: none;
+  }
+
+  [data-theme-toggle] .icon-sun,
+  [data-theme='dark'] [data-theme-toggle] .icon-moon {
+    display: none;
+  }
+
+  [data-theme='dark'] [data-theme-toggle] .icon-sun {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Long-form Markdown body (kebijakan, artikel). */
+  .prose-k3 {
+    max-width: 68ch;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  .prose-k3 > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose-k3 h2 {
+    margin-top: 2.25rem;
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .prose-k3 h3 {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .prose-k3 > :first-child {
+    margin-top: 0;
+  }
+
+  .prose-k3 p,
+  .prose-k3 li {
+    color: var(--color-muted);
+  }
+
+  .prose-k3 ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-k3 ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+
+  .prose-k3 li + li {
+    margin-top: 0.375rem;
+  }
+
+  .prose-k3 a {
+    color: var(--color-hijau-teks);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .prose-k3 strong {
+    color: var(--color-text);
+  }
+}

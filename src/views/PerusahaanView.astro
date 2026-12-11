@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DaftarJadwal from '../components/DaftarJadwal.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { breadcrumbJsonLd, perusahaanJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { hariIniJakarta, jadwalMendatang, type Perusahaan } from '../lib/perusahaan';
+import { tanggalPanjang } from '../lib/tanggal';
+import { pesanKoreksi, waLink } from '../data/situs';
+import { kategori } from '../data/kategori';
+import { kota } from '../data/kota';
+
+interface Props { p: Perusahaan }
+const { p } = Astro.props;
+const path = `/perusahaan/${p.slug}/`;
+const k = kota(p.kota)!;
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: k.nama, path: `/kota/${k.slug}/` }, { name: p.nama, path }];
+const layanan = p.layanan.map((l) => kategori(l)!.label);
+const jadwal = jadwalMendatang(hariIniJakarta(), [p]);
+const site = getSiteUrl();
+const url = new URL(path, site).href;
+const angka = (s: string) => s.replace(/[^\d+]/g, '');
+const waNomor = (s: string) => angka(s).replace(/^\+/, '').replace(/^0/, '62');
+const judul = `${p.nama}: ${layanan.join(', ')} di ${k.nama}`;
+const desk = `${p.nama} di ${k.nama}: ${layanan.join(', ').toLowerCase().replace(/k3/g, 'K3').replace('smk3', 'SMK3')}. Kontak, jadwal, dan sumber data di Pusat K3.`;
+---
+<BaseLayout
+  title={judul.length <= 75 ? judul : `${p.nama} | Pusat K3`.slice(0, 75)}
+  description={desk.length <= 160 ? desk : `${desk.slice(0, 157)}...`}
+  path={path}
+  jsonld={[breadcrumbJsonLd(site, crumbs), perusahaanJsonLd(site, { ...p, kotaNama: k.nama })]}
+>
+  <PageHeader crumbs={crumbs} title={p.nama} lead={`${layanan.join(' · ')}, ${k.nama}`} />
+  <div class="container-site grid gap-10 py-10 lg:grid-cols-3">
+    <section class="lg:col-span-2" aria-labelledby="judul-layanan">
+      <h2 id="judul-layanan" class="text-xl font-extrabold">Layanan</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {layanan.map((l) => <li class="rounded-md bg-surface-2 px-2.5 py-1 text-sm font-semibold">{l}</li>)}
+      </ul>
+      {p.pelatihan?.length ? (
+        <>
+          <h3 class="mt-6 font-bold">Pelatihan yang tercantum di sumber</h3>
+          <ul class="mt-2 list-disc pl-5 text-muted">{p.pelatihan.map((x) => <li>{x}</li>)}</ul>
+        </>
+      ) : null}
+      {p.klaim?.length ? (
+        <>
+          <h3 class="mt-6 font-bold">Keterangan resmi</h3>
+          <ul class="mt-2 space-y-1 text-sm">{p.klaim.map((c) => <li>{c.teks} (<a class="tautan" href={c.sumber} rel="noopener nofollow" target="_blank">sumber</a>)</li>)}</ul>
+        </>
+      ) : null}
+      {p.jadwal.length > 0 && (
+        <section id="jadwal" class="mt-10" aria-labelledby="judul-jadwal">
+          <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">Jadwal pelatihan</h2>
+          <DaftarJadwal jadwal={jadwal} path={path} tampilPerusahaan={false} />
+        </section>
+      )}
+    </section>
+
+    <aside class="space-y-6" aria-label="Kontak dan sumber">
+      <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5">
+        <h2 class="font-bold">Kontak</h2>
+        <p class="mt-1 text-xs text-muted">Hubungi perusahaan langsung. Pusat K3 tidak menerima pendaftaran.</p>
+        <dl class="mt-4 space-y-3 text-sm">
+          {p.alamat && <div><dt class="text-muted">Alamat</dt><dd>{p.alamat}</dd></div>}
+          {p.telepon && <div><dt class="text-muted">Telepon</dt><dd><a class="tautan tabular-nums" href={`tel:${angka(p.telepon)}`}>{p.telepon}</a></dd></div>}
+          {p.wa && <div><dt class="text-muted">WhatsApp</dt><dd><a class="tautan tabular-nums" href={`https://wa.me/${waNomor(p.wa)}`} target="_blank" rel="noopener nofollow">{p.wa}</a></dd></div>}
+          {p.situs && <div><dt class="text-muted">Situs web</dt><dd><a class="tautan break-all" href={p.situs} target="_blank" rel="noopener nofollow">{p.situs.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></dd></div>}
+        </dl>
+      </div>
+      <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5 text-sm">
+        <h2 class="font-bold">Sumber data</h2>
+        <ul class="mt-2 space-y-1">{p.sumber.map((s) => <li><a class="tautan break-all" href={s} target="_blank" rel="noopener nofollow">{s.replace(/^https:\/\//, '')}</a></li>)}</ul>
+        <p class="mt-3 text-muted">Dicek {tanggalPanjang(p.dicek)}.</p>
+        <a href={waLink(pesanKoreksi(`Data ${p.nama}`, url))} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> Koreksi atau hapus data</a>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

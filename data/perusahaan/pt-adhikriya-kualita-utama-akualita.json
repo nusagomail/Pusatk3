@@ -1,0 +1,19 @@
+{
+  "nama": "PT Adhikriya Kualita Utama (AKUALITA)",
+  "kota": "semarang",
+  "alamat": "Jl. Abdul Manan No. 25, Semarang. Kantor cabang di Cepu dan Jakarta.",
+  "telepon": "024-6710175",
+  "wa": "0812 2566 9188",
+  "situs": "https://akualita.com/",
+  "layanan": [
+    "pelatihan"
+  ],
+  "pelatihan": [
+    "Pelatihan dan sertifikasi Kemnaker",
+    "Pelatihan dan sertifikasi migas (Cepu)"
+  ],
+  "sumber": [
+    "https://akualita.com/training-sertifikasi-kemnaker-ri/"
+  ],
+  "dicek": "2026-12-11"
+}

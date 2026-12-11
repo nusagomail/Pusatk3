@@ -1,0 +1,11 @@
+---
+// Logo Pusat K3: kata "Pusat" (P kapital) diikuti label kuning K3 bertepi garis rambu.
+// Kata "Pusat" berupa teks dengan font situs; warnanya mengikuti currentColor (hijau di header, putih di footer).
+import LabelK3 from './LabelK3.astro';
+interface Props { class?: string; idPola?: string }
+const { class: className = '', idPola } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-1.5 font-extrabold tracking-tight', className]} role="img" aria-label="Pusat K3">
+  <span aria-hidden="true" class="text-[1.375rem] leading-none">Pusat</span>
+  <LabelK3 class="h-[1.6rem] w-auto" idPola={idPola} />
+</span>

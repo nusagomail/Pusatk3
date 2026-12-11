@@ -1,0 +1,24 @@
+---
+// Daftar jadwal + skrip penyembunyi jadwal lewat. `batas` membatasi jumlah kartu (beranda).
+import type { JadwalPerusahaan } from '../lib/perusahaan';
+import KartuJadwal from './KartuJadwal.astro';
+import Kosong from './Kosong.astro';
+
+interface Props { jadwal: JadwalPerusahaan[]; path: string; batas?: number; tampilPerusahaan?: boolean }
+const { jadwal, path, batas, tampilPerusahaan } = Astro.props;
+const tampil = batas ? jadwal.slice(0, batas) : jadwal;
+---
+<div data-daftar-jadwal>
+  {tampil.length ? (
+    <>
+      <ul class="grid gap-3 md:grid-cols-2">{tampil.map((j) => <KartuJadwal j={j} tampilPerusahaan={tampilPerusahaan} />)}</ul>
+      <Kosong apa="jadwal pelatihan yang akan datang" path={path} cadangan />
+    </>
+  ) : (
+    <Kosong apa="jadwal pelatihan yang akan datang" path={path} />
+  )}
+  <p class="mt-3 text-xs text-muted">Jadwal dari situs penyelenggara dan bisa berubah. Pastikan ke penyelenggara sebelum mendaftar.</p>
+</div>
+<script>
+  import '../scripts/jadwal-lewat';
+</script>

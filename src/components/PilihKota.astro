@@ -1,0 +1,22 @@
+---
+import { KOTA } from '../data/kota';
+interface Props { aktif?: string; jumlah?: Record<string, number> }
+const { aktif, jumlah } = Astro.props;
+---
+<ul class="flex flex-wrap gap-2" aria-label="Pilih kota">
+  {KOTA.map((k) => (
+    <li>
+      <a
+        href={`/kota/${k.slug}/`}
+        aria-current={aktif === k.slug ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold',
+          aktif === k.slug ? 'border-hijau-teks bg-hijau-muda text-hijau-teks' : 'border-border bg-surface text-text hover:border-hijau-teks',
+        ]}
+      >
+        {k.nama}
+        {jumlah && <span class="text-xs font-medium text-muted">{jumlah[k.slug] ?? 0}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

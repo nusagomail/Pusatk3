@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { themeInitScript } from '../scripts/theme-init';
+import { orgJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, image, type, jsonld = [], noindex } = Astro.props;
+const site = getSiteUrl();
+const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
+const ld = [orgJsonLd(site), ...jsonld];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <script is:inline set:html={themeInitScript} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b6b3a" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1410" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <Seo title={title} description={description} path={path} image={image} type={type} jsonld={ld} noindex={noindex} />
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <a href="#main" class="sr-only-focusable btn btn-kuning fixed top-3 left-3 z-[60]">Langsung ke isi</a>
+    <Header path={path} />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer path={path} />
+    {analyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      ></script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "nama": "PT PENA Consultant",
+  "kota": "makassar",
+  "alamat": "Kawasan Industri Makassar (KIMA), Jl. Perintis Kemerdekaan KM 15, Daya, Biringkanaya, Makassar 90243",
+  "wa": "+62 858-1578-5786",
+  "situs": "https://penaconsultant.com/",
+  "layanan": [
+    "pelatihan"
+  ],
+  "pelatihan": [
+    "Operator Forklift",
+    "Operator Mobile Crane",
+    "Operator Overhead Crane",
+    "Operator Excavator",
+    "Rigger (Juru Ikat)",
+    "Petugas P3K"
+  ],
+  "sumber": [
+    "https://penaconsultant.com/cabang/makassar"
+  ],
+  "dicek": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+---
+// Satu jadwal pelatihan. `data-selesai` dipakai skrip jadwal-lewat untuk menyembunyikan jadwal yang sudah lewat.
+import type { JadwalPerusahaan } from '../lib/perusahaan';
+import { hariBulanPendek, rentang } from '../lib/tanggal';
+
+interface Props { j: JadwalPerusahaan; tampilPerusahaan?: boolean }
+const { j, tampilPerusahaan = true } = Astro.props;
+const { hari, bulan } = hariBulanPendek(j.mulai);
+---
+<li data-selesai={j.selesai} data-mulai={j.mulai} class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+  <div class="grid w-12 shrink-0 place-content-center rounded-lg bg-hijau-muda py-1.5 text-center leading-none text-hijau-teks" aria-hidden="true">
+    <span class="text-lg font-extrabold">{hari}</span>
+    <span class="mt-0.5 text-[0.6875rem] font-bold uppercase">{bulan}</span>
+  </div>
+  <div class="min-w-0">
+    <p class="font-bold text-hijau-teks">{j.judul}</p>
+    <p class="mt-0.5 text-sm text-muted">
+      {rentang(j.mulai, j.selesai)} · {j.tempat}
+      {tampilPerusahaan && <> · <a href={`/perusahaan/${j.perusahaan.slug}/`} class="font-semibold text-text underline decoration-border underline-offset-4 hover:decoration-current">{j.perusahaan.nama}</a></>}
+    </p>
+    <p class="mt-1 text-xs text-muted">
+      <a href={j.sumber} rel="noopener nofollow" target="_blank" class="underline underline-offset-2">Sumber jadwal</a>
+    </p>
+  </div>
+</li>

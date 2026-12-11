@@ -1,0 +1,31 @@
+// Identitas situs dan kontak. Nomor WhatsApp hanya ditulis di sini (dijaga tests/unit/situs.test.ts).
+export const situs = {
+  nama: 'Pusat K3',
+  domain: 'pusatk3.id',
+  /** Satu kalimat tentang situs; dipakai di footer, JSON-LD, dan llms.txt. */
+  ringkas: 'Direktori netral perusahaan pelatihan K3, riksa uji, audit SMK3, dan konsultasi K3 di kota-kota besar Indonesia.',
+  waNomor: '6285186800193',
+  waTampil: '+62 851-8680-0193',
+} as const;
+
+export function waLink(pesan: string): string {
+  return `https://wa.me/${situs.waNomor}?text=${encodeURIComponent(pesan)}`;
+}
+
+/** Pesan awal untuk koreksi data, usul perusahaan, atau permintaan hapus. */
+export function pesanKoreksi(topik: string, url: string): string {
+  return ['Halo Pusat K3, saya ingin mengirim koreksi atau usulan data.', '', `Tentang: ${topik}`, `Halaman: ${url}`, '', 'Isi:'].join('\n');
+}
+
+export interface ItemMenu { href: string; label: string }
+
+/** Menu utama header dan footer. Halaman ditambahkan ke sini saat dibuat. */
+export const MENU: readonly ItemMenu[] = [
+  { href: '/pelatihan/', label: 'Pelatihan' },
+  { href: '/jasa/', label: 'Jasa' },
+  { href: '/kota/', label: 'Kota' },
+  { href: '/peraturan/', label: 'Peraturan' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/tentang/', label: 'Tentang' },
+  { href: '/kontak/', label: 'Kontak' },
+];
