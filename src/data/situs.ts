@@ -21,6 +21,9 @@ export interface ItemMenu { href: string; label: string }
 
 /** Menu utama header dan footer. Halaman ditambahkan ke sini saat dibuat. */
 export const MENU: readonly ItemMenu[] = [
+  { href: '/pelatihan/', label: 'Pelatihan' },
+  { href: '/jasa/', label: 'Jasa' },
+  { href: '/kota/', label: 'Kota' },
   { href: '/tentang/', label: 'Tentang' },
   { href: '/kontak/', label: 'Kontak' },
 ];
