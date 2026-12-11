@@ -7,9 +7,9 @@
   "layanan": ["pelatihan", "riksa-uji"],
   "pelatihan": ["Ahli K3 Umum", "Operator Forklift"],
   "jadwal": [
-    { "judul": "Ahli K3 Umum", "mulai": "2027-01-14", "selesai": "2027-01-25", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
-    { "judul": "Operator Forklift", "mulai": "2027-01-05", "selesai": "2027-01-09", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
-    { "judul": "Juru Ikat (Rigger)", "mulai": "2027-01-08", "selesai": "2027-01-10", "tempat": "Daring", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" }
+    { "judul": "Ahli K3 Umum", "mulai": "2090-01-14", "selesai": "2090-01-25", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
+    { "judul": "Operator Forklift", "mulai": "2090-01-05", "selesai": "2090-01-09", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
+    { "judul": "Juru Ikat (Rigger)", "mulai": "2090-01-08", "selesai": "2090-01-10", "tempat": "Daring", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" }
   ],
   "sumber": ["https://contoh-selamat.example/"],
   "dicek": "2026-12-10"

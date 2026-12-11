@@ -1,0 +1,16 @@
+---
+import type { Perusahaan } from '../lib/perusahaan';
+import { kategori } from '../data/kategori';
+import { kota } from '../data/kota';
+import { tanggalPanjang } from '../lib/tanggal';
+
+interface Props { p: Perusahaan }
+const { p } = Astro.props;
+---
+<li class="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+  <a href={`/perusahaan/${p.slug}/`} class="text-base font-bold text-hijau-teks underline decoration-transparent underline-offset-4 hover:decoration-current">{p.nama}</a>
+  <p class="mt-1 text-sm text-muted">{kota(p.kota)?.nama} · dicek {tanggalPanjang(p.dicek)}</p>
+  <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Layanan">
+    {p.layanan.map((l) => <li class="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold text-text">{kategori(l)?.label}</li>)}
+  </ul>
+</li>

@@ -26,10 +26,10 @@ describe('perusahaan (fixture)', () => {
   });
 
   it('jadwalMendatang membuang yang sudah selesai dan mengurutkan per tanggal mulai', () => {
-    const j = jadwalMendatang('2027-01-10');
+    const j = jadwalMendatang('2090-01-10');
     const judul = j.map((x) => `${x.perusahaan.slug}:${x.judul}`);
-    expect(judul).not.toContain('pt-contoh-selamat:Operator Forklift'); // selesai 2027-01-09
-    expect(judul).toContain('pt-contoh-selamat:Juru Ikat (Rigger)'); // selesai 2027-01-10 = hari ini
+    expect(judul).not.toContain('pt-contoh-selamat:Operator Forklift'); // selesai 2090-01-09
+    expect(judul).toContain('pt-contoh-selamat:Juru Ikat (Rigger)'); // selesai 2090-01-10 = hari ini
     expect(j.map((x) => x.mulai)).toEqual([...j.map((x) => x.mulai)].sort());
   });
 });
