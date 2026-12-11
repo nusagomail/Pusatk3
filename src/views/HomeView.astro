@@ -59,7 +59,7 @@ const pintu = [
     <DaftarJadwal jadwal={jadwal} path="/" batas={6} />
   </section>
 
-  <section class="container-site pb-14" aria-labelledby="judul-layanan">
+  <section class="container-site pb-10" aria-labelledby="judul-layanan">
     <h2 id="judul-layanan" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Jenis layanan</h2>
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {KATEGORI.map((k) => (
@@ -72,5 +72,15 @@ const pintu = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="container-site pb-14" aria-labelledby="judul-peraturan">
+    <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <h2 id="judul-peraturan" class="text-lg font-extrabold">Peraturan K3</h2>
+        <p class="mt-1 text-sm text-muted">UU Keselamatan Kerja, PP SMK3, Permenaker PJK3, dan K3 teknis, dengan status dan tautan ke JDIH.</p>
+      </div>
+      <a href="/peraturan/" class="btn btn-hijau mt-4 sm:mt-0">Lihat peraturan</a>
+    </div>
   </section>
 </BaseLayout>

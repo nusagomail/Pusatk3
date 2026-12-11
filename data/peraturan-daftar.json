@@ -1,0 +1,91 @@
+{
+  "_catatan": "Daftar kurasi peraturan K3 yang ditautkan situs. Data resminya (judul, tanggal, status, relasi) diambil oleh scripts/ambil_peraturan.py ke data/peraturan.json: UU/PP dari JDIH Setneg, peraturan dengan 'url' (Permenaker, dan UU 1/1970 yang tidak ada di API JDIH Setneg) dari halaman detail JDIH Kemnaker. 'peran': dasar = berlaku umum untuk K3; pjk3 = perusahaan jasa K3; teknis = objek riksa uji atau bidang teknis. 'catatan' ditulis manusia dari teks peraturan yang sudah dibaca, tanpa menafsirkan isi.",
+  "peraturan": [
+    {
+      "jns": "UU",
+      "no": "1",
+      "thn": "1970",
+      "peran": "dasar",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/49/undang-undang-nomor-1-tahun-1970"
+    },
+    {
+      "jns": "PP",
+      "no": "50",
+      "thn": "2012",
+      "peran": "dasar"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "4",
+      "thn": "1995",
+      "peran": "pjk3",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/236/peraturan-menteri-tenaga-kerja-nomor-4-tahun-1995",
+      "catatan": "Pasal 3 menyebut enam jenis PJK3: jasa konsultan K3; pabrikasi, pemeliharaan, reparasi dan instalasi teknik K3; pemeriksaan dan pengujian teknik; pemeriksaan/pengujian dan atau pelayanan kesehatan kerja; audit K3; dan pembinaan K3. Pasal 2 mewajibkan PJK3 memperoleh keputusan penunjukan dari Menteri Tenaga Kerja sebelum melaksanakan kegiatan jasa K3."
+    },
+    {
+      "jns": "PERMEN",
+      "no": "2",
+      "thn": "1992",
+      "peran": "pjk3",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/242/peraturan-menteri-tenaga-kerja-nomor-2-tahun-1992"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "26",
+      "thn": "2014",
+      "peran": "pjk3",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/577/peraturan-menteri-ketenagakerjaan-nomor-26-tahun-2014"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "8",
+      "thn": "2020",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1668/peraturan-menteri-ketenagakerjaan-nomor-8-tahun-2020"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "37",
+      "thn": "2016",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1429/peraturan-menteri-ketenagakerjaan-nomor-37-tahun-2016"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "12",
+      "thn": "2015",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/610/peraturan-menteri-ketenagakerjaan-nomor-12-tahun-2015"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "33",
+      "thn": "2015",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1156/peraturan-menteri-ketenagakerjaan-nomor-33-tahun-2015",
+      "catatan": "Mengubah Permenaker 12/2015 (menurut judulnya)."
+    },
+    {
+      "jns": "PERMEN",
+      "no": "2",
+      "thn": "1989",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1241/peraturan-menteri-tenaga-kerja-nomor-2-tahun-1989"
+    },
+    {
+      "jns": "PERMEN",
+      "no": "31",
+      "thn": "2015",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1154/peraturan-menteri-ketenagakerjaan-nomor-31-tahun-2015",
+      "catatan": "Mengubah Permenaker 2/1989 (menurut judulnya)."
+    },
+    {
+      "jns": "PERMEN",
+      "no": "5",
+      "thn": "2018",
+      "peran": "teknis",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1546/peraturan-menteri-ketenagakerjaan-nomor-5-tahun-2018"
+    }
+  ]
+}

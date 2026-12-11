@@ -24,6 +24,7 @@ export const MENU: readonly ItemMenu[] = [
   { href: '/pelatihan/', label: 'Pelatihan' },
   { href: '/jasa/', label: 'Jasa' },
   { href: '/kota/', label: 'Kota' },
+  { href: '/peraturan/', label: 'Peraturan' },
   { href: '/tentang/', label: 'Tentang' },
   { href: '/kontak/', label: 'Kontak' },
 ];

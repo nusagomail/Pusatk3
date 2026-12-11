@@ -31,7 +31,8 @@ const bagian = KATEGORI.filter((k) => k.slug !== 'pelatihan').map((k) => ({ ...k
   {bagian.map((b) => (
     <section id={b.slug} class="container-site scroll-mt-24 py-8" aria-labelledby={`judul-${b.slug}`}>
       <h2 id={`judul-${b.slug}`} class="text-xl font-extrabold">{b.label}</h2>
-      <p class="mt-1 mb-4 text-sm text-muted">{b.ringkas}</p>
+      <p class="mt-1 text-sm text-muted">{b.ringkas}</p>
+      <p class="mt-1 mb-4 text-xs text-muted">Dalam <a class="tautan" href="/peraturan/#permenaker-4-1995">{b.dasar.replace(' Pasal', ', Pasal')}</a> disebut “{b.istilahResmi}”.</p>
       {b.daftar.length ? (
         <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{b.daftar.map((p) => <KartuPerusahaan p={p} />)}</ul>
       ) : (

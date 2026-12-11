@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PeraturanItem from '../../components/PeraturanItem.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { getSiteUrl } from '../../lib/site';
+import { perPeran, tanggalAmbil } from '../../lib/peraturan';
+import { tanggalPanjang } from '../../lib/tanggal';
+
+const path = '/peraturan/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Peraturan K3', path }];
+const kelompok = [
+  { id: 'dasar', judul: 'Dasar K3', ket: 'Undang-undang dan peraturan pemerintah yang berlaku umum.', daftar: perPeran('dasar') },
+  { id: 'pjk3', judul: 'Perusahaan jasa K3, ahli K3, dan audit SMK3', ket: 'Aturan tentang PJK3, ahli K3, dan penilaian penerapan SMK3.', daftar: perPeran('pjk3') },
+  { id: 'teknis', judul: 'K3 teknis dan objek riksa uji', ket: 'Pesawat angkat, bejana tekanan, listrik, penyalur petir, dan lingkungan kerja.', daftar: perPeran('teknis') },
+];
+---
+<BaseLayout
+  title="Peraturan K3: Daftar dan Status dari JDIH | Pusat K3"
+  description="Peraturan K3 dari sumber resmi: UU Keselamatan Kerja, PP SMK3, Permenaker PJK3, dan K3 teknis, dengan status dan tautan ke JDIH."
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Peraturan K3" lead="Peraturan K3 dari sumber resmi, dengan status dan tautan ke JDIH untuk membaca dan mengunduh dokumennya." />
+  <div class="container-site py-10">
+    <p class="max-w-2xl text-sm text-muted">
+      Judul dan status diambil dari JDIH Kementerian Ketenagakerjaan dan JDIH Kementerian Sekretariat Negara pada
+      {tanggalPanjang(tanggalAmbil())}. Dokumen peraturan tidak disimpan di Pusat K3; selalu baca versi resminya di JDIH.
+    </p>
+    {kelompok.map((k) => (
+      <section id={k.id} class="mt-10 scroll-mt-24" aria-labelledby={`judul-${k.id}`}>
+        <h2 id={`judul-${k.id}`} class="text-xl font-extrabold">{k.judul}</h2>
+        <p class="mt-1 text-sm text-muted">{k.ket}</p>
+        <ul class="mt-2 max-w-3xl divide-y divide-border">{k.daftar.map((p) => <PeraturanItem p={p} />)}</ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
