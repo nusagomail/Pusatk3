@@ -1,20 +1,26 @@
 ---
-// Kepala halaman dalam: latar hijau K3 dan garis rambu, sama dengan hero beranda.
+// Kepala halaman dalam: latar hijau K3 dan garis rambu, sama dengan hero beranda. Opsional: ilustrasi bergerak.
 import Breadcrumb from './Breadcrumb.astro';
+import Ilustrasi from './ilustrasi/Ilustrasi.astro';
+import type { Adegan } from './ilustrasi/adegan';
 
 interface Props {
   crumbs: { name: string; path: string }[];
   title: string;
   lead?: string;
+  adegan?: Adegan;
 }
-const { crumbs, title, lead } = Astro.props;
+const { crumbs, title, lead, adegan } = Astro.props;
 ---
 <section class="bg-hijau text-di-hijau">
-  <div class="container-site py-10 sm:py-14">
-    <Breadcrumb items={crumbs} />
-    <h1 class="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
-    {lead && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-di-hijau-2">{lead}</p>}
-    <slot />
+  <div class:list={['container-site py-10 sm:py-14', adegan && 'grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]']}>
+    <div class="min-w-0">
+      <Breadcrumb items={crumbs} />
+      <h1 class="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
+      {lead && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-di-hijau-2">{lead}</p>}
+      <slot />
+    </div>
+    {adegan && <Ilustrasi adegan={adegan} class="mx-auto max-w-[15rem] md:max-w-none" />}
   </div>
 </section>
 <div class="strip-rambu" aria-hidden="true"></div>

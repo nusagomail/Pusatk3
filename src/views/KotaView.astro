@@ -27,7 +27,7 @@ const cakupan = k.cakupan.length > 1 ? ` (${k.cakupan.join(', ')})` : '';
   path={path}
   jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, `Perusahaan K3 di ${k.nama}`, semua.map((p) => ({ nama: p.nama, path: `/perusahaan/${p.slug}/` })))]}
 >
-  <PageHeader crumbs={crumbs} title={`Pelatihan K3 ${k.nama}`} lead={`Pelatihan K3 ${k.nama}${cakupan}, beserta jasa riksa uji, audit SMK3, dan konsultan K3 di wilayah ini.`} />
+  <PageHeader adegan="kota" crumbs={crumbs} title={`Pelatihan K3 ${k.nama}`} lead={`Pelatihan K3 ${k.nama}${cakupan}, beserta jasa riksa uji, audit SMK3, dan konsultan K3 di wilayah ini.`} />
   <section class="container-site pt-8" aria-label="Kota lain">
     <PilihKota aktif={k.slug} />
   </section>

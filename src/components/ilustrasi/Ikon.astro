@@ -1,0 +1,47 @@
+---
+// Ikon kategori layanan (diam, tanpa gerak). Gaya sama dengan ilustrasi: garis tinta dan isian lembut.
+import type { SlugKategori } from '../../data/kategori';
+interface Props { kategori: SlugKategori; class?: string }
+const { kategori, class: kelas = '' } = Astro.props;
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" class={`palet-terang size-12 shrink-0 ${kelas}`}
+  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <rect class="fill-il-langit stroke-none" width="48" height="48" rx="12" />
+  <g class="text-il-tinta">
+    {kategori === 'pelatihan' && (
+      <>
+        <rect class="fill-il-hijau" x="8" y="11" width="24" height="16" rx="2" />
+        <path class="stroke-il-putih" d="M12 17h12M12 22h8" />
+        <path class="fill-il-kuning" d="M28 37a8 8 0 0 1 16 0Z" />
+        <circle class="fill-il-kulit" cx="36" cy="28" r="4" />
+        <path class="fill-il-kuning" d="M31 27a5 5 0 0 1 10 0h1v2H30v-2Z" />
+      </>
+    )}
+    {kategori === 'riksa-uji' && (
+      <>
+        <rect class="fill-il-abu" x="7" y="18" width="24" height="16" rx="8" />
+        <path d="M19 18v-5" />
+        <circle class="fill-il-putih" cx="19" cy="10" r="4" />
+        <circle class="fill-il-putih" cx="34" cy="30" r="6" />
+        <path d="m38.5 34.5 4 4" stroke-width="3" />
+      </>
+    )}
+    {kategori === 'audit-smk3' && (
+      <>
+        <rect class="fill-il-putih" x="11" y="8" width="22" height="30" rx="2" />
+        <path class="fill-il-kuning" d="M17 6h10v5H17z" />
+        <path class="stroke-il-hijau" d="m15 18 2 2 3-4M15 26l2 2 3-4" />
+        <path class="stroke-il-abu-tua" d="M23 18h6M23 26h6" />
+        <circle class="fill-il-hijau" cx="34" cy="34" r="7" />
+        <path class="stroke-il-putih" d="m31 34 2 2 4-4" />
+      </>
+    )}
+    {kategori === 'konsultasi' && (
+      <>
+        <path class="fill-il-putih" d="M7 12h22a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H15l-6 5v-5H7a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2Z" />
+        <path class="fill-il-hijau-muda" d="M41 22H25a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10l5 4v-4h1a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Z" />
+        <path class="stroke-il-abu-tua" d="M10 18h14M28 28h10" />
+      </>
+    )}
+  </g>
+</svg>

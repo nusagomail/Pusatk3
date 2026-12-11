@@ -19,7 +19,7 @@ const bagian = KATEGORI.filter((k) => k.slug !== 'pelatihan').map((k) => ({ ...k
   path={path}
   jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
 >
-  <PageHeader crumbs={crumbs} title="Jasa riksa uji K3, audit SMK3, dan konsultan" lead="Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia. Hubungi perusahaannya langsung.">
+  <PageHeader adegan="jasa" crumbs={crumbs} title="Jasa riksa uji K3, audit SMK3, dan konsultan" lead="Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia. Hubungi perusahaannya langsung.">
     <ul class="mt-6 flex flex-wrap gap-2">
       {bagian.map((b) => <li><a href={`#${b.slug}`} class="inline-flex min-h-10 items-center rounded-full bg-white/10 px-3.5 text-sm font-semibold text-di-hijau hover:bg-white/20">{b.label}</a></li>)}
     </ul>
