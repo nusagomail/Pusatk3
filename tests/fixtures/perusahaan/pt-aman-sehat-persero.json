@@ -1,0 +1,12 @@
+{
+  "nama": "PT. Aman & Sehat (Persero)",
+  "kota": "surabaya",
+  "situs": "https://aman-sehat.example/",
+  "layanan": ["pelatihan"],
+  "pelatihan": ["Ahli K3 Umum"],
+  "jadwal": [
+    { "judul": "Ahli K3 Umum", "mulai": "2027-02-01", "selesai": "2027-02-12", "tempat": "Surabaya", "sumber": "https://aman-sehat.example/jadwal/", "dicek": "2026-12-10" }
+  ],
+  "sumber": ["https://aman-sehat.example/"],
+  "dicek": "2026-12-10"
+}
