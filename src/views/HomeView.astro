@@ -9,6 +9,8 @@ import { getSiteUrl } from '../lib/site';
 import { hariIniJakarta, jadwalMendatang, semuaPerusahaan } from '../lib/perusahaan';
 import { KATEGORI } from '../data/kategori';
 import { KOTA } from '../data/kota';
+import PostCard from '../components/PostCard.astro';
+import { semuaArtikel } from '../lib/blog';
 
 const semua = semuaPerusahaan();
 const jumlah = Object.fromEntries(KOTA.map((k) => [k.slug, semua.filter((p) => p.kota === k.slug).length]));
@@ -17,6 +19,7 @@ const pintu = [
   { href: '/pelatihan/', judul: 'Cari pelatihan K3', ket: 'Ahli K3 Umum, operator, juru ikat, dan lainnya', kelas: 'btn-kuning' },
   { href: '/jasa/', judul: 'Cari jasa riksa uji & audit', ket: 'Pesawat angkat, bejana tekan, listrik, SMK3', kelas: 'bg-surface text-hijau-teks hover:bg-surface-2' },
 ];
+const artikel = (await semuaArtikel()).slice(0, 3);
 ---
 <BaseLayout
   title="Pusat K3: Direktori Pelatihan dan Jasa K3"
@@ -73,6 +76,18 @@ const pintu = [
       ))}
     </ul>
   </section>
+
+  {artikel.length > 0 && (
+    <section class="container-site pb-10" aria-labelledby="judul-artikel">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="judul-artikel" class="text-2xl font-extrabold">Artikel K3</h2>
+        <a href="/blog/" class="tautan text-sm font-semibold">Semua artikel</a>
+      </div>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {artikel.map((a) => <li><PostCard post={a} /></li>)}
+      </ul>
+    </section>
+  )}
 
   <section class="container-site pb-14" aria-labelledby="judul-peraturan">
     <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">

@@ -64,3 +64,24 @@ export function perusahaanJsonLd(
       : {}),
   };
 }
+
+export function blogPostingJsonLd(
+  site: URL,
+  p: { judul: string; deskripsi: string; path: string; terbit: Date; diperbarui?: Date; kataKunci: string[] },
+): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.judul,
+    description: p.deskripsi,
+    url: abs(site, p.path),
+    mainEntityOfPage: abs(site, p.path),
+    image: abs(site, '/og-default.png'),
+    datePublished: p.terbit.toISOString(),
+    dateModified: (p.diperbarui ?? p.terbit).toISOString(),
+    inLanguage: 'id',
+    keywords: p.kataKunci.join(', '),
+    author: { '@type': 'Organization', name: 'Tim Pusat K3' },
+    publisher: { '@id': abs(site, '/#organization') },
+  };
+}
