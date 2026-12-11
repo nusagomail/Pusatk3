@@ -43,6 +43,14 @@ describe('production build', () => {
     expect(sm).not.toContain('/404');
     expect(sm).toContain('<loc>https://pusatk3.id/</loc>');
   });
+  it('llms.txt dan llms-full.txt ada, tanpa nomor telepon', () => {
+    for (const f of ['llms.txt', 'llms-full.txt']) {
+      const t = readDist(f, PROD);
+      expect(t).toContain('https://pusatk3.id/kota/');
+      expect(t, f).not.toMatch(/(\+62|\b0)\d{2,3}[ -]?\d{3,4}[ -]?\d{3,4}/);
+      expect(t, f).not.toContain('wa.me');
+    }
+  });
   it('emits icon files and the manifest', () => {
     for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-default.png', 'site.webmanifest']) {
       expect(existsSync(join(process.cwd(), PROD, f)), f).toBe(true);

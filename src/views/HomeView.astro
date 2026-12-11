@@ -23,7 +23,7 @@ const artikel = (await semuaArtikel()).slice(0, 3);
 ---
 <BaseLayout
   title="Pusat K3: Direktori Pelatihan dan Jasa K3"
-  description="Direktori K3 yang netral: cari pelatihan K3, jasa riksa uji, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia, dengan sumber setiap data."
+  description="Direktori K3 yang netral: cari pelatihan dan jasa K3 (riksa uji, audit SMK3, konsultan K3) di kota-kota besar Indonesia, dengan sumber setiap data."
   path="/"
   jsonld={[websiteJsonLd(getSiteUrl())]}
 >
@@ -31,8 +31,8 @@ const artikel = (await semuaArtikel()).slice(0, 3);
     <div class="container-site pt-10 pb-8 sm:pt-16 sm:pb-12">
       <h1 class="max-w-3xl text-[1.75rem] leading-tight font-extrabold sm:text-5xl">Cari pelatihan dan jasa K3 terdekat</h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-di-hijau-2 sm:text-lg">
-        Pusat K3 adalah direktori K3 yang netral: pelatihan, riksa uji, audit SMK3, dan konsultan K3 di kota-kota besar
-        Indonesia, dengan tautan ke sumber setiap data.
+        Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 (riksa uji, audit SMK3, dan konsultan
+        K3) di kota-kota besar Indonesia, dengan tautan ke sumber setiap data.
       </p>
       <div class="mt-7 grid gap-3 sm:max-w-3xl sm:grid-cols-2">
         {pintu.map((p) => (
