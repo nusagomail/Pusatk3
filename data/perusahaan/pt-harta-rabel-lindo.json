@@ -1,0 +1,45 @@
+{
+  "nama": "PT Harta Rabel Lindo",
+  "kota": "balikpapan",
+  "alamat": "Sepinggan Pratama SQ3 No. 17, Jl. Kol. Syarifudin Yoes, Balikpapan, Kalimantan Timur 76115",
+  "telepon": "0542-8520 000",
+  "wa": "0811 5499915",
+  "situs": "https://www.hrl.co.id/",
+  "layanan": [
+    "pelatihan"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum (Kemnaker)",
+    "Ahli K3 Umum (BNSP)"
+  ],
+  "jadwal": [
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-01-14",
+      "selesai": "2027-01-28",
+      "tempat": "Balikpapan",
+      "sumber": "https://www.hrl.co.id/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-02-11",
+      "selesai": "2027-02-25",
+      "tempat": "Balikpapan",
+      "sumber": "https://www.hrl.co.id/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-01-15",
+      "selesai": "2027-01-21",
+      "tempat": "Balikpapan",
+      "sumber": "https://www.hrl.co.id/",
+      "dicek": "2026-12-11"
+    }
+  ],
+  "sumber": [
+    "https://www.hrl.co.id/"
+  ],
+  "dicek": "2026-12-11"
+}

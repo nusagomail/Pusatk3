@@ -1,0 +1,22 @@
+{
+  "nama": "PT Sarana Katiga Nusantara",
+  "kota": "batam",
+  "alamat": "Kantor cabang Batam: Ruko The Summer Blok B1 No. 10, Teluk Tering, Batam Kota, Batam 29461. Kantor pusat di Jakarta Timur, training center di Bekasi.",
+  "wa": "0821 9900 1843",
+  "situs": "https://saranak3.co.id/",
+  "layanan": [
+    "pelatihan",
+    "konsultasi"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum",
+    "K3 Listrik",
+    "K3 Ketinggian",
+    "K3 Konstruksi",
+    "Kesehatan Kerja"
+  ],
+  "sumber": [
+    "https://saranak3.co.id/pelatihan-k3-batam/"
+  ],
+  "dicek": "2026-12-11"
+}

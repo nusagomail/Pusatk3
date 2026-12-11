@@ -1,0 +1,17 @@
+{
+  "nama": "PT Insurin Adhiraya",
+  "kota": "balikpapan",
+  "alamat": "Komplek Ruko Namira Blok C No. 3, Balikpapan Baru, Balikpapan Selatan, Kota Balikpapan, Kalimantan Timur 76114",
+  "telepon": "0542-8703271",
+  "wa": "0812 5468 6669",
+  "situs": "https://www.insurinadhiraya.com/",
+  "layanan": [
+    "pelatihan",
+    "riksa-uji",
+    "konsultasi"
+  ],
+  "sumber": [
+    "https://www.insurinadhiraya.com/pjk3-balikpapan/"
+  ],
+  "dicek": "2026-12-11"
+}
