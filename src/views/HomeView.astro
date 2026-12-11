@@ -1,0 +1,20 @@
+---
+// Beranda sementara (kerangka). Desain lengkap A + C dibangun di tahap beranda.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+---
+<BaseLayout
+  title="Pusat K3: Direktori Pelatihan dan Jasa K3"
+  description="Direktori K3 yang netral: cari pelatihan K3, jasa riksa uji, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia, dengan sumber setiap data."
+  path="/"
+  jsonld={[websiteJsonLd(getSiteUrl())]}
+>
+  <section class="bg-hijau text-di-hijau">
+    <div class="container-site py-14">
+      <h1 class="max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">Cari pelatihan dan jasa K3 terdekat</h1>
+      <p class="mt-4 max-w-2xl text-lg text-di-hijau-2">Direktori K3 yang netral untuk kota-kota besar Indonesia, beserta peraturan K3 dari sumber resmi.</p>
+    </div>
+  </section>
+  <div class="strip-rambu" aria-hidden="true"></div>
+</BaseLayout>

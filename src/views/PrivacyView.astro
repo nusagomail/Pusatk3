@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+const path = '/kebijakan-privasi/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kebijakan Privasi', path }];
+const bagian = [
+  { judul: 'Tanpa akun dan formulir', teks: 'Pusat K3 tidak punya akun, formulir, atau pendaftaran. Situs ini tidak mengumpulkan data pribadi pengunjung.' },
+  { judul: 'Cookie dan penyimpanan lokal', teks: 'Situs ini tidak memasang cookie. Pilihan mode terang atau gelap hanya disimpan di penyimpanan lokal peramban Anda dan tidak dikirim ke kami.' },
+  { judul: 'WhatsApp', teks: 'Bila Anda mengirim koreksi atau usul lewat WhatsApp, percakapan berlangsung di layanan pihak ketiga dan mengikuti kebijakan privasinya. Isi pesan hanya dipakai untuk memperbaiki data situs.' },
+  { judul: 'Data perusahaan', teks: 'Direktori hanya memuat data usaha yang diumumkan perusahaan sendiri secara publik, misalnya di situs webnya, dengan tautan ke sumbernya. Tidak ada data pribadi perorangan. Perusahaan bisa meminta datanya diubah atau dihapus lewat halaman Kontak.' },
+  { judul: 'Tautan ke situs lain', teks: 'Tautan ke situs perusahaan, JDIH, dan layanan lain membawa Anda ke situs yang dikelola pihak lain, dengan kebijakan privasinya masing-masing.' },
+];
+---
+<BaseLayout
+  title="Kebijakan Privasi | Pusat K3"
+  description="Kebijakan privasi Pusat K3: tanpa akun, formulir, atau cookie; data perusahaan hanya dari sumber publik; koreksi dan hapus data lewat WhatsApp."
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Kebijakan Privasi" lead="Pusat K3 tidak mengumpulkan data pribadi pengunjung. Halaman ini menjelaskan apa saja yang diproses." />
+  <section class="container-site py-12">
+    <div class="prose-k3">
+      {bagian.map((b) => (<><h2>{b.judul}</h2><p>{b.teks}</p></>))}
+      <p class="text-sm">Terakhir diperbarui: 11 Desember 2026.</p>
+    </div>
+  </section>
+</BaseLayout>

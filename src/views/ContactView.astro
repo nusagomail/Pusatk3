@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { pesanKoreksi, situs, waLink } from '../data/situs';
+
+const path = '/kontak/';
+const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kontak', path }];
+const url = new URL(path, getSiteUrl()).href;
+const jenis = [
+  { judul: 'Koreksi data', teks: 'Alamat, kontak, layanan, atau jadwal yang keliru.', pesan: pesanKoreksi('Koreksi data', url) },
+  { judul: 'Usul perusahaan', teks: 'Perusahaan K3 yang belum ada di direktori. Sertakan situs webnya.', pesan: pesanKoreksi('Usul perusahaan baru', url) },
+  { judul: 'Hapus atau ubah data', teks: 'Untuk perusahaan yang ingin datanya diubah atau dihapus.', pesan: pesanKoreksi('Hapus atau ubah data perusahaan', url) },
+];
+---
+<BaseLayout
+  title="Kontak Pusat K3: Koreksi dan Usul Data"
+  description="Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan K3, atau permintaan hapus data. Untuk pelatihan dan jasa, hubungi perusahaannya langsung."
+  path={path}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} title="Kontak Pusat K3" lead="Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan, atau permintaan hapus data." />
+  <section class="container-site py-12">
+    <p class="max-w-2xl text-muted">
+      Pusat K3 tidak menjual pelatihan atau jasa K3 dan tidak menerima pendaftaran peserta. Untuk itu, hubungi perusahaannya
+      langsung lewat kontak di halaman perusahaan.
+    </p>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {jenis.map((j) => (
+        <li class="rounded-[var(--radius-card)] border border-border bg-surface p-5">
+          <h2 class="text-lg font-bold text-hijau-teks">{j.judul}</h2>
+          <p class="mt-2 text-sm text-muted">{j.teks}</p>
+          <a href={waLink(j.pesan)} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> WhatsApp</a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-sm text-muted">WhatsApp: <span class="font-semibold text-text tabular-nums">{situs.waTampil}</span></p>
+  </section>
+</BaseLayout>

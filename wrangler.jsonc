@@ -1,0 +1,17 @@
+{
+  "name": "pusatk3",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Domain produksi (Custom Domain): Cloudflare membuat DNS dan sertifikatnya saat deploy. www dialihkan ke sini
+  // lewat Redirect Rule zona. Lihat docs/infrastruktur.md.
+  "routes": [{ "pattern": "pusatk3.id", "custom_domain": true }],
+  // workers.dev produksi dimatikan agar tidak ada konten ganda; URL versi dan pratinjau tetap aktif (noindex otomatis).
+  "workers_dev": false,
+  "preview_urls": true,
+  // Pratinjau per branch (Workers Builds menjalankan `wrangler preview` untuk branch selain main).
+  "previews": {}
+}

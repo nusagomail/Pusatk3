@@ -1,0 +1,18 @@
+---
+interface Props { items: { name: string; path: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Jejak halaman" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-di-hijau-2">
+    {items.map((it, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i === items.length - 1 ? (
+          <span aria-current="page" class="font-semibold text-di-hijau">{it.name}</span>
+        ) : (
+          <a href={it.path} class="underline decoration-white/40 underline-offset-4 hover:text-di-hijau">{it.name}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
