@@ -2,11 +2,29 @@
   "nama": "PT. Aman & Sehat (Persero)",
   "kota": "surabaya",
   "situs": "https://aman-sehat.example/",
-  "layanan": ["pelatihan"],
-  "pelatihan": ["Ahli K3 Umum"],
-  "jadwal": [
-    { "judul": "Ahli K3 Umum", "mulai": "2090-02-01", "selesai": "2090-02-12", "tempat": "Surabaya", "sumber": "https://aman-sehat.example/jadwal/", "dicek": "2026-12-10" }
+  "layanan": [
+    "pelatihan"
   ],
-  "sumber": ["https://aman-sehat.example/"],
-  "dicek": "2026-12-10"
+  "pelatihan": [
+    "Ahli K3 Umum"
+  ],
+  "jadwal": [
+    {
+      "judul": "Ahli K3 Umum",
+      "mulai": "2090-02-01",
+      "selesai": "2090-02-12",
+      "tempat": "Surabaya",
+      "sumber": "https://aman-sehat.example/jadwal/",
+      "dicek": "2026-12-10"
+    }
+  ],
+  "sumber": [
+    "https://aman-sehat.example/"
+  ],
+  "dicek": "2026-12-10",
+  "deskripsi": {
+    "id": "PT Aman & Sehat adalah perusahaan contoh untuk tes yang menyelenggarakan pelatihan Ahli K3 Umum di Surabaya.",
+    "en": "PT Aman & Sehat is a test fixture company that runs general OHS expert (Ahli K3 Umum) training in Surabaya."
+  },
+  "deskripsiSumber": "https://aman-sehat.example/"
 }

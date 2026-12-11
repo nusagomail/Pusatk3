@@ -41,5 +41,12 @@
   "sumber": [
     "https://www.hrl.co.id/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Harta Rabel Lindo berkantor di Balikpapan, Kalimantan Timur, dan menyelenggarakan pelatihan dan sertifikasi Ahli K3 Umum skema Kemnaker dan BNSP, dalam jadwal umum maupun in-house.",
+    "en": "PT Harta Rabel Lindo is based in Balikpapan, East Kalimantan, and runs general OHS expert (Ahli K3 Umum) training and certification under the Kemnaker and BNSP schemes, as public classes or in-house."
+  },
+  "deskripsiSumber": "https://www.hrl.co.id/",
+  "logo": "pt-harta-rabel-lindo.webp",
+  "logoSumber": "https://www.hrl.co.id/img/logo.png"
 }

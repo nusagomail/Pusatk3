@@ -97,5 +97,12 @@
   "sumber": [
     "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "Phitagoras Training & Consulting, berdiri pada 2003, menyediakan pelatihan dan konsultasi di bidang mutu dan produktivitas, lingkungan, keselamatan dan kesehatan kerja, serta laboratorium.",
+    "en": "Phitagoras Training & Consulting, established in 2003, provides training and consulting in quality and productivity, environment, occupational health and safety, and laboratories."
+  },
+  "deskripsiSumber": "https://www.phitagoras.co.id/about-us.html",
+  "logo": "pt-phitagoras-global-duta.webp",
+  "logoSumber": "https://www.phitagoras.co.id/wp-content/uploads/2025/01/logo-phitagoras-warna.png"
 }

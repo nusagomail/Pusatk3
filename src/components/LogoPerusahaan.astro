@@ -1,0 +1,23 @@
+---
+// Logo perusahaan (berkas di public/logo/, diambil dari situs perusahaan) atau inisial bila tidak ada logo.
+// Logo raster diletakkan di atas latar putih bertepi agar tetap terbaca di mode gelap.
+import { inisial, type Perusahaan } from '../lib/perusahaan';
+import { ukuranLogo } from '../lib/logo';
+
+interface Props { p: Perusahaan; ukuran?: 'kecil' | 'besar'; muat?: 'lazy' | 'eager' }
+const { p, ukuran = 'kecil', muat = 'lazy' } = Astro.props;
+// Kotak persegi panjang agar logo yang melebar tetap terbaca; isi gambar = kotak dikurangi padding.
+const kotak = ukuran === 'besar' ? 'h-20 w-32' : 'h-12 w-20';
+const dim = p.logo ? (ukuran === 'besar' ? ukuranLogo(p.logo, 112, 64) : ukuranLogo(p.logo, 68, 36)) : undefined;
+---
+{p.logo && dim ? (
+  <span class:list={[kotak, 'grid shrink-0 place-items-center overflow-hidden rounded-lg border border-border bg-white p-1.5']}>
+    <img src={`/logo/${p.logo}`} alt={`Logo ${p.nama}`} width={dim.width} height={dim.height} loading={muat} decoding="async" class="max-h-full max-w-full object-contain" />
+  </span>
+) : (
+  <span
+    class:list={[kotak, ukuran === 'besar' ? 'text-2xl' : 'text-base', 'grid shrink-0 place-items-center rounded-lg bg-hijau font-extrabold text-di-hijau']}
+    data-inisial
+    aria-hidden="true"
+  >{inisial(p.nama)}</span>
+)}

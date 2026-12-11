@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { denganLayanan, diKota, jadwalMendatang, perusahaan, semuaPerusahaan, slugDari } from '../../src/lib/perusahaan';
+import { denganLayanan, diKota, jadwalMendatang, inisial, perusahaan, semuaPerusahaan, slugDari } from '../../src/lib/perusahaan';
 
 process.env.INCLUDE_FIXTURES = '1';
 const FIXTURE = ['pt-contoh-selamat', 'cv-contoh-aman', 'pt-aman-sehat-persero'];
@@ -34,5 +34,15 @@ describe('perusahaan (fixture)', () => {
     expect(judul).not.toContain('pt-contoh-selamat:Operator Forklift'); // selesai 2090-01-09
     expect(judul).toContain('pt-contoh-selamat:Juru Ikat (Rigger)'); // selesai 2090-01-10 = hari ini
     expect(j.map((x) => x.mulai)).toEqual([...j.map((x) => x.mulai)].sort());
+  });
+});
+
+describe('inisial', () => {
+  it('dua huruf dari nama tanpa bentuk badan usaha', () => {
+    expect(inisial('PT Harta Rabel Lindo')).toBe('HR');
+    expect(inisial('MG Group')).toBe('MG');
+    expect(inisial('CV Contoh Aman')).toBe('CA');
+    expect(inisial('PT. Aman & Sehat (Persero)')).toBe('AS');
+    expect(inisial('JKTI')).toBe('JK');
   });
 });

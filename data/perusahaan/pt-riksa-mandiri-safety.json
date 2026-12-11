@@ -4,7 +4,17 @@
   "alamat": "Kantor cabang: Jl. Pak Gatot Raya No. 39H, KPAD Gegerkalong, Kota Bandung. Kantor pusat di Kabupaten Cirebon.",
   "wa": "0819-1140-8937",
   "situs": "https://www.riksamandirisafety.com/",
-  "layanan": ["riksa-uji"],
-  "sumber": ["https://www.riksamandirisafety.com/", "https://www.riksamandirisafety.com/tentang-kami-jasa-k3-bandung/"],
-  "dicek": "2026-12-11"
+  "layanan": [
+    "riksa-uji"
+  ],
+  "sumber": [
+    "https://www.riksamandirisafety.com/",
+    "https://www.riksamandirisafety.com/tentang-kami-jasa-k3-bandung/"
+  ],
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Riksa Mandiri Safety di Bandung adalah perusahaan jasa K3 di bidang pemeriksaan dan pengujian alat K3, untuk membantu pemenuhan syarat K3 sesuai peraturan perundangan.",
+    "en": "PT Riksa Mandiri Safety in Bandung is a K3 service company that inspects and tests K3 equipment to help meet the OHS requirements of Indonesian regulations."
+  },
+  "deskripsiSumber": "https://www.riksamandirisafety.com/"
 }

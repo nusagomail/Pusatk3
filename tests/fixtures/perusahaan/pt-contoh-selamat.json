@@ -4,13 +4,47 @@
   "alamat": "Jl. Contoh No. 1, Jakarta Selatan",
   "telepon": "+62 21 000 0000",
   "situs": "https://contoh-selamat.example/",
-  "layanan": ["pelatihan", "riksa-uji"],
-  "pelatihan": ["Ahli K3 Umum", "Operator Forklift"],
-  "jadwal": [
-    { "judul": "Ahli K3 Umum", "mulai": "2090-01-14", "selesai": "2090-01-25", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
-    { "judul": "Operator Forklift", "mulai": "2090-01-05", "selesai": "2090-01-09", "tempat": "Jakarta", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" },
-    { "judul": "Juru Ikat (Rigger)", "mulai": "2090-01-08", "selesai": "2090-01-10", "tempat": "Daring", "sumber": "https://contoh-selamat.example/jadwal/", "dicek": "2026-12-10" }
+  "layanan": [
+    "pelatihan",
+    "riksa-uji"
   ],
-  "sumber": ["https://contoh-selamat.example/"],
-  "dicek": "2026-12-10"
+  "pelatihan": [
+    "Ahli K3 Umum",
+    "Operator Forklift"
+  ],
+  "jadwal": [
+    {
+      "judul": "Ahli K3 Umum",
+      "mulai": "2090-01-14",
+      "selesai": "2090-01-25",
+      "tempat": "Jakarta",
+      "sumber": "https://contoh-selamat.example/jadwal/",
+      "dicek": "2026-12-10"
+    },
+    {
+      "judul": "Operator Forklift",
+      "mulai": "2090-01-05",
+      "selesai": "2090-01-09",
+      "tempat": "Jakarta",
+      "sumber": "https://contoh-selamat.example/jadwal/",
+      "dicek": "2026-12-10"
+    },
+    {
+      "judul": "Juru Ikat (Rigger)",
+      "mulai": "2090-01-08",
+      "selesai": "2090-01-10",
+      "tempat": "Daring",
+      "sumber": "https://contoh-selamat.example/jadwal/",
+      "dicek": "2026-12-10"
+    }
+  ],
+  "sumber": [
+    "https://contoh-selamat.example/"
+  ],
+  "dicek": "2026-12-10",
+  "deskripsi": {
+    "id": "PT Contoh Selamat adalah perusahaan contoh untuk tes yang menawarkan pelatihan K3 dan riksa uji di Jakarta.",
+    "en": "PT Contoh Selamat is a test fixture company offering OHS training and inspection and testing services in Jakarta."
+  },
+  "deskripsiSumber": "https://contoh-selamat.example/"
 }

@@ -14,5 +14,10 @@
   "sumber": [
     "https://www.midiatama.co.id/jadwal?group_id=2&trainJenis=1"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Mitra Dinamis Yang Utama (Midiatama Academy) berkantor di Kembangan, Jakarta Barat, dan menyelenggarakan pelatihan dan sertifikasi K3, refreshment lisensi K3, serta konsultasi SMK3.",
+    "en": "PT Mitra Dinamis Yang Utama (Midiatama Academy) is based in Kembangan, West Jakarta, and runs OHS training and certification, OHS licence refreshers, and SMK3 consulting."
+  },
+  "deskripsiSumber": "https://www.midiatama.co.id/"
 }

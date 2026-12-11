@@ -13,5 +13,12 @@
   "sumber": [
     "https://www.insurinadhiraya.com/pjk3-balikpapan/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Insurin Adhiraya, didirikan pada 16 Agustus 2006, adalah lembaga pelatihan dan konsultasi di Balikpapan untuk manajemen bisnis, manajemen SDM, manajemen mutu, serta keselamatan dan kesehatan kerja.",
+    "en": "PT Insurin Adhiraya, founded on 16 August 2006, is a training and consulting institution in Balikpapan covering business management, human resources, quality management, and occupational safety and health."
+  },
+  "deskripsiSumber": "https://www.insurinadhiraya.com/profil-insulin-adhiraya-insurin-adhiraya/",
+  "logo": "pt-insurin-adhiraya.webp",
+  "logoSumber": "https://www.insurinadhiraya.com/wp-content/uploads/2025/04/revisi-logo-insurin-april-2025.png"
 }

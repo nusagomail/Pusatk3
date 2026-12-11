@@ -132,5 +132,12 @@
   "sumber": [
     "https://www.garudasystrain.co.id/training/ak3u-bnsp/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Garuda Systrain Interindo bergerak di bidang jasa keselamatan dan kesehatan kerja, dengan pelatihan dan uji kompetensi K3 skema Kemnaker dan BNSP yang dijadwalkan di berbagai kota.",
+    "en": "PT Garuda Systrain Interindo works in occupational safety and health services, with OHS training and competency assessment under the Kemnaker and BNSP schemes scheduled in many cities."
+  },
+  "deskripsiSumber": "https://www.garudasystrain.co.id/about",
+  "logo": "pt-garuda-systrain-interindo.webp",
+  "logoSumber": "https://www.garudasystrain.co.id/images/garuda-logo-transparent.webp"
 }

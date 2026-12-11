@@ -18,5 +18,12 @@
   "sumber": [
     "https://saranak3.co.id/pelatihan-k3-batam/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Sarana Katiga Nusantara adalah lembaga pelatihan dan sertifikasi K3 dengan program sertifikasi kompetensi skema Kemnaker dan BNSP, serta layanan konsultan K3.",
+    "en": "PT Sarana Katiga Nusantara is an OHS training and certification institution with competency certification under the Kemnaker and BNSP schemes, and OHS consulting services."
+  },
+  "deskripsiSumber": "https://saranak3.co.id/tentang-kami/",
+  "logo": "pt-sarana-katiga-nusantara.webp",
+  "logoSumber": "https://saranak3.co.id/wp-content/uploads/2025/10/logo-saranak3coid-scaled.png"
 }

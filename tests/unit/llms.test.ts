@@ -8,6 +8,8 @@ const site = new URL('https://pusatk3.id');
 const p: Perusahaan = {
   slug: 'pt-uji', nama: 'PT Uji', kota: 'surabaya', telepon: '031-1234567', wa: '6281234567890', alamat: 'Jl. Uji 1',
   layanan: ['riksa-uji'], jadwal: [], sumber: ['https://uji.example/'], dicek: '2026-12-01',
+  deskripsi: { id: 'PT Uji menawarkan riksa uji pesawat angkat di Surabaya.', en: 'PT Uji offers lifting equipment inspection in Surabaya.' },
+  deskripsiSumber: 'https://uji.example/tentang/',
 };
 const artikel = [{ judul: 'Apa itu PJK3?', deskripsi: 'Ringkasan.', path: '/blog/apa-itu-pjk3/' }];
 
@@ -28,6 +30,9 @@ describe('llms-full.txt', () => {
     expect(txt).not.toContain('031-1234567');
     expect(txt).not.toContain('6281234567890');
     expect(txt).not.toContain('Jl. Uji');
+  });
+  it('memuat deskripsi singkat perusahaan', () => {
+    expect(txt).toContain('PT Uji menawarkan riksa uji pesawat angkat di Surabaya.');
   });
   it('kota tanpa perusahaan ditulis "belum ada"', () => {
     expect(txt).toMatch(/## Makassar\n\nBelum ada/);

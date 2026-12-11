@@ -50,13 +50,15 @@ export function itemListJsonLd(site: URL, nama: string, items: { nama: string; p
 /** Perusahaan di direktori: hanya data yang tertulis di sumber publiknya (tanpa rating atau ulasan). */
 export function perusahaanJsonLd(
   site: URL,
-  p: { nama: string; slug: string; situs?: string; telepon?: string; alamat?: string; kotaNama?: string },
+  p: { nama: string; slug: string; situs?: string; telepon?: string; alamat?: string; kotaNama?: string; deskripsi?: string; logo?: string },
 ): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: p.nama,
     url: abs(site, `/perusahaan/${p.slug}/`),
+    ...(p.deskripsi ? { description: p.deskripsi } : {}),
+    ...(p.logo ? { logo: abs(site, `/logo/${p.logo}`) } : {}),
     ...(p.situs ? { sameAs: [p.situs] } : {}),
     ...(p.telepon ? { telephone: p.telepon } : {}),
     ...(p.alamat || p.kotaNama

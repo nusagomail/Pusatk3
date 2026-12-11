@@ -41,7 +41,7 @@ export function buatLlmsFull(site: URL, perusahaan: Perusahaan[], artikel: Artik
   const perKota = KOTA.map((k) => {
     const daftar = perusahaan.filter((p) => p.kota === k.slug);
     const isi = daftar.length
-      ? daftar.map((p) => `- [${p.nama}](${abs(site, `/perusahaan/${p.slug}/`)}): ${p.layanan.map(label).join(', ')}; dicek ${p.dicek}`).join('\n')
+      ? daftar.map((p) => `- [${p.nama}](${abs(site, `/perusahaan/${p.slug}/`)}): ${p.layanan.map(label).join(', ')}; dicek ${p.dicek}. ${p.deskripsi.id}`).join('\n')
       : 'Belum ada perusahaan yang tercatat.';
     return `## ${k.nama}\n\n${isi}`;
   });

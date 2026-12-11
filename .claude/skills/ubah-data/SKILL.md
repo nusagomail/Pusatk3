@@ -24,6 +24,14 @@ description: Gunakan saat menambah, memperbarui, atau menghapus perusahaan dan j
 4. Jangan menyalin klaim "PJK3 resmi", "terakreditasi", "terpercaya", "terbaik". Klaim status hanya di `klaim[]`
    dengan sumber resmi pemerintah.
 5. Nomor telepon dan WhatsApp perusahaan ditulis seperti di situsnya.
+6. Deskripsi: buka halaman "Tentang kami" (atau beranda) perusahaan, tulis `deskripsi.id` dan `deskripsi.en` 40–240
+   karakter hanya dari fakta yang tertulis (kegiatan, layanan, kota, tahun berdiri). Tanpa kata klaim (terpercaya,
+   terbaik, resmi, profesional, berpengalaman, trusted, best, official, certified, professional, dst.; daftar lengkap di
+   `tests/unit/data-perusahaan.test.ts`). Isi `deskripsiSumber` dengan halaman yang dibaca.
+7. Logo: ambil gambar logo di kepala situs perusahaan (satu permintaan). Raster: `sharp(...).trim().resize({ width: 240,
+   height: 120, fit: 'inside' }).webp()`; SVG: svgo dengan `removeScripts`, `removeStyleElement`, hapus atribut `style`,
+   `on*`, `href`. Simpan sebagai `public/logo/<slug>.webp|svg`, isi `logo` dan `logoSumber`. Periksa tampilannya di latar
+   putih: logo putih, terpotong, atau merek lain tidak dipakai (tampil inisial).
 
 ## Koreksi atau hapus atas permintaan
 

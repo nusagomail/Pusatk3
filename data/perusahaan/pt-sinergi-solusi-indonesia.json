@@ -4,8 +4,22 @@
   "alamat": "Tamansari Hive Office 7th Floor, Jl. D. I. Panjaitan, Cipinang Cempedak, Jatinegara, Jakarta Timur 13350",
   "wa": "+62 811-9334-860",
   "situs": "https://synergysolusi.com/",
-  "layanan": ["pelatihan"],
-  "pelatihan": ["Ahli K3 Umum", "Operator Forklift dan Pallet Mover"],
-  "sumber": ["https://synergysolusi.com/training-sertifikasi-kemnaker-jakarta/"],
-  "dicek": "2026-12-11"
+  "layanan": [
+    "pelatihan"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum",
+    "Operator Forklift dan Pallet Mover"
+  ],
+  "sumber": [
+    "https://synergysolusi.com/training-sertifikasi-kemnaker-jakarta/"
+  ],
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "Sejak 2008, Synergy Solusi mengembangkan keahlian di bidang teknis, mutu, kesehatan, keselamatan, keamanan, energi, dan lingkungan, dan merupakan bagian dari ekosistem Proxsis & Co.",
+    "en": "Since 2008, Synergy Solusi has built expertise in technical fields, quality, health, safety, security, energy, and environment, and is part of the Proxsis & Co. group."
+  },
+  "deskripsiSumber": "https://synergysolusi.com/tentang-2/",
+  "logo": "pt-sinergi-solusi-indonesia.webp",
+  "logoSumber": "https://synergysolusi.com/wp-content/uploads/2026/10/synergy-brand-guide-20261022-primary-web.png"
 }

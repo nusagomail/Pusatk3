@@ -10,5 +10,12 @@
   "sumber": [
     "https://barheswa.com/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Batam Rhezky Swadaya (BRS) di Batam menawarkan pemeriksaan, pengujian, dan sertifikasi peralatan K3, antara lain pesawat angkat dan angkut, instalasi listrik dan penyalur petir, bejana tekan, dan elevator.",
+    "en": "PT Batam Rhezky Swadaya (BRS) in Batam offers inspection, testing, and certification of K3 equipment, including lifting equipment, electrical and lightning protection installations, pressure vessels, and elevators."
+  },
+  "deskripsiSumber": "https://barheswa.com/",
+  "logo": "pt-batam-rhezky-swadaya.webp",
+  "logoSumber": "https://barheswa.com/pics/brs_logo.png"
 }

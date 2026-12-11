@@ -5,7 +5,20 @@
   "telepon": "(021) 8099 0537",
   "wa": "+62 878-8774-5141",
   "situs": "https://sembilanglobalraya.com/",
-  "layanan": ["riksa-uji", "konsultasi", "pelatihan"],
-  "sumber": ["https://sembilanglobalraya.com/"],
-  "dicek": "2026-12-11"
+  "layanan": [
+    "riksa-uji",
+    "konsultasi",
+    "pelatihan"
+  ],
+  "sumber": [
+    "https://sembilanglobalraya.com/"
+  ],
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Sembilan Global Raya (PT SGR) bergerak di bidang jasa keselamatan dan kesehatan kerja serta pengujian teknik, meliputi pelatihan, riksa uji, dan konsultasi K3.",
+    "en": "PT Sembilan Global Raya (PT SGR) works in occupational safety and health services and technical testing, covering OHS training, inspection and testing, and consulting."
+  },
+  "deskripsiSumber": "https://sembilanglobalraya.com/tentang-kami/",
+  "logo": "pt-sembilan-global-raya.webp",
+  "logoSumber": "https://sembilanglobalraya.com/wp-content/uploads/2024/12/cropped-logo_link_120.png"
 }

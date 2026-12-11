@@ -14,6 +14,14 @@ test.describe('direktori (fixture)', () => {
     await expect(page.locator('main')).toContainText('Dicek');
   });
 
+  test('perusahaan tanpa logo menampilkan inisial dan deskripsi bersumber', async ({ page }) => {
+    await page.goto('/perusahaan/pt-contoh-selamat/');
+    await expect(page.locator('main [data-inisial]').first()).toHaveText('CS');
+    await expect(page.locator('main')).toContainText('perusahaan contoh untuk tes');
+    await page.goto('/kota/surabaya/');
+    await expect(page.locator('main [data-inisial]').first()).toBeVisible();
+  });
+
   test('perusahaan tanpa jadwal dan tanpa situs tidak punya bagian jadwal atau tautan kosong', async ({ page }) => {
     await page.goto('/perusahaan/cv-contoh-aman/');
     await expect(page.locator('#jadwal')).toHaveCount(0);
