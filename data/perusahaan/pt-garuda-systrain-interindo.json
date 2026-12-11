@@ -1,0 +1,136 @@
+{
+  "nama": "PT Garuda Systrain Interindo",
+  "kota": "jabodetabek",
+  "alamat": "Gg. Cemara, RT.02/RW.07, Bubulak, Bogor Barat, Kota Bogor, Jawa Barat 16115",
+  "wa": "+62 811-9118-221",
+  "situs": "https://www.garudasystrain.co.id/",
+  "layanan": [
+    "pelatihan",
+    "riksa-uji",
+    "konsultasi"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum (BNSP)",
+    "Auditor SMK3",
+    "Petugas P3K",
+    "Ahli K3 Listrik"
+  ],
+  "jadwal": [
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2026-12-14",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-15",
+      "tempat": "Bandung",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-03-23",
+      "selesai": "2027-03-29",
+      "tempat": "Bandung",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2026-12-14",
+      "selesai": "2026-12-18",
+      "tempat": "Medan",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-02-09",
+      "selesai": "2027-02-15",
+      "tempat": "Medan",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2026-12-14",
+      "selesai": "2026-12-18",
+      "tempat": "Batam",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-02-09",
+      "selesai": "2027-02-15",
+      "tempat": "Batam",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-15",
+      "tempat": "Jakarta",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-02-09",
+      "selesai": "2027-02-15",
+      "tempat": "Jakarta",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-03-23",
+      "selesai": "2027-03-29",
+      "tempat": "Jakarta",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-15",
+      "tempat": "Balikpapan",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-03-23",
+      "selesai": "2027-03-29",
+      "tempat": "Balikpapan",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-15",
+      "tempat": "Makassar",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (BNSP)",
+      "mulai": "2027-02-09",
+      "selesai": "2027-02-15",
+      "tempat": "Surabaya",
+      "sumber": "https://www.garudasystrain.co.id/training/ak3u-bnsp/",
+      "dicek": "2026-12-11"
+    }
+  ],
+  "sumber": [
+    "https://www.garudasystrain.co.id/training/ak3u-bnsp/"
+  ],
+  "dicek": "2026-12-11"
+}

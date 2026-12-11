@@ -1,0 +1,101 @@
+{
+  "nama": "PT Phitagoras Global Duta",
+  "kota": "jabodetabek",
+  "alamat": "Ruko Bidex Blok F3 & F5, Jl Pahlawan Seribu BSD City, Serpong, Tangerang Selatan 15321",
+  "telepon": "(021) 3892 9180",
+  "wa": "+62 8118 822110",
+  "situs": "https://www.phitagoras.co.id/",
+  "layanan": [
+    "pelatihan"
+  ],
+  "pelatihan": [
+    "Ahli K3 Umum (sertifikasi Kemnaker)",
+    "NEBOSH International General Certificate"
+  ],
+  "jadwal": [
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-01-18",
+      "selesai": "2027-02-02",
+      "tempat": "Jakarta",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-01-20",
+      "selesai": "2027-02-04",
+      "tempat": "Bekasi (blended)",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-02-01",
+      "selesai": "2027-02-17",
+      "tempat": "Jakarta",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-02-02",
+      "selesai": "2027-02-18",
+      "tempat": "Bekasi (blended)",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-04-14",
+      "selesai": "2027-04-29",
+      "tempat": "Bekasi (blended)",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-04-19",
+      "selesai": "2027-05-04",
+      "tempat": "Jakarta",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-04-27",
+      "selesai": "2027-05-13",
+      "tempat": "Bekasi (blended)",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-05-24",
+      "selesai": "2027-06-09",
+      "tempat": "Jakarta",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-06-09",
+      "selesai": "2027-06-24",
+      "tempat": "Bekasi (blended)",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Ahli K3 Umum (Kemnaker)",
+      "mulai": "2027-06-14",
+      "selesai": "2027-06-29",
+      "tempat": "Jakarta",
+      "sumber": "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html",
+      "dicek": "2026-12-11"
+    }
+  ],
+  "sumber": [
+    "https://www.phitagoras.co.id/training-ahli-k3-ak3-umum.html"
+  ],
+  "dicek": "2026-12-11"
+}
