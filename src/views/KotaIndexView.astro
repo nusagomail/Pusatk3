@@ -1,47 +1,76 @@
 ---
+// Daftar wilayah, dipisah per jenis: pelatihan K3 dan jasa K3 (keputusan pemilik, 2026-12-11: tidak dicampur).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { diKota } from '../lib/perusahaan';
+import { denganLayanan, hariIniJakarta, jadwalMendatang, perusahaanJasa, wilayahTempat } from '../lib/perusahaan';
 import { KOTA } from '../data/kota';
-import { alternatesOf, kotaPath, pagePath } from '../i18n/routes';
+import { alternatesOf, jasaKotaPath, pagePath, pelatihanKotaPath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
 
 interface Props { locale?: Locale }
 const { locale = 'id' } = Astro.props;
+const en = locale === 'en';
 const copy = {
   id: {
     title: 'Direktori K3 per Kota | Pusat K3',
     description: 'Direktori K3 per kota: pelatihan K3, jasa riksa uji, audit SMK3, dan konsultan K3 di Jabodetabek, Surabaya, Bandung, Medan, dan kota besar lain.',
     crumb: 'Kota',
     h1: 'Direktori K3 per kota',
-    lead: 'Pilih kota untuk melihat jadwal pelatihan dan perusahaan K3 di wilayah itu.',
+    lead: 'Pilih wilayah untuk pelatihan K3 atau untuk jasa riksa uji, audit SMK3, dan konsultan. Keduanya dipisah agar tidak tercampur.',
+    pelatihan: 'Pelatihan K3 per wilayah',
+    jasa: 'Jasa riksa uji, audit SMK3, dan konsultan per wilayah',
   },
   en: {
     title: 'K3 Directory by City | Pusat K3',
     description: 'K3 directory by city: K3 training, inspection and testing, SMK3 audits, and K3 consultants in Jabodetabek, Surabaya, Bandung, Medan, and other major cities.',
     crumb: 'Cities',
     h1: 'K3 directory by city',
-    lead: 'Choose a city to see training schedules and K3 companies in that area.',
+    lead: 'Choose an area for K3 training, or for K3 inspection, SMK3 audit, and consulting services. The two are kept separate.',
+    pelatihan: 'K3 training by area',
+    jasa: 'K3 inspection, SMK3 audit, and consulting services by area',
   },
 }[locale];
 const path = pagePath('cities', locale);
 const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
+const jadwal = jadwalMendatang(hariIniJakarta());
+const penyelenggara = denganLayanan('pelatihan');
+const jasa = perusahaanJasa();
+const n = (x: number, satu: string, banyak: string) => `${x} ${en && x !== 1 ? banyak : satu}`;
+const kelompok = [
+  {
+    id: 'pelatihan',
+    judul: copy.pelatihan,
+    kartu: KOTA.map((k) => {
+      const j = jadwal.filter((x) => wilayahTempat(x.tempat) === k.slug).length;
+      const p = penyelenggara.filter((x) => x.kota === k.slug).length;
+      return { k, href: pelatihanKotaPath(k.slug, locale), ket: `${n(j, en ? 'schedule' : 'jadwal', 'schedules')} · ${n(p, en ? 'provider' : 'penyelenggara', 'providers')}` };
+    }),
+  },
+  {
+    id: 'jasa',
+    judul: copy.jasa,
+    kartu: KOTA.map((k) => ({ k, href: jasaKotaPath(k.slug, locale), ket: t(locale).hasilJasa(jasa.filter((x) => x.kota === k.slug).length) })),
+  },
+];
 ---
 <BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('cities')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
   <PageHeader adegan="kota" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
-  <section class="container-site py-10">
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {KOTA.map((k) => (
-        <li>
-          <a href={kotaPath(k.slug, locale)} class="block h-full rounded-[var(--radius-card)] border border-border bg-surface p-4 hover:border-hijau-teks">
-            <span class="block text-lg font-bold text-hijau-teks">{k.nama}</span>
-            <span class="mt-1 block text-sm text-muted">{k.cakupan.join(', ')}</span>
-            <span class="mt-2 block text-xs font-semibold">{t(locale).perusahaan(diKota(k.slug).length)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {kelompok.map((g, i) => (
+    <section id={g.id} class:list={['container-site', i === 0 ? 'pt-10 pb-6' : 'pb-14']} aria-labelledby={`judul-${g.id}`}>
+      <h2 id={`judul-${g.id}`} class="mb-3 text-xl font-extrabold">{g.judul}</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {g.kartu.map((c) => (
+          <li>
+            <a href={c.href} class="block h-full rounded-[var(--radius-card)] border border-border bg-surface p-4 hover:border-hijau-teks">
+              <span class="block text-lg font-bold text-hijau-teks">{c.k.nama}</span>
+              <span class="mt-1 block text-sm text-muted">{c.k.cakupan.join(', ')}</span>
+              <span class="mt-2 block text-xs font-semibold">{c.ket}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </BaseLayout>

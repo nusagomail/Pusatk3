@@ -1,12 +1,12 @@
 ---
 // Beranda: desain gabungan A + C (pemilik, 2026-12-11). Hero hijau dengan dua pintu, garis rambu, lalu isi terang.
-// Netral: tidak ada perusahaan yang ditonjolkan; beranda hanya menampilkan jadwal per tanggal dan jumlah per kota.
+// Netral: tidak ada perusahaan yang ditonjolkan; beranda hanya menampilkan jadwal per tanggal dan jumlah per wilayah.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PilihKota from '../components/PilihKota.astro';
+import PilihWilayah from '../components/PilihWilayah.astro';
 import DaftarJadwal from '../components/DaftarJadwal.astro';
 import { websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { hariIniJakarta, jadwalMendatang, semuaPerusahaan } from '../lib/perusahaan';
+import { hariIniJakarta, jadwalMendatang, perusahaanJasa, semuaPerusahaan } from '../lib/perusahaan';
 import { KATEGORI, labelKategori, ringkasKategori } from '../data/kategori';
 import { KOTA } from '../data/kota';
 import PostCard from '../components/PostCard.astro';
@@ -29,7 +29,8 @@ const copy = {
       { judul: 'Cari pelatihan K3', ket: 'Ahli K3 Umum, operator, juru ikat, dan lainnya' },
       { judul: 'Cari jasa riksa uji & audit', ket: 'Pesawat angkat, bejana tekan, listrik, SMK3' },
     ],
-    pilihKota: 'Pilih kota',
+    wilayahPelatihan: 'Pelatihan K3 per wilayah',
+    wilayahJasa: 'Jasa riksa uji, audit, dan konsultan per wilayah',
     jadwal: 'Jadwal pelatihan terdekat',
     semuaJadwal: 'Semua jadwal',
     jenis: 'Jenis layanan',
@@ -48,7 +49,8 @@ const copy = {
       { judul: 'Find K3 training', ket: 'General K3 expert, operators, riggers, and more' },
       { judul: 'Find inspection & audit services', ket: 'Lifting equipment, pressure vessels, electrical, SMK3' },
     ],
-    pilihKota: 'Choose a city',
+    wilayahPelatihan: 'K3 training by area',
+    wilayahJasa: 'Inspection, audit, and consulting services by area',
     jadwal: 'Upcoming training schedules',
     semuaJadwal: 'All schedules',
     jenis: 'Types of services',
@@ -61,7 +63,8 @@ const copy = {
 }[locale];
 
 const semua = semuaPerusahaan();
-const jumlah = Object.fromEntries(KOTA.map((k) => [k.slug, semua.filter((p) => p.kota === k.slug).length]));
+const jasa = perusahaanJasa();
+const jumlahJasa = Object.fromEntries(KOTA.map((k) => [k.slug, jasa.filter((p) => p.kota === k.slug).length]));
 const jadwal = jadwalMendatang(hariIniJakarta());
 const pintu = [
   { href: pagePath('training', locale), ...copy.pintu[0]!, kelas: 'btn-kuning' },
@@ -94,8 +97,10 @@ const path = pagePath('home', locale);
   <div class="strip-rambu" aria-hidden="true"></div>
 
   <section class="container-site py-8" aria-labelledby="judul-kota">
-    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.pilihKota}</h2>
-    <PilihKota jumlah={jumlah} />
+    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.wilayahPelatihan}</h2>
+    <PilihWilayah jenis="pelatihan" semua={false} />
+    <h2 class="mt-5 mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.wilayahJasa}</h2>
+    <PilihWilayah jenis="jasa" semua={false} jumlah={jumlahJasa} />
   </section>
 
   <section id="jadwal" class="container-site pb-10" aria-labelledby="judul-jadwal">

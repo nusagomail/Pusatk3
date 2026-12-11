@@ -27,6 +27,12 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 - Desain: hijau K3 dan kuning rambu, kesan profesional. Kepala halaman hijau dengan garis rambu (`.strip-rambu`), isi
   terang dengan kartu bersih. Logo: tulisan "Pusat" + label kuning "K3" berbingkai rambu (`Logo.astro`, `LabelK3.astro`).
 - Blog wajib ada (artikel K3 dari teks peraturan, dengan pasal).
+- Pelatihan dan jasa tidak dicampur (2026-12-11): halaman wilayah terpisah `/pelatihan/<kota>/` (jadwal yang diadakan di
+  wilayah itu menurut `tempat`, penyelenggara yang berkantor di sana) dan `/jasa/<kota>/` (perusahaan jasa yang berkantor
+  di sana). `/kota/<kota>/` hanya pintu ke keduanya. Kartu perusahaan di halaman pelatihan menampilkan pelatihannya saja,
+  di halaman jasa layanan jasanya saja. Kolom cari dan filter (bulan untuk pelatihan, jenis jasa untuk jasa) menyaring
+  di peramban tanpa mengirim apa pun (`Saring.astro`, `src/scripts/saring.ts`, `src/lib/saring.ts`), tersimpan di alamat
+  (`?q=&bulan=&jenis=`); tanpa JavaScript semua data tampil.
 - Dua bahasa untuk seluruh situs, termasuk blog: klien bisa perusahaan PMA, bukan hanya PMDN. Bahasa Indonesia tetap
   utama (`/`, `x-default`); bahasa Inggris di `/en/` dengan alamat Inggris (`/en/training/`, `/en/companies/<slug>/`).
 
@@ -111,6 +117,7 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 | Teks halaman ID dan EN (beranda, pelatihan, jasa, kota, perusahaan, peraturan, tentang, kontak, privasi, 404) | `src/views/*View.astro` (objek `copy`) |
 | Alamat ID/EN, label UI bersama | `src/i18n/routes.ts`, `src/i18n/{ui,id,en}.ts` |
 | Data perusahaan dan jadwal | `data/perusahaan/*.json`, `src/lib/perusahaan.ts` |
+| Wilayah per jenis, kolom cari dan filter | `src/components/{PilihWilayah,Saring}.astro`, `src/scripts/saring.ts`, `src/lib/saring.ts`, `wilayahTempat()` di `src/lib/perusahaan.ts` |
 | Kategori layanan (label ID/EN), kota | `src/data/kategori.ts`, `src/data/kota.ts` |
 | Peraturan | `data/peraturan-daftar.json`, `scripts/ambil_peraturan.py`, `src/lib/peraturan.ts`, `src/views/PeraturanView.astro` |
 | Artikel blog | `src/content/blog/{id,en}/*.mdx`, `src/lib/blog.ts`, `src/views/{BlogIndexView,PostView}.astro` |

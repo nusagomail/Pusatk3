@@ -20,6 +20,9 @@ const PAGES: Record<PageKey, Record<Locale, string>> = {
 
 export const pagePath = (key: PageKey, locale: Locale): string => PAGES[key][locale];
 export const kotaPath = (slug: string, locale: Locale) => `${pagePath('cities', locale)}${slug}/`;
+/** Halaman wilayah per jenis: pelatihan dan jasa tidak dicampur. */
+export const pelatihanKotaPath = (slug: string, locale: Locale) => `${pagePath('training', locale)}${slug}/`;
+export const jasaKotaPath = (slug: string, locale: Locale) => `${pagePath('services', locale)}${slug}/`;
 export const perusahaanPath = (slug: string, locale: Locale) => `${locale === 'en' ? '/en/companies/' : '/perusahaan/'}${slug}/`;
 export const blogPath = (slug: string, locale: Locale) => `${pagePath('blog', locale)}${slug}/`;
 export const blogIndexPath = (locale: Locale, page = 1) =>
@@ -40,6 +43,10 @@ export function pasanganAlamat(path: string): Alternates | undefined {
   }
   const m = /^\/(?:kota|en\/cities)\/([a-z0-9-]+)\/$/.exec(path) ?? undefined;
   if (m) return { id: kotaPath(m[1]!, 'id'), en: kotaPath(m[1]!, 'en') };
+  const pk = /^\/(?:pelatihan|en\/training)\/([a-z0-9-]+)\/$/.exec(path) ?? undefined;
+  if (pk) return { id: pelatihanKotaPath(pk[1]!, 'id'), en: pelatihanKotaPath(pk[1]!, 'en') };
+  const jk = /^\/(?:jasa|en\/services)\/([a-z0-9-]+)\/$/.exec(path) ?? undefined;
+  if (jk) return { id: jasaKotaPath(jk[1]!, 'id'), en: jasaKotaPath(jk[1]!, 'en') };
   const p = /^\/(?:perusahaan|en\/companies)\/([a-z0-9-]+)\/$/.exec(path) ?? undefined;
   if (p) return { id: perusahaanPath(p[1]!, 'id'), en: perusahaanPath(p[1]!, 'en') };
   return undefined;

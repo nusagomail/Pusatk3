@@ -404,3 +404,9 @@
     color: var(--color-text);
   }
 }
+
+/* Item yang disembunyikan filter di halaman pelatihan dan jasa (src/scripts/saring.ts). Terpisah dari atribut
+   `hidden` milik skrip jadwal-lewat agar filter tidak memunculkan kembali jadwal yang sudah lewat. */
+[data-tersaring] {
+  display: none !important;
+}

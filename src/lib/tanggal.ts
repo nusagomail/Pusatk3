@@ -34,3 +34,9 @@ export function rentang(mulai: string, selesai: string, locale: Locale = 'id'): 
   if (a.t === z.t) return `${a.h} ${B[a.b]} – ${z.h} ${B[z.b]} ${z.t}`;
   return `${tanggalPanjang(mulai, locale)} – ${tanggalPanjang(selesai, locale)}`;
 }
+
+/** "2027-01" → "Januari 2027" (filter bulan jadwal). */
+export const bulanTahun = (ym: string, locale: Locale = 'id') => {
+  const [t, b] = ym.split('-').map(Number);
+  return `${BULAN[locale][b! - 1]} ${t}`;
+};

@@ -5,19 +5,20 @@ import KartuJadwal from './KartuJadwal.astro';
 import Kosong from './Kosong.astro';
 import { localeDari, t } from '../i18n/ui';
 
-interface Props { jadwal: JadwalPerusahaan[]; path: string; batas?: number; tampilPerusahaan?: boolean }
-const { jadwal, path, batas, tampilPerusahaan } = Astro.props;
+interface Props { jadwal: JadwalPerusahaan[]; path: string; batas?: number; tampilPerusahaan?: boolean; kosong?: string }
+const { jadwal, path, batas, tampilPerusahaan, kosong } = Astro.props;
 const tampil = batas ? jadwal.slice(0, batas) : jadwal;
 const T = t(localeDari(path));
+const apa = kosong ?? T.jadwalKosong;
 ---
 <div data-daftar-jadwal>
   {tampil.length ? (
     <>
       <ul class="grid gap-3 md:grid-cols-2">{tampil.map((j) => <KartuJadwal j={j} tampilPerusahaan={tampilPerusahaan} />)}</ul>
-      <Kosong apa={T.jadwalKosong} path={path} cadangan />
+      <Kosong apa={apa} path={path} cadangan />
     </>
   ) : (
-    <Kosong apa={T.jadwalKosong} path={path} />
+    <Kosong apa={apa} path={path} />
   )}
   <p class="mt-3 text-xs text-muted">{T.jadwalCatatan}</p>
 </div>

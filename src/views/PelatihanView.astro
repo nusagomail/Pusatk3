@@ -1,68 +1,95 @@
 ---
+// Halaman pelatihan K3: semua wilayah (/pelatihan/) atau satu wilayah (/pelatihan/<kota>/). Hanya pelatihan:
+// jasa riksa uji, audit, dan konsultan ada di halaman jasa (keputusan pemilik, 2026-12-11: tidak dicampur).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import PilihKota from '../components/PilihKota.astro';
+import PilihWilayah from '../components/PilihWilayah.astro';
+import Saring from '../components/Saring.astro';
 import DaftarJadwal from '../components/DaftarJadwal.astro';
 import KartuPerusahaan from '../components/KartuPerusahaan.astro';
 import Kosong from '../components/Kosong.astro';
 import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { denganLayanan, hariIniJakarta, jadwalMendatang } from '../lib/perusahaan';
-import { alternatesOf, pagePath, perusahaanPath } from '../i18n/routes';
+import { denganLayanan, hariIniJakarta, jadwalMendatang, wilayahTempat } from '../lib/perusahaan';
+import type { Kota } from '../data/kota';
+import { alternatesOf, pagePath, pelatihanKotaPath, perusahaanPath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
 
-interface Props { locale?: Locale }
-const { locale = 'id' } = Astro.props;
+interface Props { locale?: Locale; k?: Kota }
+const { locale = 'id', k } = Astro.props;
+const cakupan = k && k.cakupan.length > 1 ? ` (${k.cakupan.join(', ')})` : '';
 const copy = {
   id: {
-    title: 'Pelatihan K3: Jadwal dan Penyelenggara di Kota Besar | Pusat K3',
-    description: 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan daftar penyelenggara, dengan tautan ke sumber setiap jadwal.',
+    title: k ? `Pelatihan K3 ${k.nama}: Jadwal dan Penyelenggara | Pusat K3` : 'Pelatihan K3: Jadwal dan Penyelenggara di Kota Besar | Pusat K3',
+    description: k
+      ? `Pelatihan K3 ${k.nama}${cakupan}: jadwal yang diadakan di wilayah ini dan penyelenggara yang berkantor di sini, dengan sumber setiap jadwal.`
+      : 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan daftar penyelenggara, dengan tautan ke sumber setiap jadwal.',
     crumb: 'Pelatihan K3',
-    h1: 'Pelatihan K3',
-    lead: 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar.',
-    perKota: 'Per kota',
-    jadwal: 'Jadwal terdekat',
-    penyelenggara: 'Penyelenggara pelatihan K3',
-    kosong: 'penyelenggara pelatihan K3',
+    h1: k ? `Pelatihan K3 ${k.nama}` : 'Pelatihan K3',
+    lead: k
+      ? `Pelatihan K3 ${k.nama}${cakupan}: jadwal yang diadakan di wilayah ini dan penyelenggara yang berkantor di sini. Hubungi penyelenggara langsung untuk mendaftar.`
+      : 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar.',
+    perKota: 'Per wilayah',
+    jadwal: k ? `Jadwal pelatihan di ${k.nama}` : 'Jadwal terdekat',
+    penyelenggara: k ? `Penyelenggara pelatihan K3 berkantor di ${k.nama}` : 'Penyelenggara pelatihan K3',
+    kosong: k ? `penyelenggara pelatihan K3 yang berkantor di ${k.nama}` : 'penyelenggara pelatihan K3',
+    jadwalKosong: k ? `jadwal pelatihan K3 di ${k.nama}` : undefined,
   },
   en: {
-    title: 'K3 Training: Schedules and Providers in Major Cities | Pusat K3',
-    description: 'K3 training in major Indonesian cities: upcoming schedules and a list of training providers, with links to the source of every schedule.',
+    title: k ? `K3 Training ${k.nama}: Schedules and Providers | Pusat K3` : 'K3 Training: Schedules and Providers in Major Cities | Pusat K3',
+    description: k
+      ? `K3 training ${k.nama}${cakupan}: schedules held in this area and providers based here, with links to the source of every schedule.`
+      : 'K3 training in major Indonesian cities: upcoming schedules and a list of training providers, with links to the source of every schedule.',
     crumb: 'K3 training',
-    h1: 'K3 training',
-    lead: 'K3 training in major Indonesian cities: upcoming schedules and their providers. Contact the provider directly to register.',
-    perKota: 'By city',
-    jadwal: 'Upcoming schedules',
-    penyelenggara: 'K3 training providers',
-    kosong: 'K3 training providers yet',
+    h1: k ? `K3 training ${k.nama}` : 'K3 training',
+    lead: k
+      ? `K3 training ${k.nama}${cakupan}: schedules held in this area and providers based here. Contact the provider directly to register.`
+      : 'K3 training in major Indonesian cities: upcoming schedules and their providers. Contact the provider directly to register.',
+    perKota: 'By area',
+    jadwal: k ? `Training schedules in ${k.nama}` : 'Upcoming schedules',
+    penyelenggara: k ? `K3 training providers based in ${k.nama}` : 'K3 training providers',
+    kosong: k ? `K3 training providers based in ${k.nama} yet` : 'K3 training providers yet',
+    jadwalKosong: k ? `K3 training schedules in ${k.nama} yet` : undefined,
   },
 }[locale];
-const path = pagePath('training', locale);
-const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
-const penyelenggara = denganLayanan('pelatihan');
-const jadwal = jadwalMendatang(hariIniJakarta());
+const induk = pagePath('training', locale);
+const path = k ? pelatihanKotaPath(k.slug, locale) : induk;
+const crumbs = [
+  { name: t(locale).beranda, path: pagePath('home', locale) },
+  { name: copy.crumb, path: induk },
+  ...(k ? [{ name: k.nama, path }] : []),
+];
+const penyelenggara = denganLayanan('pelatihan').filter((p) => !k || p.kota === k.slug);
+const jadwal = jadwalMendatang(hariIniJakarta()).filter((j) => !k || wilayahTempat(j.tempat) === k.slug);
+const bulan = [...new Set(jadwal.map((j) => j.mulai.slice(0, 7)))];
+const alternates = k ? { id: pelatihanKotaPath(k.slug, 'id'), en: pelatihanKotaPath(k.slug, 'en') } : alternatesOf('training');
 const site = getSiteUrl();
 ---
 <BaseLayout
   title={copy.title}
-  description={copy.description}
+  description={copy.description.slice(0, 160)}
   path={path}
-  alternates={alternatesOf('training')}
+  alternates={alternates}
   jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, copy.penyelenggara, penyelenggara.map((p) => ({ nama: p.nama, path: perusahaanPath(p.slug, locale) })))]}
 >
   <PageHeader adegan="pelatihan" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site pt-8" aria-labelledby="judul-kota">
     <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.perKota}</h2>
-    <PilihKota />
+    <PilihWilayah jenis="pelatihan" aktif={k?.slug} />
   </section>
-  <section id="jadwal" class="container-site py-8" aria-labelledby="judul-jadwal">
+  {(jadwal.length > 0 || penyelenggara.length > 0) && (
+    <div class="container-site pt-6">
+      <Saring jenis="pelatihan" bulan={bulan} />
+    </div>
+  )}
+  <section id="jadwal" data-grup="*" class="container-site py-8" aria-labelledby="judul-jadwal">
     <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">{copy.jadwal}</h2>
-    <DaftarJadwal jadwal={jadwal} path={path} />
+    <DaftarJadwal jadwal={jadwal} path={path} kosong={copy.jadwalKosong} />
   </section>
-  <section id="penyelenggara" class="container-site pb-14" aria-labelledby="judul-penyelenggara">
+  <section id="penyelenggara" data-grup="*" class="container-site pb-14" aria-labelledby="judul-penyelenggara">
     <h2 id="judul-penyelenggara" class="mb-3 text-xl font-extrabold">{copy.penyelenggara}</h2>
     {penyelenggara.length ? (
-      <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{penyelenggara.map((p) => <KartuPerusahaan p={p} />)}</ul>
+      <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{penyelenggara.map((p) => <KartuPerusahaan p={p} jenis="pelatihan" />)}</ul>
     ) : (
       <Kosong apa={copy.kosong} path={path} />
     )}

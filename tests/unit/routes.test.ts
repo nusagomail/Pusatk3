@@ -48,3 +48,17 @@ describe('pasanganAlamat (sitemap)', () => {
     expect(pasanganAlamat('/blog/apa-itu-pjk3/')).toBeUndefined();
   });
 });
+
+import { jasaKotaPath, pelatihanKotaPath } from '../../src/i18n/routes';
+describe('wilayah per jenis: pelatihan dan jasa terpisah', () => {
+  it('alamat wilayah pelatihan dan jasa', () => {
+    expect(pelatihanKotaPath('bandung', 'id')).toBe('/pelatihan/bandung/');
+    expect(pelatihanKotaPath('bandung', 'en')).toBe('/en/training/bandung/');
+    expect(jasaKotaPath('batam', 'id')).toBe('/jasa/batam/');
+    expect(jasaKotaPath('batam', 'en')).toBe('/en/services/batam/');
+  });
+  it('pasangan bahasa wilayah', () => {
+    expect(pasanganAlamat('/pelatihan/medan/')).toEqual({ id: '/pelatihan/medan/', en: '/en/training/medan/' });
+    expect(pasanganAlamat('/en/services/medan/')).toEqual({ id: '/jasa/medan/', en: '/en/services/medan/' });
+  });
+});

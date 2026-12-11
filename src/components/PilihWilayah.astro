@@ -1,0 +1,30 @@
+---
+// Tombol wilayah per jenis: di halaman pelatihan menautkan ke /pelatihan/<kota>/, di halaman jasa ke /jasa/<kota>/.
+// Pelatihan dan jasa tidak dicampur (keputusan pemilik, 2026-12-11). `jumlah` opsional: angka di samping nama.
+import { KOTA } from '../data/kota';
+import { jasaKotaPath, pagePath, pelatihanKotaPath } from '../i18n/routes';
+import { localeDari, t } from '../i18n/ui';
+interface Props { jenis: 'pelatihan' | 'jasa'; aktif?: string; jumlah?: Record<string, number>; semua?: boolean }
+const { jenis, aktif, jumlah, semua = true } = Astro.props;
+const locale = localeDari(Astro.url.pathname);
+const T = t(locale);
+const href = (slug: string) => (jenis === 'pelatihan' ? pelatihanKotaPath(slug, locale) : jasaKotaPath(slug, locale));
+const induk = pagePath(jenis === 'pelatihan' ? 'training' : 'services', locale);
+const kelas = (on: boolean) => [
+  'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold',
+  on ? 'border-hijau-teks bg-hijau-muda text-hijau-teks' : 'border-border bg-surface text-text hover:border-hijau-teks',
+];
+---
+<ul class="flex flex-wrap gap-2" aria-label={jenis === 'pelatihan' ? T.wilayahPelatihan : T.wilayahJasa}>
+  {semua && (
+    <li><a href={induk} aria-current={!aktif ? 'page' : undefined} class:list={kelas(!aktif)}>{T.semuaWilayah}</a></li>
+  )}
+  {KOTA.map((k) => (
+    <li>
+      <a href={href(k.slug)} aria-current={aktif === k.slug ? 'page' : undefined} class:list={kelas(aktif === k.slug)}>
+        {k.nama}
+        {jumlah && <span class="text-xs font-medium text-muted">{jumlah[k.slug] ?? 0}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
