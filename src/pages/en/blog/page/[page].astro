@@ -1,0 +1,11 @@
+---
+import BlogIndexView from '../../../../views/BlogIndexView.astro';
+import { jumlahHalamanBlog } from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const last = await jumlahHalamanBlog('en');
+  // Page 1 lives at /en/blog/.
+  return Array.from({ length: Math.max(0, last - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+---
+<BlogIndexView page={Number(Astro.params.page)} locale="en" />

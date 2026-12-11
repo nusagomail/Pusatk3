@@ -20,6 +20,8 @@ export interface Peraturan {
   relasi: Partial<Record<'dicabutOleh' | 'dicabutSebagianOleh' | 'diubahOleh' | 'diubahSebagianOleh' | 'mencabut' | 'mengubah', Rujukan[]>>;
   peran: 'dasar' | 'pjk3' | 'teknis';
   catatan: string;
+  /** Catatan dalam bahasa Inggris (kurasi, di data/peraturan-daftar.json). */
+  catatanEn: string;
 }
 
 interface Berkas { diambil: string; peraturan: Peraturan[] }

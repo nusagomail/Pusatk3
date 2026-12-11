@@ -42,11 +42,14 @@ describe('production build', () => {
     const sm = readDist('sitemap-0.xml', PROD);
     expect(sm).not.toContain('/404');
     expect(sm).toContain('<loc>https://pusatk3.id/</loc>');
+    expect(sm).toContain('<loc>https://pusatk3.id/en/</loc>');
+    expect(sm).toContain('<xhtml:link rel="alternate" hreflang="en-US" href="https://pusatk3.id/en/training/"/>');
+    expect(sm).toContain('<xhtml:link rel="alternate" hreflang="id-ID" href="https://pusatk3.id/pelatihan/"/>');
   });
   it('llms.txt dan llms-full.txt ada, tanpa nomor telepon', () => {
-    for (const f of ['llms.txt', 'llms-full.txt']) {
+    for (const f of ['llms.txt', 'llms-full.txt', 'en/llms.txt', 'en/llms-full.txt']) {
       const t = readDist(f, PROD);
-      expect(t).toContain('https://pusatk3.id/kota/');
+      expect(t).toContain(f.startsWith('en/') ? 'https://pusatk3.id/en/cities/' : 'https://pusatk3.id/kota/');
       expect(t, f).not.toMatch(/(\+62|\b0)\d{2,3}[ -]?\d{3,4}[ -]?\d{3,4}/);
       expect(t, f).not.toContain('wa.me');
     }

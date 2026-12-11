@@ -1,3 +1,7 @@
+import type { Locale } from '../i18n/ui';
+import { pagePath, type PageKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
 // Identitas situs dan kontak. Nomor WhatsApp hanya ditulis di sini (dijaga tests/unit/situs.test.ts).
 export const situs = {
   nama: 'Pusat K3',
@@ -13,19 +17,17 @@ export function waLink(pesan: string): string {
 }
 
 /** Pesan awal untuk koreksi data, usul perusahaan, atau permintaan hapus. */
-export function pesanKoreksi(topik: string, url: string): string {
+export function pesanKoreksi(topik: string, url: string, locale: Locale = 'id'): string {
+  if (locale === 'en') {
+    return ['Hello Pusat K3, I would like to send a data correction or suggestion.', '', `About: ${topik}`, `Page: ${url}`, '', 'Details:'].join('\n');
+  }
   return ['Halo Pusat K3, saya ingin mengirim koreksi atau usulan data.', '', `Tentang: ${topik}`, `Halaman: ${url}`, '', 'Isi:'].join('\n');
 }
 
-export interface ItemMenu { href: string; label: string }
+export interface ItemMenu { key: PageKey; href: string; label: string }
 
-/** Menu utama header dan footer. Halaman ditambahkan ke sini saat dibuat. */
-export const MENU: readonly ItemMenu[] = [
-  { href: '/pelatihan/', label: 'Pelatihan' },
-  { href: '/jasa/', label: 'Jasa' },
-  { href: '/kota/', label: 'Kota' },
-  { href: '/peraturan/', label: 'Peraturan' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/tentang/', label: 'Tentang' },
-  { href: '/kontak/', label: 'Kontak' },
-];
+const MENU_KEYS = ['training', 'services', 'cities', 'regulations', 'blog', 'about', 'contact'] as const;
+
+/** Menu utama header dan footer, dalam bahasa halaman. */
+export const MENU = (locale: Locale): ItemMenu[] =>
+  MENU_KEYS.map((key) => ({ key, href: pagePath(key, locale), label: t(locale).nav[key] }));

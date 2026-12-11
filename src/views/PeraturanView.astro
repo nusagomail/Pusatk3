@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PeraturanItem from '../components/PeraturanItem.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { perPeran, tanggalAmbil } from '../lib/peraturan';
+import { tanggalPanjang } from '../lib/tanggal';
+import { alternatesOf, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const tgl = tanggalPanjang(tanggalAmbil(), locale);
+const copy = {
+  id: {
+    title: 'Peraturan K3: Daftar dan Status dari JDIH | Pusat K3',
+    description: 'Peraturan K3 dari sumber resmi: UU Keselamatan Kerja, PP SMK3, Permenaker PJK3, dan K3 teknis, dengan status dan tautan ke JDIH.',
+    crumb: 'Peraturan K3',
+    h1: 'Peraturan K3',
+    lead: 'Peraturan K3 dari sumber resmi, dengan status dan tautan ke JDIH untuk membaca dan mengunduh dokumennya.',
+    intro: `Judul dan status diambil dari JDIH Kementerian Ketenagakerjaan dan JDIH Kementerian Sekretariat Negara pada ${tgl}. Dokumen peraturan tidak disimpan di Pusat K3; selalu baca versi resminya di JDIH.`,
+    kelompok: {
+      dasar: ['Dasar K3', 'Undang-undang dan peraturan pemerintah yang berlaku umum.'],
+      pjk3: ['Perusahaan jasa K3, ahli K3, dan audit SMK3', 'Aturan tentang PJK3, ahli K3, dan penilaian penerapan SMK3.'],
+      teknis: ['K3 teknis dan objek riksa uji', 'Pesawat angkat, bejana tekanan, listrik, penyalur petir, dan lingkungan kerja.'],
+    },
+  },
+  en: {
+    title: 'K3 Regulations: List and Status from JDIH | Pusat K3',
+    description: 'K3 regulations from official sources: the Occupational Safety Act, the SMK3 regulation, PJK3 regulations, and technical K3 rules, with status and JDIH links.',
+    crumb: 'K3 regulations',
+    h1: 'K3 regulations',
+    lead: 'K3 regulations from official sources, with their status and links to JDIH (the official legal documentation network) to read and download them.',
+    intro: `Titles and status are taken from the JDIH of the Ministry of Manpower and the JDIH of the Ministry of State Secretariat on ${tgl}. Regulation titles are shown in Indonesian, as officially published. Pusat K3 does not store regulation documents; always read the official version at JDIH.`,
+    kelompok: {
+      dasar: ['Basic K3', 'Laws and government regulations that apply generally.'],
+      pjk3: ['K3 service companies, K3 experts, and SMK3 audits', 'Rules on PJK3 (K3 service companies), K3 experts, and assessing SMK3 implementation.'],
+      teknis: ['Technical K3 and inspected equipment', 'Lifting equipment, pressure vessels, electrical installations, lightning protection, and the work environment.'],
+    },
+  },
+}[locale];
+const path = pagePath('regulations', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
+const kelompok = (['dasar', 'pjk3', 'teknis'] as const).map((id) => ({ id, judul: copy.kelompok[id][0], ket: copy.kelompok[id][1], daftar: perPeran(id) }));
+---
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('regulations')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader adegan="peraturan" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
+  <div class="container-site py-10">
+    <p class="max-w-2xl text-sm text-muted">{copy.intro}</p>
+    {kelompok.map((k) => (
+      <section id={k.id} class="mt-10 scroll-mt-24" aria-labelledby={`judul-${k.id}`}>
+        <h2 id={`judul-${k.id}`} class="text-xl font-extrabold">{k.judul}</h2>
+        <p class="mt-1 text-sm text-muted">{k.ket}</p>
+        <ul class="mt-2 max-w-3xl divide-y divide-border">{k.daftar.map((p) => <PeraturanItem p={p} />)}</ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

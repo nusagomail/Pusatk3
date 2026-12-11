@@ -7,6 +7,8 @@ import Footer from '../components/Footer.astro';
 import { themeInitScript } from '../scripts/theme-init';
 import { orgJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
+import { localeDari, t } from '../i18n/ui';
+import type { Alternates } from '../i18n/routes';
 
 interface Props {
   title: string;
@@ -16,15 +18,18 @@ interface Props {
   type?: 'website' | 'article';
   jsonld?: object[];
   noindex?: boolean;
+  /** Alamat halaman yang sama dalam bahasa lain (hreflang dan tombol bahasa). */
+  alternates?: Alternates;
 }
 
-const { title, description, path, image, type, jsonld = [], noindex } = Astro.props;
+const { title, description, path, image, type, jsonld = [], noindex, alternates = {} } = Astro.props;
+const locale = localeDari(path);
 const site = getSiteUrl();
 const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
-const ld = [orgJsonLd(site), ...jsonld];
+const ld = [orgJsonLd(site, locale), ...jsonld];
 ---
 <!doctype html>
-<html lang="id">
+<html lang={locale}>
   <head>
     <script is:inline set:html={themeInitScript} />
     <meta charset="utf-8" />
@@ -37,11 +42,11 @@ const ld = [orgJsonLd(site), ...jsonld];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} path={path} image={image} type={type} jsonld={ld} noindex={noindex} />
+    <Seo title={title} description={description} path={path} image={image} type={type} jsonld={ld} noindex={noindex} alternates={alternates} />
   </head>
   <body class="bg-bg text-text antialiased">
-    <a href="#main" class="sr-only-focusable btn btn-kuning fixed top-3 left-3 z-[60]">Langsung ke isi</a>
-    <Header path={path} />
+    <a href="#main" class="sr-only-focusable btn btn-kuning fixed top-3 left-3 z-[60]">{t(locale).langsungKeIsi}</a>
+    <Header path={path} alternates={alternates} />
     <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>

@@ -9,28 +9,76 @@ import { getSiteUrl } from '../lib/site';
 import { hariIniJakarta, jadwalMendatang, type Perusahaan } from '../lib/perusahaan';
 import { tanggalPanjang } from '../lib/tanggal';
 import { pesanKoreksi, waLink } from '../data/situs';
-import { kategori } from '../data/kategori';
+import { kategori, labelKategori } from '../data/kategori';
 import { kota } from '../data/kota';
+import { kotaPath, pagePath, perusahaanPath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-interface Props { p: Perusahaan }
-const { p } = Astro.props;
-const path = `/perusahaan/${p.slug}/`;
+interface Props { p: Perusahaan; locale?: Locale }
+const { p, locale = 'id' } = Astro.props;
+const path = perusahaanPath(p.slug, locale);
 const k = kota(p.kota)!;
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: k.nama, path: `/kota/${k.slug}/` }, { name: p.nama, path }];
-const layanan = p.layanan.map((l) => kategori(l)!.label);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: k.nama, path: kotaPath(k.slug, locale) }, { name: p.nama, path }];
+const layanan = p.layanan.map((l) => labelKategori(kategori(l)!, locale));
 const jadwal = jadwalMendatang(hariIniJakarta(), [p]);
 const site = getSiteUrl();
 const url = new URL(path, site).href;
 const angka = (s: string) => s.replace(/[^\d+]/g, '');
 const waNomor = (s: string) => angka(s).replace(/^\+/, '').replace(/^0/, '62');
-const judul = `${p.nama}: ${layanan.join(', ')} di ${k.nama}`;
-const desk = `${p.nama} di ${k.nama}: ${layanan.join(', ').toLowerCase().replace(/k3/g, 'K3').replace('smk3', 'SMK3')}. Kontak, jadwal, dan sumber data di Pusat K3.`;
+const daftarLayanan = layanan.join(', ').toLowerCase().replace(/k3/g, 'K3').replace('smk3', 'SMK3');
+const copy = {
+  id: {
+    judul: `${p.nama}: ${layanan.join(', ')} di ${k.nama}`,
+    cadangan: `${p.nama} | Pusat K3`,
+    desk: `${p.nama} di ${k.nama}: ${daftarLayanan}. Kontak, jadwal, dan sumber data di Pusat K3.`,
+    ringkasan: 'Ringkasan Pusat K3 dari',
+    halaman: `halaman ${p.nama}`,
+    layanan: 'Layanan',
+    pelatihan: 'Pelatihan yang tercantum di sumber',
+    klaim: 'Keterangan resmi',
+    sumber: 'sumber',
+    jadwal: 'Jadwal pelatihan',
+    aside: 'Kontak dan sumber',
+    kontak: 'Kontak',
+    kontakKet: 'Hubungi perusahaan langsung. Pusat K3 tidak menerima pendaftaran.',
+    alamat: 'Alamat',
+    telepon: 'Telepon',
+    situs: 'Situs web',
+    sumberData: 'Sumber data',
+    dicek: `Dicek ${tanggalPanjang(p.dicek)}.`,
+    koreksi: 'Koreksi atau hapus data',
+    topik: `Data ${p.nama}`,
+  },
+  en: {
+    judul: `${p.nama}: ${layanan.join(', ')} in ${k.nama}`,
+    cadangan: `${p.nama}, ${k.nama} | Pusat K3`,
+    desk: `${p.nama} in ${k.nama}: ${daftarLayanan}. Contact details, schedules, and data sources on Pusat K3.`,
+    ringkasan: 'Summary by Pusat K3 based on',
+    halaman: `the ${p.nama} website`,
+    layanan: 'Services',
+    pelatihan: 'Training listed at the source (in Indonesian)',
+    klaim: 'Official information',
+    sumber: 'source',
+    jadwal: 'Training schedule',
+    aside: 'Contact and sources',
+    kontak: 'Contact',
+    kontakKet: 'Contact the company directly. Pusat K3 does not take registrations.',
+    alamat: 'Address',
+    telepon: 'Phone',
+    situs: 'Website',
+    sumberData: 'Data sources',
+    dicek: `Checked ${tanggalPanjang(p.dicek, 'en')}.`,
+    koreksi: 'Correct or remove data',
+    topik: `Data for ${p.nama}`,
+  },
+}[locale];
 ---
 <BaseLayout
-  title={judul.length <= 75 ? judul : `${p.nama} | Pusat K3`.slice(0, 75)}
-  description={desk.length <= 160 ? desk : `${desk.slice(0, 157)}...`}
+  title={copy.judul.length <= 75 ? copy.judul : copy.cadangan.slice(0, 75)}
+  description={copy.desk.length <= 160 ? copy.desk : `${copy.desk.slice(0, 157)}...`}
   path={path}
-  jsonld={[breadcrumbJsonLd(site, crumbs), perusahaanJsonLd(site, { ...p, kotaNama: k.nama, deskripsi: p.deskripsi.id })]}
+  alternates={{ id: perusahaanPath(p.slug, 'id'), en: perusahaanPath(p.slug, 'en') }}
+  jsonld={[breadcrumbJsonLd(site, crumbs), perusahaanJsonLd(site, { ...p, kotaNama: k.nama, deskripsi: p.deskripsi[locale] }, locale)]}
 >
   <PageHeader crumbs={crumbs} title={p.nama} lead={`${layanan.join(' · ')}, ${k.nama}`} />
   <div class="container-site grid gap-10 py-10 lg:grid-cols-3">
@@ -38,53 +86,53 @@ const desk = `${p.nama} di ${k.nama}: ${layanan.join(', ').toLowerCase().replace
       <div class="flex flex-col items-start gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:flex-row">
         <LogoPerusahaan p={p} ukuran="besar" muat="eager" />
         <div>
-          <p class="leading-relaxed">{p.deskripsi.id}</p>
+          <p class="leading-relaxed">{p.deskripsi[locale]}</p>
           <p class="mt-2 text-xs text-muted">
-            Ringkasan Pusat K3 dari{' '}
-            <a class="tautan" href={p.deskripsiSumber} target="_blank" rel="noopener nofollow">halaman {p.nama}</a>.
+            {copy.ringkasan}{' '}
+            <a class="tautan" href={p.deskripsiSumber} target="_blank" rel="noopener nofollow">{copy.halaman}</a>.
           </p>
         </div>
       </div>
-      <h2 id="judul-layanan" class="mt-8 text-xl font-extrabold">Layanan</h2>
+      <h2 id="judul-layanan" class="mt-8 text-xl font-extrabold">{copy.layanan}</h2>
       <ul class="mt-3 flex flex-wrap gap-2">
         {layanan.map((l) => <li class="rounded-md bg-surface-2 px-2.5 py-1 text-sm font-semibold">{l}</li>)}
       </ul>
       {p.pelatihan?.length ? (
         <>
-          <h3 class="mt-6 font-bold">Pelatihan yang tercantum di sumber</h3>
-          <ul class="mt-2 list-disc pl-5 text-muted">{p.pelatihan.map((x) => <li>{x}</li>)}</ul>
+          <h3 class="mt-6 font-bold">{copy.pelatihan}</h3>
+          <ul class="mt-2 list-disc pl-5 text-muted" lang="id" data-sumber>{p.pelatihan.map((x) => <li>{x}</li>)}</ul>
         </>
       ) : null}
       {p.klaim?.length ? (
         <>
-          <h3 class="mt-6 font-bold">Keterangan resmi</h3>
-          <ul class="mt-2 space-y-1 text-sm">{p.klaim.map((c) => <li>{c.teks} (<a class="tautan" href={c.sumber} rel="noopener nofollow" target="_blank">sumber</a>)</li>)}</ul>
+          <h3 class="mt-6 font-bold">{copy.klaim}</h3>
+          <ul class="mt-2 space-y-1 text-sm">{p.klaim.map((c) => <li><span lang="id" data-sumber>{c.teks}</span> (<a class="tautan" href={c.sumber} rel="noopener nofollow" target="_blank">{copy.sumber}</a>)</li>)}</ul>
         </>
       ) : null}
       {p.jadwal.length > 0 && (
         <section id="jadwal" class="mt-10" aria-labelledby="judul-jadwal">
-          <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">Jadwal pelatihan</h2>
+          <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">{copy.jadwal}</h2>
           <DaftarJadwal jadwal={jadwal} path={path} tampilPerusahaan={false} />
         </section>
       )}
     </section>
 
-    <aside class="space-y-6" aria-label="Kontak dan sumber">
+    <aside class="space-y-6" aria-label={copy.aside}>
       <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5">
-        <h2 class="font-bold">Kontak</h2>
-        <p class="mt-1 text-xs text-muted">Hubungi perusahaan langsung. Pusat K3 tidak menerima pendaftaran.</p>
+        <h2 class="font-bold">{copy.kontak}</h2>
+        <p class="mt-1 text-xs text-muted">{copy.kontakKet}</p>
         <dl class="mt-4 space-y-3 text-sm">
-          {p.alamat && <div><dt class="text-muted">Alamat</dt><dd>{p.alamat}</dd></div>}
-          {p.telepon && <div><dt class="text-muted">Telepon</dt><dd><a class="tautan tabular-nums" href={`tel:${angka(p.telepon)}`}>{p.telepon}</a></dd></div>}
+          {p.alamat && <div><dt class="text-muted">{copy.alamat}</dt><dd lang="id" data-sumber>{p.alamat}</dd></div>}
+          {p.telepon && <div><dt class="text-muted">{copy.telepon}</dt><dd><a class="tautan tabular-nums" href={`tel:${angka(p.telepon)}`}>{p.telepon}</a></dd></div>}
           {p.wa && <div><dt class="text-muted">WhatsApp</dt><dd><a class="tautan tabular-nums" href={`https://wa.me/${waNomor(p.wa)}`} target="_blank" rel="noopener nofollow">{p.wa}</a></dd></div>}
-          {p.situs && <div><dt class="text-muted">Situs web</dt><dd><a class="tautan break-all" href={p.situs} target="_blank" rel="noopener nofollow">{p.situs.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></dd></div>}
+          {p.situs && <div><dt class="text-muted">{copy.situs}</dt><dd><a class="tautan break-all" href={p.situs} target="_blank" rel="noopener nofollow">{p.situs.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></dd></div>}
         </dl>
       </div>
       <div class="rounded-[var(--radius-card)] border border-border bg-surface p-5 text-sm">
-        <h2 class="font-bold">Sumber data</h2>
+        <h2 class="font-bold">{copy.sumberData}</h2>
         <ul class="mt-2 space-y-1">{p.sumber.map((s) => <li><a class="tautan break-all" href={s} target="_blank" rel="noopener nofollow">{s.replace(/^https:\/\//, '')}</a></li>)}</ul>
-        <p class="mt-3 text-muted">Dicek {tanggalPanjang(p.dicek)}.</p>
-        <a href={waLink(pesanKoreksi(`Data ${p.nama}`, url))} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> Koreksi atau hapus data</a>
+        <p class="mt-3 text-muted">{copy.dicek}</p>
+        <a href={waLink(pesanKoreksi(copy.topik, url, locale))} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> {copy.koreksi}</a>
       </div>
     </aside>
   </div>

@@ -5,34 +5,53 @@ import WaIcon from '../components/WaIcon.astro';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { pesanKoreksi, situs, waLink } from '../data/situs';
+import { alternatesOf, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-const path = '/kontak/';
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kontak', path }];
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const copy = {
+  id: {
+    title: 'Kontak Pusat K3: Koreksi dan Usul Data',
+    description: 'Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan K3, atau permintaan hapus data. Untuk pelatihan dan jasa, hubungi perusahaannya langsung.',
+    crumb: 'Kontak',
+    h1: 'Kontak Pusat K3',
+    lead: 'Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan, atau permintaan hapus data.',
+    intro: 'Pusat K3 tidak menjual pelatihan atau jasa K3 dan tidak menerima pendaftaran peserta. Untuk itu, hubungi perusahaannya langsung lewat kontak di halaman perusahaan.',
+    jenis: [
+      ['Koreksi data', 'Alamat, kontak, layanan, atau jadwal yang keliru.', 'Koreksi data'],
+      ['Usul perusahaan', 'Perusahaan K3 yang belum ada di direktori. Sertakan situs webnya.', 'Usul perusahaan baru'],
+      ['Hapus atau ubah data', 'Untuk perusahaan yang ingin datanya diubah atau dihapus.', 'Hapus atau ubah data perusahaan'],
+    ],
+  },
+  en: {
+    title: 'Contact Pusat K3: Data Corrections and Suggestions',
+    description: 'Contact Pusat K3 via WhatsApp for data corrections, K3 company suggestions, or data removal requests. For training and services, contact the companies directly.',
+    crumb: 'Contact',
+    h1: 'Contact Pusat K3',
+    lead: 'Contact Pusat K3 via WhatsApp for data corrections, company suggestions, or data removal requests.',
+    intro: 'Pusat K3 does not sell K3 training or services and does not take participant registrations. For those, contact the company directly using the details on its page.',
+    jenis: [
+      ['Correct data', 'Incorrect address, contact details, services, or schedules.', 'Data correction'],
+      ['Suggest a company', 'A K3 company not yet in the directory. Include its website.', 'New company suggestion'],
+      ['Remove or change data', 'For companies that want their data changed or removed.', 'Remove or change company data'],
+    ],
+  },
+}[locale];
+const path = pagePath('contact', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
 const url = new URL(path, getSiteUrl()).href;
-const jenis = [
-  { judul: 'Koreksi data', teks: 'Alamat, kontak, layanan, atau jadwal yang keliru.', pesan: pesanKoreksi('Koreksi data', url) },
-  { judul: 'Usul perusahaan', teks: 'Perusahaan K3 yang belum ada di direktori. Sertakan situs webnya.', pesan: pesanKoreksi('Usul perusahaan baru', url) },
-  { judul: 'Hapus atau ubah data', teks: 'Untuk perusahaan yang ingin datanya diubah atau dihapus.', pesan: pesanKoreksi('Hapus atau ubah data perusahaan', url) },
-];
 ---
-<BaseLayout
-  title="Kontak Pusat K3: Koreksi dan Usul Data"
-  description="Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan K3, atau permintaan hapus data. Untuk pelatihan dan jasa, hubungi perusahaannya langsung."
-  path={path}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
->
-  <PageHeader crumbs={crumbs} title="Kontak Pusat K3" lead="Hubungi Pusat K3 lewat WhatsApp untuk koreksi data, usul perusahaan, atau permintaan hapus data." />
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('contact')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site py-12">
-    <p class="max-w-2xl text-muted">
-      Pusat K3 tidak menjual pelatihan atau jasa K3 dan tidak menerima pendaftaran peserta. Untuk itu, hubungi perusahaannya
-      langsung lewat kontak di halaman perusahaan.
-    </p>
+    <p class="max-w-2xl text-muted">{copy.intro}</p>
     <ul class="mt-8 grid gap-4 md:grid-cols-3">
-      {jenis.map((j) => (
+      {copy.jenis.map(([judul, teks, topik]) => (
         <li class="rounded-[var(--radius-card)] border border-border bg-surface p-5">
-          <h2 class="text-lg font-bold text-hijau-teks">{j.judul}</h2>
-          <p class="mt-2 text-sm text-muted">{j.teks}</p>
-          <a href={waLink(j.pesan)} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> WhatsApp</a>
+          <h2 class="text-lg font-bold text-hijau-teks">{judul}</h2>
+          <p class="mt-2 text-sm text-muted">{teks}</p>
+          <a href={waLink(pesanKoreksi(topik!, url, locale))} target="_blank" rel="noopener" class="btn btn-hijau mt-4"><WaIcon /> WhatsApp</a>
         </li>
       ))}
     </ul>

@@ -9,44 +9,77 @@ import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { diKota, hariIniJakarta, jadwalMendatang } from '../lib/perusahaan';
 import type { Kota } from '../data/kota';
+import { kotaPath, pagePath, perusahaanPath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-interface Props { k: Kota }
-const { k } = Astro.props;
-const path = `/kota/${k.slug}/`;
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kota', path: '/kota/' }, { name: k.nama, path }];
+interface Props { k: Kota; locale?: Locale }
+const { k, locale = 'id' } = Astro.props;
+const cakupan = k.cakupan.length > 1 ? ` (${k.cakupan.join(', ')})` : '';
+const copy = {
+  id: {
+    title: `Pelatihan K3 ${k.nama} dan Jasa Riksa Uji | Pusat K3`,
+    description: `Pelatihan K3 ${k.nama}${cakupan}: jadwal, penyelenggara, serta jasa riksa uji, audit SMK3, dan konsultan K3, dengan sumber setiap data.`,
+    kota: 'Kota',
+    h1: `Pelatihan K3 ${k.nama}`,
+    lead: `Pelatihan K3 ${k.nama}${cakupan}, beserta jasa riksa uji, audit SMK3, dan konsultan K3 di wilayah ini.`,
+    kotaLain: 'Kota lain',
+    jadwal: `Jadwal pelatihan di ${k.nama}`,
+    penyelenggara: 'Penyelenggara pelatihan',
+    kosongPelatihan: `penyelenggara pelatihan K3 di ${k.nama}`,
+    jasa: `Jasa riksa uji, audit, dan konsultan di ${k.nama}`,
+    kosongJasa: `jasa riksa uji, audit, atau konsultan K3 di ${k.nama}`,
+    daftar: `Perusahaan K3 di ${k.nama}`,
+  },
+  en: {
+    title: `K3 Training ${k.nama} and Inspection Services | Pusat K3`,
+    description: `K3 training ${k.nama}${cakupan}: schedules, providers, and K3 inspection and testing, SMK3 audit, and consulting companies, with sources.`,
+    kota: 'Cities',
+    h1: `K3 training ${k.nama}`,
+    lead: `K3 training ${k.nama}${cakupan}, plus K3 inspection and testing, SMK3 audit, and K3 consulting companies in this area.`,
+    kotaLain: 'Other cities',
+    jadwal: `Training schedules in ${k.nama}`,
+    penyelenggara: 'Training providers',
+    kosongPelatihan: `K3 training providers in ${k.nama} yet`,
+    jasa: `Inspection, audit, and consulting services in ${k.nama}`,
+    kosongJasa: `K3 inspection, audit, or consulting companies in ${k.nama} yet`,
+    daftar: `K3 companies in ${k.nama}`,
+  },
+}[locale];
+const path = kotaPath(k.slug, locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.kota, path: pagePath('cities', locale) }, { name: k.nama, path }];
 const semua = diKota(k.slug);
 const pelatihan = semua.filter((p) => p.layanan.includes('pelatihan'));
 const jasa = semua.filter((p) => p.layanan.some((l) => l !== 'pelatihan'));
 const jadwal = jadwalMendatang(hariIniJakarta(), semua);
 const site = getSiteUrl();
-const cakupan = k.cakupan.length > 1 ? ` (${k.cakupan.join(', ')})` : '';
 ---
 <BaseLayout
-  title={`Pelatihan K3 ${k.nama} dan Jasa Riksa Uji | Pusat K3`}
-  description={`Pelatihan K3 ${k.nama}${cakupan}: jadwal, penyelenggara, serta jasa riksa uji, audit SMK3, dan konsultan K3, dengan sumber setiap data.`.slice(0, 160)}
+  title={copy.title}
+  description={copy.description.slice(0, 160)}
   path={path}
-  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, `Perusahaan K3 di ${k.nama}`, semua.map((p) => ({ nama: p.nama, path: `/perusahaan/${p.slug}/` })))]}
+  alternates={{ id: kotaPath(k.slug, 'id'), en: kotaPath(k.slug, 'en') }}
+  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, copy.daftar, semua.map((p) => ({ nama: p.nama, path: perusahaanPath(p.slug, locale) })))]}
 >
-  <PageHeader adegan="kota" crumbs={crumbs} title={`Pelatihan K3 ${k.nama}`} lead={`Pelatihan K3 ${k.nama}${cakupan}, beserta jasa riksa uji, audit SMK3, dan konsultan K3 di wilayah ini.`} />
-  <section class="container-site pt-8" aria-label="Kota lain">
+  <PageHeader adegan="kota" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
+  <section class="container-site pt-8" aria-label={copy.kotaLain}>
     <PilihKota aktif={k.slug} />
   </section>
   <section id="pelatihan" class="container-site py-8" aria-labelledby="judul-pelatihan">
-    <h2 id="judul-pelatihan" class="mb-3 text-xl font-extrabold">Jadwal pelatihan di {k.nama}</h2>
+    <h2 id="judul-pelatihan" class="mb-3 text-xl font-extrabold">{copy.jadwal}</h2>
     <DaftarJadwal jadwal={jadwal} path={path} />
-    <h3 class="mt-8 mb-3 text-lg font-bold">Penyelenggara pelatihan</h3>
+    <h3 class="mt-8 mb-3 text-lg font-bold">{copy.penyelenggara}</h3>
     {pelatihan.length ? (
       <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{pelatihan.map((p) => <KartuPerusahaan p={p} />)}</ul>
     ) : (
-      <Kosong apa={`penyelenggara pelatihan K3 di ${k.nama}`} path={path} />
+      <Kosong apa={copy.kosongPelatihan} path={path} />
     )}
   </section>
   <section id="jasa" class="container-site pb-14" aria-labelledby="judul-jasa">
-    <h2 id="judul-jasa" class="mb-3 text-xl font-extrabold">Jasa riksa uji, audit, dan konsultan di {k.nama}</h2>
+    <h2 id="judul-jasa" class="mb-3 text-xl font-extrabold">{copy.jasa}</h2>
     {jasa.length ? (
       <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{jasa.map((p) => <KartuPerusahaan p={p} />)}</ul>
     ) : (
-      <Kosong apa={`jasa riksa uji, audit, atau konsultan K3 di ${k.nama}`} path={path} />
+      <Kosong apa={copy.kosongJasa} path={path} />
     )}
   </section>
 </BaseLayout>

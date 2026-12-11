@@ -1,7 +1,8 @@
 ---
+import { localeDari, t } from '../i18n/ui';
 interface Props { class?: string }
 const { class: className = '' } = Astro.props;
-const label = 'Ganti mode terang atau gelap';
+const label = t(localeDari(Astro.url.pathname)).tema;
 ---
 <button
   type="button"

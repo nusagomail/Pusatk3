@@ -8,34 +8,63 @@ import Kosong from '../components/Kosong.astro';
 import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { denganLayanan, hariIniJakarta, jadwalMendatang } from '../lib/perusahaan';
+import { alternatesOf, pagePath, perusahaanPath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-const path = '/pelatihan/';
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Pelatihan K3', path }];
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const copy = {
+  id: {
+    title: 'Pelatihan K3: Jadwal dan Penyelenggara di Kota Besar | Pusat K3',
+    description: 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan daftar penyelenggara, dengan tautan ke sumber setiap jadwal.',
+    crumb: 'Pelatihan K3',
+    h1: 'Pelatihan K3',
+    lead: 'Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar.',
+    perKota: 'Per kota',
+    jadwal: 'Jadwal terdekat',
+    penyelenggara: 'Penyelenggara pelatihan K3',
+    kosong: 'penyelenggara pelatihan K3',
+  },
+  en: {
+    title: 'K3 Training: Schedules and Providers in Major Cities | Pusat K3',
+    description: 'K3 training in major Indonesian cities: upcoming schedules and a list of training providers, with links to the source of every schedule.',
+    crumb: 'K3 training',
+    h1: 'K3 training',
+    lead: 'K3 training in major Indonesian cities: upcoming schedules and their providers. Contact the provider directly to register.',
+    perKota: 'By city',
+    jadwal: 'Upcoming schedules',
+    penyelenggara: 'K3 training providers',
+    kosong: 'K3 training providers yet',
+  },
+}[locale];
+const path = pagePath('training', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
 const penyelenggara = denganLayanan('pelatihan');
 const jadwal = jadwalMendatang(hariIniJakarta());
 const site = getSiteUrl();
 ---
 <BaseLayout
-  title="Pelatihan K3: Jadwal dan Penyelenggara di Kota Besar | Pusat K3"
-  description="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan daftar penyelenggara, dengan tautan ke sumber setiap jadwal."
+  title={copy.title}
+  description={copy.description}
   path={path}
-  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, 'Penyelenggara pelatihan K3', penyelenggara.map((p) => ({ nama: p.nama, path: `/perusahaan/${p.slug}/` })))]}
+  alternates={alternatesOf('training')}
+  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, copy.penyelenggara, penyelenggara.map((p) => ({ nama: p.nama, path: perusahaanPath(p.slug, locale) })))]}
 >
-  <PageHeader adegan="pelatihan" crumbs={crumbs} title="Pelatihan K3" lead="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar." />
+  <PageHeader adegan="pelatihan" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site pt-8" aria-labelledby="judul-kota">
-    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Per kota</h2>
+    <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.perKota}</h2>
     <PilihKota />
   </section>
   <section id="jadwal" class="container-site py-8" aria-labelledby="judul-jadwal">
-    <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">Jadwal terdekat</h2>
+    <h2 id="judul-jadwal" class="mb-3 text-xl font-extrabold">{copy.jadwal}</h2>
     <DaftarJadwal jadwal={jadwal} path={path} />
   </section>
   <section id="penyelenggara" class="container-site pb-14" aria-labelledby="judul-penyelenggara">
-    <h2 id="judul-penyelenggara" class="mb-3 text-xl font-extrabold">Penyelenggara pelatihan K3</h2>
+    <h2 id="judul-penyelenggara" class="mb-3 text-xl font-extrabold">{copy.penyelenggara}</h2>
     {penyelenggara.length ? (
       <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{penyelenggara.map((p) => <KartuPerusahaan p={p} />)}</ul>
     ) : (
-      <Kosong apa="penyelenggara pelatihan K3" path={path} />
+      <Kosong apa={copy.kosong} path={path} />
     )}
   </section>
 </BaseLayout>

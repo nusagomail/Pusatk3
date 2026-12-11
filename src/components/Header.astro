@@ -1,19 +1,27 @@
 ---
 import { MENU } from '../data/situs';
+import { localeDari, lain, t } from '../i18n/ui';
+import { pagePath, type Alternates } from '../i18n/routes';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-interface Props { path: string }
-const { path } = Astro.props;
-const links = MENU.map((m) => ({ ...m, current: path.startsWith(m.href), exact: path === m.href }));
+interface Props { path: string; alternates?: Alternates }
+const { path, alternates = {} } = Astro.props;
+const locale = localeDari(path);
+const L = t(locale);
+const home = pagePath('home', locale);
+// Menu "Blog" di /en/ tidak boleh aktif di halaman lain: cocokkan awalan selain beranda.
+const links = MENU(locale).map((m) => ({ ...m, current: path.startsWith(m.href), exact: path === m.href }));
+const bahasa = lain(locale);
+const hrefBahasa = alternates[bahasa] ?? pagePath('home', bahasa);
 ---
 <header class="sticky top-0 z-40 border-b-4 border-kuning bg-surface">
   <div class="container-site flex h-16 items-center justify-between gap-3">
-    <a href="/" class="-m-1 shrink-0 rounded-md p-1 text-hijau-teks" aria-label="Pusat K3, ke beranda">
+    <a href={home} class="-m-1 shrink-0 rounded-md p-1 text-hijau-teks" aria-label={L.keBeranda}>
       <Logo idPola="rambu-header" />
     </a>
 
-    <nav aria-label="Menu utama" class="hidden lg:block">
+    <nav aria-label={L.menuUtama} class="hidden lg:block">
       <ul class="flex items-center gap-1">
         {links.map((l) => (
           <li>
@@ -31,15 +39,26 @@ const links = MENU.map((m) => ({ ...m, current: path.startsWith(m.href), exact: 
     </nav>
 
     <div class="flex items-center gap-2">
+      <a
+        href={hrefBahasa}
+        hreflang={bahasa}
+        lang={bahasa}
+        data-bahasa
+        title={L.bahasaLainLabel}
+        class="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 text-sm font-bold text-text transition-colors hover:border-muted hover:bg-surface-2"
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3Z" /></svg>
+        <span>{bahasa.toUpperCase()}</span><span class="sr-only">{L.bahasaLain}</span>
+      </a>
       <ThemeToggle class="size-11" />
       <details class="group lg:hidden">
         <summary class="inline-flex h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-border px-3 font-semibold text-hijau-teks hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
           <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
           <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          <span>Menu</span>
+          <span>{L.menu}</span>
         </summary>
         <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-surface shadow-xl shadow-black/10">
-          <nav aria-label="Menu utama" class="container-site py-3">
+          <nav aria-label={L.menuUtama} class="container-site py-3">
             <ul class="divide-y divide-border">
               {links.map((l) => (
                 <li>

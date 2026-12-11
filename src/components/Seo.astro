@@ -1,5 +1,7 @@
 ---
 import { getSiteUrl, isIndexable } from '../lib/site';
+import { localeDari } from '../i18n/ui';
+import type { Alternates } from '../i18n/routes';
 
 interface Props {
   title: string;
@@ -9,18 +11,26 @@ interface Props {
   type?: 'website' | 'article';
   jsonld?: object[];
   noindex?: boolean;
+  alternates?: Alternates;
 }
 
-const { title, description, path, image = '/og-default.png', type = 'website', jsonld = [], noindex = false } = Astro.props;
+const { title, description, path, image = '/og-default.png', type = 'website', jsonld = [], noindex = false, alternates = {} } = Astro.props;
+const locale = localeDari(path);
 const site = getSiteUrl();
 const canonical = new URL(path, site).href;
 const ogImage = new URL(image, site).href;
 const robots = !isIndexable(site) || noindex;
+// hreflang hanya bila kedua bahasa ada; x-default = versi Indonesia.
+const hreflang = !noindex && alternates.id && alternates.en
+  ? [['id', alternates.id], ['en', alternates.en], ['x-default', alternates.id]].map(([h, p]) => [h, new URL(p!, site).href])
+  : [];
+const OG = { id: 'id_ID', en: 'en_US' } as const;
 const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
+{hreflang.map(([h, href]) => <link rel="alternate" hreflang={h} href={href} />)}
 {robots && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Pusat K3" />
@@ -28,7 +38,8 @@ const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content="id_ID" />
+<meta property="og:locale" content={OG[locale]} />
+{hreflang.length > 0 && <meta property="og:locale:alternate" content={OG[locale === 'id' ? 'en' : 'id']} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />

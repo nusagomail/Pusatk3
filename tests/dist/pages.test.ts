@@ -5,7 +5,7 @@ import { listHtml, loadHtml, readDist } from './helpers';
 
 const SITE = 'https://pusatk3.id';
 
-const expected = ['index.html', 'tentang/index.html', 'kontak/index.html', 'kebijakan-privasi/index.html', '404.html'];
+const expected = ['index.html', 'tentang/index.html', 'kontak/index.html', 'kebijakan-privasi/index.html', '404.html', 'en/index.html', 'en/about/index.html', 'en/contact/index.html', 'en/privacy-policy/index.html'];
 
 /** URL path a dist file is served at. */
 const urlPath = (rel: string): string => '/' + rel.replace(/index\.html$/, '');
@@ -17,7 +17,7 @@ describe('pages', () => {
     for (const f of expected) expect(all, f).toContain(f);
   });
 
-  it('every page has one h1, a unique title ≤ 75 chars, a sized meta description, canonical and lang id', () => {
+  it('every page has one h1, a unique title ≤ 75 chars, a sized meta description, canonical and lang', () => {
     const titles = new Map<string, string>();
     for (const f of html()) {
       const doc = loadHtml(f);
@@ -33,8 +33,7 @@ describe('pages', () => {
       expect(desc.length, `${f} description "${desc}"`).toBeGreaterThanOrEqual(50);
       expect(desc.length, `${f} description "${desc}"`).toBeLessThanOrEqual(160);
 
-      expect(doc.querySelector('html')?.getAttribute('lang'), `${f} lang`).toBe('id');
-      expect(doc.querySelector('link[hreflang]'), `${f} hreflang`).toBeNull();
+      expect(doc.querySelector('html')?.getAttribute('lang'), `${f} lang`).toBe(f.startsWith('en/') ? 'en' : 'id');
 
       const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
       if (f === '404.html') {
@@ -69,7 +68,8 @@ describe('pages', () => {
         });
     for (const f of html()) expect(types(f).length, f).toBeGreaterThan(0);
     expect(types('index.html')).toContain('WebSite');
-    for (const f of ['tentang/index.html', 'kontak/index.html', 'kebijakan-privasi/index.html']) {
+    expect(types('en/index.html')).toContain('WebSite');
+    for (const f of ['tentang/index.html', 'kontak/index.html', 'kebijakan-privasi/index.html', 'en/about/index.html', 'en/contact/index.html']) {
       expect(types(f), f).toContain('BreadcrumbList');
     }
   });

@@ -1,10 +1,11 @@
 ---
+import { localeDari, t } from '../i18n/ui';
 interface Props { headings: { depth: number; slug: string; text: string }[] }
 const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 {items.length >= 3 && (
-  <nav aria-label="Daftar isi" class="rounded-[var(--radius-card)] border border-border bg-surface p-5 text-sm">
-    <p class="mb-3 font-bold">Daftar isi</p>
+  <nav aria-label={t(localeDari(Astro.url.pathname)).daftarIsi} class="rounded-[var(--radius-card)] border border-border bg-surface p-5 text-sm">
+    <p class="mb-3 font-bold">{t(localeDari(Astro.url.pathname)).daftarIsi}</p>
     <ul class="space-y-2">
       {items.map((h) => (
         <li class:list={[h.depth === 3 && 'ml-4']}><a href={`#${h.slug}`} class="text-muted hover:text-hijau-teks">{h.text}</a></li>

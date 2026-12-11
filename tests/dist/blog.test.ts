@@ -4,7 +4,9 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadHtml, readDist } from './helpers';
 
-const slugs = readdirSync('src/content/blog').filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, ''));
+const slugsOf = (l: string) => readdirSync(`src/content/blog/${l}`).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, ''));
+const slugs = slugsOf('id');
+const slugsEn = slugsOf('en');
 
 describe('blog', () => {
   it('/blog/ ada dan menautkan setiap artikel', () => {
@@ -25,6 +27,18 @@ describe('blog', () => {
   });
   it('fixture tidak ikut build produksi', () => {
     expect(existsSync(join('dist', 'blog', 'contoh-artikel-uji'))).toBe(false);
+  });
+  it.each(slugsEn)('en/%s: BlogPosting en, kanonik /en/blog/, hreflang ke versi ID', (s) => {
+    const root = loadHtml(`en/blog/${s}/index.html`);
+    const ld = root.querySelectorAll('script[type="application/ld+json"]').map((b) => JSON.parse(b.text));
+    expect(ld.find((o) => o['@type'] === 'BlogPosting')?.inLanguage).toBe('en');
+    expect(root.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://pusatk3.id/en/blog/${s}/`);
+    expect(root.querySelector('link[hreflang="id"]')?.getAttribute('href')).toMatch(/^https:\/\/pusatk3\.id\/blog\/[a-z0-9-]+\/$/);
+  });
+  it('RSS bahasa Inggris memuat artikel EN', () => {
+    const xml = readDist('en/rss.xml');
+    expect(xml).toContain('<language>en</language>');
+    for (const s of slugsEn) expect(xml).toContain(`<link>https://pusatk3.id/en/blog/${s}/</link>`);
   });
   it('beranda menampilkan artikel terbaru', () => {
     expect(loadHtml('index.html').querySelector(`a[href="/blog/${slugs[0]}/"]`)).toBeTruthy();

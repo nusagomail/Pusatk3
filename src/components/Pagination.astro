@@ -1,20 +1,24 @@
 ---
-import { urlHalamanBlog } from '../lib/blog';
+import { blogIndexPath } from '../i18n/routes';
+import { localeDari, t } from '../i18n/ui';
 
 interface Props { current: number; last: number }
 const { current, last } = Astro.props;
+const locale = localeDari(Astro.url.pathname);
+const T = t(locale);
+const url = (n: number) => blogIndexPath(locale, n);
 const link = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border px-3 font-semibold hover:border-hijau-teks hover:text-hijau-teks';
 ---
 {last > 1 && (
-  <nav aria-label="Halaman artikel" class="flex flex-wrap items-center justify-center gap-2 text-sm">
-    {current > 1 && <a href={urlHalamanBlog(current - 1)} rel="prev" class={link}>Sebelumnya</a>}
+  <nav aria-label={T.halamanArtikel} class="flex flex-wrap items-center justify-center gap-2 text-sm">
+    {current > 1 && <a href={url(current - 1)} rel="prev" class={link}>{T.sebelumnya}</a>}
     {Array.from({ length: last }, (_, i) => i + 1).map((p) =>
       p === current ? (
         <span aria-current="page" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-hijau px-3 font-bold text-di-hijau">{p}</span>
       ) : (
-        <a href={urlHalamanBlog(p)} class={link} aria-label={`Halaman ${p}`}>{p}</a>
+        <a href={url(p)} class={link} aria-label={T.halamanKe(p)}>{p}</a>
       ),
     )}
-    {current < last && <a href={urlHalamanBlog(current + 1)} rel="next" class={link}>Berikutnya</a>}
+    {current < last && <a href={url(current + 1)} rel="next" class={link}>{T.berikutnya}</a>}
   </nav>
 )}

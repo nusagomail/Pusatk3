@@ -1,0 +1,9 @@
+---
+import PerusahaanView from '../../../views/PerusahaanView.astro';
+import { semuaPerusahaan } from '../../../lib/perusahaan';
+export function getStaticPaths() {
+  return semuaPerusahaan().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<PerusahaanView p={p} locale="en" />

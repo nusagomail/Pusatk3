@@ -162,7 +162,7 @@ def main() -> None:
         if i:
             time.sleep(JEDA)
         p = ambil_kemnaker(e) if e.get("url") else ambil_setneg(e)
-        p.update({"peran": e["peran"], "catatan": e.get("catatan", "")})
+        p.update({"peran": e["peran"], "catatan": e.get("catatan", ""), "catatanEn": e.get("catatanEn", "")})
         rel = ", ".join(f"{k}: {', '.join(x['jns'] + ' ' + x['no'] + '/' + x['thn'] for x in v)}" for k, v in p["relasi"].items())
         print(f"{p['singkat']}: {p['tentang'][:80]} [{p.get('statusSumber', '')}]{' | ' + rel if rel else ''}", file=sys.stderr)
         hasil.append(p)
