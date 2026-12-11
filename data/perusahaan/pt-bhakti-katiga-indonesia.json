@@ -1,0 +1,102 @@
+{
+  "nama": "PT Bhakti Katiga Indonesia",
+  "kota": "bandung",
+  "alamat": "Kantor: Jalan Raya Samarang, Ruko Perum Permata Hijau Land Blok 8A, Sukagalih, Tarogong Kidul, Garut 44151. Pelatihan diadakan di hotel di Bandung.",
+  "telepon": "(0262) 2547573",
+  "wa": "0819 1281 9890",
+  "situs": "https://pjk3jabar.com/",
+  "layanan": [
+    "pelatihan",
+    "konsultasi"
+  ],
+  "pelatihan": [
+    "Operator Genset",
+    "Operator Kompresor",
+    "Operator Turbin",
+    "Damkar Kelas C",
+    "Operator Boiler Kelas 2",
+    "Operator Forklift Kelas 2",
+    "Operator Alat Berat",
+    "Petugas P3K",
+    "Operator Crane Kelas 3",
+    "Ahli K3 Umum (BNSP)"
+  ],
+  "jadwal": [
+    {
+      "judul": "Operator Genset",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Kompresor",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Turbin",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Damkar Kelas C",
+      "mulai": "2026-12-17",
+      "selesai": "2026-12-24",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Boiler Kelas 2",
+      "mulai": "2026-12-12",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Forklift Kelas 2",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Alat Berat",
+      "mulai": "2026-12-14",
+      "selesai": "2026-12-17",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Petugas P3K",
+      "mulai": "2026-12-16",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    },
+    {
+      "judul": "Operator Crane Kelas 3",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-18",
+      "tempat": "Bandung",
+      "sumber": "https://pjk3jabar.com/",
+      "dicek": "2026-12-11"
+    }
+  ],
+  "sumber": [
+    "https://pjk3jabar.com/"
+  ],
+  "dicek": "2026-12-11"
+}
