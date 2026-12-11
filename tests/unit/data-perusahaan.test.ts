@@ -6,9 +6,14 @@ import { KATEGORI } from '../../src/data/kategori';
 import { KOTA } from '../../src/data/kota';
 import { slugDari } from '../../src/lib/perusahaan';
 
-const FIELD = new Set(['nama', 'kota', 'alamat', 'telepon', 'wa', 'situs', 'layanan', 'pelatihan', 'jadwal', 'klaim', 'sumber', 'dicek']);
+const FIELD = new Set(['nama', 'kota', 'alamat', 'telepon', 'wa', 'situs', 'layanan', 'pelatihan', 'jadwal', 'klaim', 'sumber', 'dicek', 'deskripsi', 'deskripsiSumber', 'logo', 'logoSumber']);
 const FIELD_JADWAL = new Set(['judul', 'mulai', 'selesai', 'tempat', 'sumber', 'dicek']);
 const KLAIM = /PJK3 resmi|terakreditasi|bersertifikat|terdaftar/i;
+// Kata klaim yang tidak boleh ada di deskripsi (ID dan EN), walaupun situs perusahaan menulisnya.
+const KLAIM_DESKRIPSI =
+  /\b(terpercaya|terbaik|terkemuka|terdepan|resmi|terakreditasi|berpengalaman|profesional|nomor satu|trusted|best|leading|official|accredited|certified|experienced|professional|number one|premier)\b/i;
+const SVG_BAHAYA = /<script|\son\w+\s*=|style\s*=|<style|(?:xlink:)?href\s*=\s*"(?!#)/i;
+const host = (s: string) => new URL(s).host.replace(/^www\./, '');
 const HARI = 24 * 60 * 60 * 1000;
 const hariIni = new Date();
 
@@ -80,6 +85,37 @@ describe('data perusahaan', () => {
           expect(https(j.sumber)).toBe(true);
           expect(tanggal(j.dicek) && dicekWajar(j.dicek as string, f)).toBe(true);
         }
+      });
+
+      it('deskripsi singkat ID dan EN dari halaman perusahaan sendiri, tanpa kata klaim', () => {
+        const desk = d.deskripsi as { id?: unknown; en?: unknown } | undefined;
+        expect(desk, 'deskripsi wajib').toBeTypeOf('object');
+        expect(Object.keys(desk!).sort()).toEqual(['en', 'id']);
+        for (const b of ['id', 'en'] as const) {
+          const t = desk![b];
+          expect(typeof t === 'string' && t.length >= 40 && t.length <= 240, `${b}: ${String(t)}`).toBe(true);
+          expect(KLAIM_DESKRIPSI.test(t as string), `${b}: ${String(t)}`).toBe(false);
+        }
+        expect(https(d.deskripsiSumber)).toBe(true);
+        const asal = [d.situs, ...(d.sumber as string[])].filter((x): x is string => typeof x === 'string').map(host);
+        expect(asal, String(d.deskripsiSumber)).toContain(host(d.deskripsiSumber as string));
+      });
+
+      it('logo (bila ada) dari situs perusahaan, tersimpan di public/logo, kecil, SVG tanpa skrip', () => {
+        if (d.logo === undefined) {
+          expect(d.logoSumber).toBeUndefined();
+          return;
+        }
+        const slug = slugDari(String(d.nama));
+        expect(d.logo).toMatch(new RegExp(`^${slug}\\.(svg|png|webp)$`));
+        expect(https(d.logoSumber)).toBe(true);
+        const asal = [d.situs, ...(d.sumber as string[])].filter((x): x is string => typeof x === 'string').map(host);
+        expect(asal, String(d.logoSumber)).toContain(host(d.logoSumber as string));
+        const berkasLogo = join('public/logo', d.logo as string);
+        expect(existsSync(berkasLogo), berkasLogo).toBe(true);
+        const isi = readFileSync(berkasLogo);
+        expect(isi.length).toBeLessThanOrEqual(60 * 1024);
+        if ((d.logo as string).endsWith('.svg')) expect(SVG_BAHAYA.test(isi.toString('utf8'))).toBe(false);
       });
 
       it('klaim status (PJK3 resmi, terdaftar, dst.) hanya di klaim[] yang bersumber', () => {

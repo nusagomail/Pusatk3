@@ -48,7 +48,13 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 
 - Satu berkas per perusahaan: `data/perusahaan/<slug>.json`, slug = `slugDari(nama)`. Field: `nama`, `kota` (slug di
   `src/data/kota.ts`), `alamat?`, `telepon?`, `wa?`, `situs?`, `layanan` (slug di `src/data/kategori.ts`),
-  `pelatihan?`, `jadwal[]` (`judul`, `mulai`, `selesai`, `tempat`, `sumber`, `dicek`), `klaim?`, `sumber[]`, `dicek`.
+  `pelatihan?`, `jadwal[]` (`judul`, `mulai`, `selesai`, `tempat`, `sumber`, `dicek`), `klaim?`, `sumber[]`, `dicek`,
+  `deskripsi` (`id`, `en`), `deskripsiSumber`, `logo?`, `logoSumber?`.
+- Profil (permintaan pemilik, 2026-12-11): deskripsi 1–2 kalimat ID dan EN ditulis sendiri dari halaman "Tentang kami"
+  perusahaan, hanya fakta (kegiatan, layanan, kota, tahun berdiri bila tertulis), tanpa kata klaim di kedua bahasa. Logo
+  diambil dari situs perusahaan itu sendiri (domain sama), disimpan di `public/logo/<slug>.webp|svg` (raster maks
+  240×120 webp, SVG dibersihkan dari skrip/gaya/tautan), ditampilkan lewat `<img>`; tanpa logo yang jelas terbaca
+  (logo putih, teks terpotong, merek lain, situs memblokir) tampil inisial (`inisial()`).
 - Satu kota per perusahaan (kantor yang tertulis di sumbernya). Kantor pusat di luar delapan kota tetapi punya cabang di
   salah satunya: pakai kota cabang dan tulis keduanya di `alamat`. Jadwal boleh di kota lain (`tempat`).
 - Mengambil data: satu halaman per permintaan, dengan jeda. Kategori: pelatihan (Jasa Pembinaan K3), riksa uji (Jasa

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import DaftarJadwal from '../components/DaftarJadwal.astro';
 import WaIcon from '../components/WaIcon.astro';
+import LogoPerusahaan from '../components/LogoPerusahaan.astro';
 import { breadcrumbJsonLd, perusahaanJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { hariIniJakarta, jadwalMendatang, type Perusahaan } from '../lib/perusahaan';
@@ -29,12 +30,22 @@ const desk = `${p.nama} di ${k.nama}: ${layanan.join(', ').toLowerCase().replace
   title={judul.length <= 75 ? judul : `${p.nama} | Pusat K3`.slice(0, 75)}
   description={desk.length <= 160 ? desk : `${desk.slice(0, 157)}...`}
   path={path}
-  jsonld={[breadcrumbJsonLd(site, crumbs), perusahaanJsonLd(site, { ...p, kotaNama: k.nama })]}
+  jsonld={[breadcrumbJsonLd(site, crumbs), perusahaanJsonLd(site, { ...p, kotaNama: k.nama, deskripsi: p.deskripsi.id })]}
 >
   <PageHeader crumbs={crumbs} title={p.nama} lead={`${layanan.join(' · ')}, ${k.nama}`} />
   <div class="container-site grid gap-10 py-10 lg:grid-cols-3">
     <section class="lg:col-span-2" aria-labelledby="judul-layanan">
-      <h2 id="judul-layanan" class="text-xl font-extrabold">Layanan</h2>
+      <div class="flex flex-col items-start gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:flex-row">
+        <LogoPerusahaan p={p} ukuran="besar" muat="eager" />
+        <div>
+          <p class="leading-relaxed">{p.deskripsi.id}</p>
+          <p class="mt-2 text-xs text-muted">
+            Ringkasan Pusat K3 dari{' '}
+            <a class="tautan" href={p.deskripsiSumber} target="_blank" rel="noopener nofollow">halaman {p.nama}</a>.
+          </p>
+        </div>
+      </div>
+      <h2 id="judul-layanan" class="mt-8 text-xl font-extrabold">Layanan</h2>
       <ul class="mt-3 flex flex-wrap gap-2">
         {layanan.map((l) => <li class="rounded-md bg-surface-2 px-2.5 py-1 text-sm font-semibold">{l}</li>)}
       </ul>

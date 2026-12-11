@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadHtml, readDist } from './helpers';
 import { KOTA } from '../../src/data/kota';
-import { semuaPerusahaan } from '../../src/lib/perusahaan';
+import { inisial, semuaPerusahaan } from '../../src/lib/perusahaan';
 
 delete process.env.INCLUDE_FIXTURES;
 const ada = (rel: string) => existsSync(join(process.cwd(), 'dist', rel));
@@ -45,6 +45,41 @@ describe('direktori', () => {
       const org = types(f).find((d) => d['@type'] === 'Organization' && d.name === p.nama);
       expect(org, f).toBeTruthy();
       expect(JSON.stringify(org)).not.toMatch(/aggregateRating|review/);
+    }
+  });
+
+  it('setiap perusahaan menampilkan logo (atau inisial) dan deskripsi bersumber, juga di JSON-LD', () => {
+    const esc = (s: string) => s.replace(/&/g, '&amp;');
+    for (const p of semuaPerusahaan()) {
+      const f = `perusahaan/${p.slug}/index.html`;
+      const doc = loadHtml(f);
+      const html = readDist(f);
+      expect(doc.querySelector('main')!.text, f).toContain(p.deskripsi.id);
+      expect(html, f).toContain(`href="${esc(p.deskripsiSumber)}"`);
+      if (p.logo) {
+        const img = doc.querySelector(`img[src="/logo/${p.logo}"]`);
+        expect(img, f).toBeTruthy();
+        expect(img!.getAttribute('alt')).toBe(`Logo ${p.nama}`);
+        expect(img!.getAttribute('width') && img!.getAttribute('height'), f).toBeTruthy();
+        expect(ada(`logo/${p.logo}`), p.logo).toBe(true);
+      } else {
+        expect(doc.querySelector('[data-inisial]')?.text.trim(), f).toBe(inisial(p.nama));
+      }
+      const org = types(f).find((d) => d['@type'] === 'Organization' && d.name === p.nama)!;
+      expect(org.description, f).toBe(p.deskripsi.id);
+      if (p.logo) expect(org.logo, f).toMatch(new RegExp(`^https?://[^/]+/logo/${p.logo.replace('.', '\\.')}$`));
+    }
+  });
+
+  it('kartu perusahaan di halaman kota memuat logo atau inisial', () => {
+    for (const k of KOTA) {
+      const daftar = semuaPerusahaan().filter((p) => p.kota === k.slug);
+      if (!daftar.length) continue;
+      const doc = loadHtml(`kota/${k.slug}/index.html`);
+      for (const p of daftar) {
+        const ok = p.logo ? doc.querySelector(`img[src="/logo/${p.logo}"]`) : doc.querySelectorAll('[data-inisial]').some((e) => e.text.trim() === inisial(p.nama));
+        expect(ok, `${k.slug} ${p.nama}`).toBeTruthy();
+      }
     }
   });
 

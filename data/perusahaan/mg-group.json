@@ -13,5 +13,12 @@
     "https://mggroup.id/",
     "https://mggroup.id/index.php?id=40&idsm2=11&module=content&no=47&parent_id=1"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "MG Group di Batam menggabungkan dua perusahaan jasa K3: PT Tachi Trainindo (berdiri 2012) untuk pelatihan dan sertifikasi K3, dan PT Mitra Global Inspeksi Indonesia (berdiri 2016) untuk inspeksi dan pengujian peralatan.",
+    "en": "MG Group in Batam combines two K3 service companies: PT Tachi Trainindo (founded 2012) for OHS training and certification, and PT Mitra Global Inspeksi Indonesia (founded 2016) for equipment inspection and testing."
+  },
+  "deskripsiSumber": "https://mggroup.id/index.php?id=2&no=34&parent_id=1&module=content",
+  "logo": "mg-group.webp",
+  "logoSumber": "https://mggroup.id/pics/logo_mggroup_mobile.png"
 }

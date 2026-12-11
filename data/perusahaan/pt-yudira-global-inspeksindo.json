@@ -10,5 +10,12 @@
   "sumber": [
     "https://yudirainspeksi.id/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Yudira Global Inspeksindo menjalankan unit usaha Yudira Inspeksi, yang bergerak di bidang pemeriksaan, pengujian, dan sertifikasi alat kerja.",
+    "en": "PT Yudira Global Inspeksindo runs the Yudira Inspeksi business unit, which inspects, tests, and certifies work equipment."
+  },
+  "deskripsiSumber": "https://yudirainspeksi.id/tentang-kami/",
+  "logo": "pt-yudira-global-inspeksindo.webp",
+  "logoSumber": "https://yudirainspeksi.id/wp-content/uploads/2024/03/logo.jpg"
 }

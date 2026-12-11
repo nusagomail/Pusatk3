@@ -2,8 +2,18 @@
   "nama": "CV Contoh Aman",
   "kota": "surabaya",
   "wa": "+62 811 0000 0000",
-  "layanan": ["audit-smk3", "konsultasi"],
+  "layanan": [
+    "audit-smk3",
+    "konsultasi"
+  ],
   "jadwal": [],
-  "sumber": ["https://contoh-aman.example/profil/"],
-  "dicek": "2026-12-09"
+  "sumber": [
+    "https://contoh-aman.example/profil/"
+  ],
+  "dicek": "2026-12-09",
+  "deskripsi": {
+    "id": "CV Contoh Aman adalah perusahaan contoh untuk tes yang menawarkan audit SMK3 dan konsultasi K3 di Surabaya.",
+    "en": "CV Contoh Aman is a test fixture company offering OHS management system audits and OHS consulting in Surabaya."
+  },
+  "deskripsiSumber": "https://contoh-aman.example/profil/"
 }

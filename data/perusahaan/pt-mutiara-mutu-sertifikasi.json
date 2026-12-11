@@ -13,5 +13,12 @@
   "sumber": [
     "https://mutiaramutusertifikasi.com/lokasi-surabaya"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "Berdiri sejak 2016, PT Mutiara Mutu Sertifikasi (MMS) berfokus pada pengembangan kompetensi K3 dan sistem manajemen, dengan sertifikasi skema Kemnaker dan BNSP serta pelatihan sistem manajemen.",
+    "en": "Founded in 2016, PT Mutiara Mutu Sertifikasi (MMS) focuses on OHS and management system competency development, with Kemnaker and BNSP scheme certification and management system training."
+  },
+  "deskripsiSumber": "https://mutiaramutusertifikasi.com/about-us",
+  "logo": "pt-mutiara-mutu-sertifikasi.webp",
+  "logoSumber": "https://mutiaramutusertifikasi.com/asset_mms/upload/config/807442_config.webp"
 }

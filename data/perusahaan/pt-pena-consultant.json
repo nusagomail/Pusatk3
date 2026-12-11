@@ -18,5 +18,10 @@
   "sumber": [
     "https://penaconsultant.com/cabang/makassar"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT PENA Consultant berkantor pusat di Yogyakarta dengan cabang di berbagai kota, termasuk Makassar, dan menawarkan pelatihan K3, riksa uji K3, serta konsultasi SMK3 dan CSMS.",
+    "en": "PT PENA Consultant has its head office in Yogyakarta and branches in many cities, including Makassar, offering OHS training, K3 inspection and testing, and SMK3 and CSMS consulting."
+  },
+  "deskripsiSumber": "https://penaconsultant.com/tentang"
 }

@@ -10,5 +10,12 @@
   "sumber": [
     "https://primaintiteknolindo.co.id/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Prima Inti Teknolindo di Makassar melakukan riksa uji peralatan K3, antara lain pesawat angkat dan angkut, pesawat uap dan bejana tekanan, instalasi listrik dan penyalur petir, proteksi kebakaran, dan elevator.",
+    "en": "PT Prima Inti Teknolindo in Makassar inspects and tests K3 equipment, including lifting equipment, boilers and pressure vessels, electrical and lightning protection installations, fire protection, and elevators."
+  },
+  "deskripsiSumber": "https://primaintiteknolindo.co.id/about",
+  "logo": "pt-prima-inti-teknolindo.webp",
+  "logoSumber": "https://primaintiteknolindo.co.id/img/logo-share.png"
 }

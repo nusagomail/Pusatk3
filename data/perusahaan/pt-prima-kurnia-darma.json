@@ -4,7 +4,19 @@
   "alamat": "Gd. The Gloria Suite Unit 207, Grogol Petamburan, Jakarta 11440",
   "wa": "+62 812 1208 8081",
   "situs": "https://riksauji.co.id/",
-  "layanan": ["riksa-uji"],
-  "sumber": ["https://riksauji.co.id/", "https://riksauji.co.id/hubungi-kami/"],
-  "dicek": "2026-12-11"
+  "layanan": [
+    "riksa-uji"
+  ],
+  "sumber": [
+    "https://riksauji.co.id/",
+    "https://riksauji.co.id/hubungi-kami/"
+  ],
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "PT Prima Kurnia Darma di Jakarta adalah perusahaan jasa pemeriksaan dan pengujian alat kerja sesuai UU No. 1 Tahun 1970, antara lain instalasi listrik, penyalur petir, pesawat uap, dan bejana tekan.",
+    "en": "PT Prima Kurnia Darma in Jakarta inspects and tests work equipment under Law No. 1 of 1970, including electrical installations, lightning protection, boilers, and pressure vessels."
+  },
+  "deskripsiSumber": "https://riksauji.co.id/tentang-kami/",
+  "logo": "pt-prima-kurnia-darma.webp",
+  "logoSumber": "https://riksauji.co.id/wp-content/uploads/2026/03/cropped-jasa-riksa-uji-k3-jakarta-104x41.png"
 }

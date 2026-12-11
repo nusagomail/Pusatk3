@@ -10,5 +10,12 @@
   "sumber": [
     "https://jkti.co.id/"
   ],
-  "dicek": "2026-12-11"
+  "dicek": "2026-12-11",
+  "deskripsi": {
+    "id": "JKTI adalah penyedia jasa riksa uji K3 di Surabaya untuk pesawat angkat dan angkut, pesawat uap dan bejana tekanan, instalasi listrik dan penyalur petir, proteksi kebakaran, serta pengujian tidak merusak (NDT).",
+    "en": "JKTI is a Surabaya-based K3 inspection and testing provider for lifting equipment, boilers and pressure vessels, electrical and lightning protection installations, fire protection, and non-destructive testing (NDT)."
+  },
+  "deskripsiSumber": "https://jkti.co.id/",
+  "logo": "jkti.webp",
+  "logoSumber": "https://jkti.co.id/images/logos/it_logo2.png"
 }

@@ -30,6 +30,13 @@ export interface Perusahaan {
   klaim?: { teks: string; sumber: string }[];
   sumber: string[];
   dicek: string;
+  /** Ringkasan netral 1–2 kalimat yang ditulis dari halaman perusahaan sendiri (tanpa klaim). */
+  deskripsi: { id: string; en: string };
+  /** Halaman perusahaan yang dibaca untuk deskripsi. */
+  deskripsiSumber: string;
+  /** Nama berkas logo di public/logo/ (diambil dari situs perusahaan). Tanpa logo: tampil inisial. */
+  logo?: string;
+  logoSumber?: string;
 }
 
 export type JadwalPerusahaan = Jadwal & { perusahaan: Perusahaan };
@@ -41,6 +48,20 @@ export function slugDari(nama: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+}
+
+const BADAN_USAHA = new Set(['pt', 'cv', 'ud', 'tbk', 'persero', 'pt.', 'cv.']);
+
+/** Dua huruf pengganti logo: huruf awal dua kata pertama nama, tanpa PT/CV/Persero; satu kata → dua huruf pertamanya. */
+export function inisial(nama: string): string {
+  const kata = nama
+    .replace(/\(.*?\)/g, ' ')
+    .split(/[^\p{L}\p{N}.]+/u)
+    .filter((k) => k && !BADAN_USAHA.has(k.toLowerCase()))
+    .map((k) => k.replace(/\./g, ''))
+    .filter(Boolean);
+  const hasil = kata.length >= 2 ? kata[0][0] + kata[1][0] : (kata[0] ?? nama).slice(0, 2);
+  return hasil.toUpperCase();
 }
 
 const folder = () => ['data/perusahaan', ...(process.env.INCLUDE_FIXTURES === '1' ? ['tests/fixtures/perusahaan'] : [])];
