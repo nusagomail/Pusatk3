@@ -10,7 +10,7 @@ const { j, tampilPerusahaan = true } = Astro.props;
 const locale = localeDari(Astro.url.pathname);
 const { hari, bulan } = hariBulanPendek(j.mulai, locale);
 ---
-<li data-selesai={j.selesai} data-mulai={j.mulai} class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+<li data-item="jadwal" data-cari={`${j.judul} ${j.tempat} ${j.perusahaan.nama}`} data-bulan={j.mulai.slice(0, 7)} data-selesai={j.selesai} data-mulai={j.mulai} class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
   <div class="grid w-12 shrink-0 place-content-center rounded-lg bg-hijau-muda py-1.5 text-center leading-none text-hijau-teks" aria-hidden="true">
     <span class="text-lg font-extrabold">{hari}</span>
     <span class="mt-0.5 text-[0.6875rem] font-bold uppercase">{bulan}</span>

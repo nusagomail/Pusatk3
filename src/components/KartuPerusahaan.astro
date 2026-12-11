@@ -7,18 +7,33 @@ import { kota } from '../data/kota';
 import { tanggalPanjang } from '../lib/tanggal';
 import LogoPerusahaan from './LogoPerusahaan.astro';
 
-interface Props { p: Perusahaan }
-const { p } = Astro.props;
+// `jenis`: di halaman pelatihan kartu hanya menampilkan pelatihan, di halaman jasa hanya layanan jasa (tidak dicampur).
+interface Props { p: Perusahaan; jenis?: 'pelatihan' | 'jasa' }
+const { p, jenis } = Astro.props;
 const locale = localeDari(Astro.url.pathname);
 const T = t(locale);
+const label = (l: (typeof p.layanan)[number]) => labelKategori(kategori(l)!, locale);
+// Teks untuk kolom cari (Saring.astro): nama, wilayah, alamat, layanan, dan pelatihan yang tercatat.
+const layanan = jenis === 'jasa' ? p.layanan.filter((l) => l !== 'pelatihan') : jenis === 'pelatihan' ? [] : p.layanan;
+const pelatihan = jenis === 'pelatihan' ? (p.pelatihan ?? []) : [];
+const cari = [p.nama, kota(p.kota)?.nama, ...(kota(p.kota)?.cakupan ?? []), p.alamat, ...layanan.map(label), ...pelatihan].filter(Boolean).join(' ');
+const PELATIHAN_TAMPIL = 4;
 ---
-<li class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+<li data-item="perusahaan" data-slug={p.slug} data-cari={cari} data-jenis={layanan.join(' ') || undefined} class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4">
   <LogoPerusahaan p={p} />
   <div class="min-w-0">
   <a href={perusahaanPath(p.slug, locale)} class="text-base font-bold text-hijau-teks underline decoration-transparent underline-offset-4 hover:decoration-current">{p.nama}</a>
   <p class="mt-1 text-sm text-muted">{kota(p.kota)?.nama} · {T.dicek} {tanggalPanjang(p.dicek, locale)}</p>
-  <ul class="mt-2 flex flex-wrap gap-1.5" aria-label={T.layanan}>
-    {p.layanan.map((l) => <li class="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold text-text">{labelKategori(kategori(l)!, locale)}</li>)}
-  </ul>
+  {layanan.length > 0 && (
+    <ul class="mt-2 flex flex-wrap gap-1.5" aria-label={T.layanan}>
+      {layanan.map((l) => <li class="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold text-text">{label(l)}</li>)}
+    </ul>
+  )}
+  {pelatihan.length > 0 && (
+    <ul class="mt-2 flex flex-wrap gap-1.5" aria-label={T.pelatihanTercatat}>
+      {pelatihan.slice(0, PELATIHAN_TAMPIL).map((n) => <li class="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold text-text" lang="id" data-sumber>{n}</li>)}
+      {pelatihan.length > PELATIHAN_TAMPIL && <li class="px-1 py-0.5 text-xs font-semibold text-muted">{T.lainnya(pelatihan.length - PELATIHAN_TAMPIL)}</li>}
+    </ul>
+  )}
   </div>
 </li>

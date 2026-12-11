@@ -18,7 +18,7 @@ test.describe('direktori (fixture)', () => {
     await page.goto('/perusahaan/pt-contoh-selamat/');
     await expect(page.locator('main [data-inisial]').first()).toHaveText('CS');
     await expect(page.locator('main')).toContainText('perusahaan contoh untuk tes');
-    await page.goto('/kota/surabaya/');
+    await page.goto('/jasa/surabaya/');
     await expect(page.locator('main [data-inisial]').first()).toBeVisible();
   });
 
@@ -38,8 +38,8 @@ test.describe('direktori (fixture)', () => {
     await expect(page.locator('#audit-smk3')).toContainText('CV Contoh Aman');
   });
 
-  test('kota kosong menampilkan ajakan usul lewat WhatsApp', async ({ page }) => {
-    await page.goto('/kota/makassar/');
+  test('wilayah kosong menampilkan ajakan usul lewat WhatsApp', async ({ page }) => {
+    await page.goto('/jasa/medan/');
     await expect(page.locator('main')).toContainText('Belum ada');
     await expect(page.locator('main a[href^="https://wa.me/6285186800193"]').first()).toBeVisible();
   });

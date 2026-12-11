@@ -31,10 +31,11 @@ test.describe('beranda', () => {
     expect(mulai).toEqual([...mulai].sort());
   });
 
-  test('pilihan kota menautkan ke halaman kota', async ({ page }) => {
+  test('wilayah dipisah: pelatihan dan jasa punya tautan sendiri', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('main a[href="/kota/surabaya/"]')).toBeVisible();
-    await expect(page.locator('main a[href="/kota/jabodetabek/"]')).toBeVisible();
+    await expect(page.locator('main a[href="/pelatihan/surabaya/"]')).toBeVisible();
+    await expect(page.locator('main a[href="/jasa/surabaya/"]')).toBeVisible();
+    await expect(page.locator('main a[href^="/kota/"]')).toHaveCount(0);
   });
 
   test('tanpa geser horizontal di 390 px', async ({ page }) => {

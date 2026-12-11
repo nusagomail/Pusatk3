@@ -46,3 +46,20 @@ describe('inisial', () => {
     expect(inisial('JKTI')).toBe('JK');
   });
 });
+
+import { wilayahTempat } from '../../src/lib/perusahaan';
+describe('wilayahTempat', () => {
+  it('memetakan tempat jadwal ke wilayah', () => {
+    expect(wilayahTempat('Bandung')).toBe('bandung');
+    expect(wilayahTempat('Bekasi (blended)')).toBe('jabodetabek');
+    expect(wilayahTempat('Jakarta')).toBe('jabodetabek');
+    expect(wilayahTempat('Tangerang Selatan')).toBe('jabodetabek');
+    expect(wilayahTempat('Kota Cimahi')).toBe('bandung');
+    expect(wilayahTempat('Sidoarjo')).toBe('surabaya');
+  });
+  it('daring dan kota di luar wilayah tidak dipetakan', () => {
+    expect(wilayahTempat('Daring')).toBeUndefined();
+    expect(wilayahTempat('Yogyakarta')).toBeUndefined();
+    expect(wilayahTempat('Bandungan')).toBeUndefined();
+  });
+});

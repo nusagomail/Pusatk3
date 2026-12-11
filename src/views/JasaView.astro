@@ -1,61 +1,95 @@
 ---
+// Halaman jasa K3 (riksa uji, audit SMK3, konsultan): semua wilayah (/jasa/) atau satu wilayah (/jasa/<kota>/).
+// Hanya jasa: pelatihan ada di halaman pelatihan (keputusan pemilik, 2026-12-11: tidak dicampur).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import PilihKota from '../components/PilihKota.astro';
+import PilihWilayah from '../components/PilihWilayah.astro';
+import Saring from '../components/Saring.astro';
 import KartuPerusahaan from '../components/KartuPerusahaan.astro';
 import Kosong from '../components/Kosong.astro';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { denganLayanan } from '../lib/perusahaan';
+import { denganLayanan, perusahaanJasa } from '../lib/perusahaan';
 import { KATEGORI, labelKategori, ringkasKategori } from '../data/kategori';
-import { alternatesOf, pagePath } from '../i18n/routes';
+import { KOTA, type Kota } from '../data/kota';
+import { alternatesOf, jasaKotaPath, pagePath, perusahaanPath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
 
-interface Props { locale?: Locale }
-const { locale = 'id' } = Astro.props;
+interface Props { locale?: Locale; k?: Kota }
+const { locale = 'id', k } = Astro.props;
 const en = locale === 'en';
+const cakupan = k && k.cakupan.length > 1 ? ` (${k.cakupan.join(', ')})` : '';
 const copy = {
   id: {
-    title: 'Jasa Riksa Uji K3, Audit SMK3, dan Konsultan K3 | Pusat K3',
-    description: 'Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia, diurutkan per abjad, dengan tautan ke sumber setiap data.',
+    title: k ? `Jasa Riksa Uji K3 ${k.nama}, Audit SMK3, dan Konsultan | Pusat K3` : 'Jasa Riksa Uji K3, Audit SMK3, dan Konsultan K3 | Pusat K3',
+    description: k
+      ? `Jasa riksa uji K3 ${k.nama}${cakupan}, audit SMK3, dan konsultan K3 yang berkantor di wilayah ini, dengan sumber setiap data.`
+      : 'Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia, diurutkan per abjad, dengan tautan ke sumber setiap data.',
     crumb: 'Jasa K3',
-    h1: 'Jasa riksa uji K3, audit SMK3, dan konsultan',
-    lead: 'Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia. Hubungi perusahaannya langsung.',
-    perKota: 'Per kota',
+    h1: k ? `Jasa riksa uji K3 ${k.nama}, audit SMK3, dan konsultan` : 'Jasa riksa uji K3, audit SMK3, dan konsultan',
+    lead: k
+      ? `Jasa riksa uji K3 ${k.nama}${cakupan}, audit SMK3, dan konsultan K3 yang berkantor di wilayah ini. Hubungi perusahaannya langsung.`
+      : 'Jasa riksa uji K3, audit SMK3, dan konsultan K3 di kota-kota besar Indonesia. Hubungi perusahaannya langsung.',
+    perKota: 'Per wilayah',
+    daftar: k ? `Perusahaan jasa K3 di ${k.nama}` : 'Perusahaan jasa K3',
   },
   en: {
-    title: 'K3 Inspection Services, SMK3 Audits, and K3 Consultants | Pusat K3',
-    description: 'K3 inspection services (riksa uji), SMK3 audits, and K3 consultants in major Indonesian cities, listed alphabetically with links to the source of all data.',
+    title: k ? `K3 Inspection Services ${k.nama}, SMK3 Audits, and Consultants | Pusat K3` : 'K3 Inspection Services, SMK3 Audits, and K3 Consultants | Pusat K3',
+    description: k
+      ? `K3 inspection services ${k.nama}${cakupan}, SMK3 audits, and K3 consultants based in this area, with links to the source of all data.`
+      : 'K3 inspection services (riksa uji), SMK3 audits, and K3 consultants in major Indonesian cities, listed alphabetically with links to the source of all data.',
     crumb: 'K3 services',
-    h1: 'K3 inspection services, SMK3 audits, and consultants',
-    lead: 'K3 inspection services, SMK3 audits, and K3 consultants in major Indonesian cities. Contact the companies directly.',
-    perKota: 'By city',
+    h1: k ? `K3 inspection services ${k.nama}, SMK3 audits, and consultants` : 'K3 inspection services, SMK3 audits, and consultants',
+    lead: k
+      ? `K3 inspection services ${k.nama}${cakupan}, SMK3 audits, and K3 consultants based in this area. Contact the companies directly.`
+      : 'K3 inspection services, SMK3 audits, and K3 consultants in major Indonesian cities. Contact the companies directly.',
+    perKota: 'By area',
+    daftar: k ? `K3 service companies in ${k.nama}` : 'K3 service companies',
   },
 }[locale];
-const path = pagePath('services', locale);
-const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
-const bagian = KATEGORI.filter((k) => k.slug !== 'pelatihan').map((k) => ({
-  ...k,
-  label: labelKategori(k, locale),
-  ringkas: ringkasKategori(k, locale),
-  dasarTeks: en ? k.dasar.replace(' Pasal ', ', Article ').replace(' huruf ', ' letter ') : k.dasar.replace(' Pasal', ', Pasal'),
-  daftar: denganLayanan(k.slug),
+const induk = pagePath('services', locale);
+const path = k ? jasaKotaPath(k.slug, locale) : induk;
+const crumbs = [
+  { name: t(locale).beranda, path: pagePath('home', locale) },
+  { name: copy.crumb, path: induk },
+  ...(k ? [{ name: k.nama, path }] : []),
+];
+const diWilayah = <T extends { kota: string }>(p: T) => !k || p.kota === k.slug;
+const bagian = KATEGORI.filter((c) => c.slug !== 'pelatihan').map((c) => ({
+  ...c,
+  label: labelKategori(c, locale),
+  ringkas: ringkasKategori(c, locale),
+  dasarTeks: en ? c.dasar.replace(' Pasal ', ', Article ').replace(' huruf ', ' letter ') : c.dasar.replace(' Pasal', ', Pasal'),
+  daftar: denganLayanan(c.slug).filter(diWilayah),
 }));
-const kosong = (label: string) => (en ? `${label} companies yet` : `perusahaan ${label.toLowerCase().replace('smk3', 'SMK3').replace('k3', 'K3')}`);
+const semua = perusahaanJasa().filter(diWilayah);
+const jumlah = Object.fromEntries(KOTA.map((w) => [w.slug, perusahaanJasa().filter((p) => p.kota === w.slug).length]));
+const dimana = k ? (en ? ` in ${k.nama}` : ` di ${k.nama}`) : '';
+const kosong = (label: string) =>
+  en ? `${label} companies${dimana} yet` : `perusahaan ${label.toLowerCase().replace('smk3', 'SMK3').replace('k3', 'K3')}${dimana}`;
 const peraturanHref = `${pagePath('regulations', locale)}#permenaker-4-1995`;
+const alternates = k ? { id: jasaKotaPath(k.slug, 'id'), en: jasaKotaPath(k.slug, 'en') } : alternatesOf('services');
+const site = getSiteUrl();
 ---
-<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('services')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
-  <PageHeader adegan="jasa" crumbs={crumbs} title={copy.h1} lead={copy.lead}>
-    <ul class="mt-6 flex flex-wrap gap-2">
-      {bagian.map((b) => <li><a href={`#${b.slug}`} class="inline-flex min-h-10 items-center rounded-full bg-white/10 px-3.5 text-sm font-semibold text-di-hijau hover:bg-white/20">{b.label}</a></li>)}
-    </ul>
-  </PageHeader>
+<BaseLayout
+  title={copy.title}
+  description={copy.description.slice(0, 160)}
+  path={path}
+  alternates={alternates}
+  jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, copy.daftar, semua.map((p) => ({ nama: p.nama, path: perusahaanPath(p.slug, locale) })))]}
+>
+  <PageHeader adegan="jasa" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site pt-8" aria-labelledby="judul-kota">
     <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">{copy.perKota}</h2>
-    <PilihKota />
+    <PilihWilayah jenis="jasa" aktif={k?.slug} jumlah={jumlah} />
   </section>
+  {semua.length > 0 && (
+    <div class="container-site pt-6">
+      <Saring jenis="jasa" jenisJasa={bagian.filter((b) => b.daftar.length).map((b) => ({ slug: b.slug, label: b.label }))} />
+    </div>
+  )}
   {bagian.map((b) => (
-    <section id={b.slug} class="container-site scroll-mt-24 py-8" aria-labelledby={`judul-${b.slug}`}>
+    <section id={b.slug} data-grup={b.slug} class="container-site scroll-mt-24 py-8" aria-labelledby={`judul-${b.slug}`}>
       <h2 id={`judul-${b.slug}`} class="text-xl font-extrabold">{b.label}</h2>
       <p class="mt-1 text-sm text-muted">{b.ringkas}</p>
       {en ? (
@@ -64,7 +98,7 @@ const peraturanHref = `${pagePath('regulations', locale)}#permenaker-4-1995`;
         <p class="mt-1 mb-4 text-xs text-muted">Dalam <a class="tautan" href={peraturanHref}>{b.dasarTeks}</a> disebut “{b.istilahResmi}”.</p>
       )}
       {b.daftar.length ? (
-        <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{b.daftar.map((p) => <KartuPerusahaan p={p} />)}</ul>
+        <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{b.daftar.map((p) => <KartuPerusahaan p={p} jenis="jasa" />)}</ul>
       ) : (
         <Kosong apa={kosong(b.label)} path={path} />
       )}

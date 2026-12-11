@@ -1,0 +1,69 @@
+---
+// Kolom cari dan filter untuk daftar di halaman pelatihan (jadwal dan penyelenggara) atau jasa (perusahaan jasa).
+// Item yang disaring: elemen `[data-item]` di <main> dengan `data-cari` (teks), `data-bulan` (YYYY-MM, jadwal),
+// `data-jenis` (slug jasa, dipisah spasi). Kelompok `[data-grup]` disembunyikan bila tidak ada item yang tampil.
+// Tanpa JavaScript bar ini tetap tersembunyi dan semua data tampil. Bukan formulir: tidak ada yang dikirim.
+import { localeDari, t } from '../i18n/ui';
+import { bulanTahun } from '../lib/tanggal';
+
+interface Props {
+  jenis: 'pelatihan' | 'jasa';
+  /** Bulan yang punya jadwal (YYYY-MM), untuk pilihan bulan di halaman pelatihan. */
+  bulan?: string[];
+  /** Jenis jasa yang ada di halaman (slug dan label). */
+  jenisJasa?: { slug: string; label: string }[];
+}
+const { jenis, bulan = [], jenisJasa = [] } = Astro.props;
+const locale = localeDari(Astro.url.pathname);
+const T = t(locale);
+const idCari = `cari-${jenis}`;
+---
+<div data-saring={jenis} hidden class="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+  <div role="search" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <div class="min-w-0">
+      <label for={idCari} class="mb-1 block text-sm font-semibold">{T.cari}</label>
+      <input
+        id={idCari}
+        type="search"
+        data-q
+        autocomplete="off"
+        enterkeyhint="search"
+        placeholder={T[jenis === 'pelatihan' ? 'cariPelatihan' : 'cariJasa']}
+        class="min-h-11 w-full rounded-lg border border-border bg-bg px-3 text-base text-text placeholder:text-muted focus:border-hijau-teks"
+      />
+    </div>
+    {jenis === 'pelatihan' && bulan.length > 1 && (
+      <div>
+        <label for="saring-bulan" class="mb-1 block text-sm font-semibold">{T.bulan}</label>
+        <select id="saring-bulan" data-bulan-pilih class="min-h-11 w-full rounded-lg border border-border bg-bg px-3 text-base text-text sm:w-48">
+          <option value="">{T.semuaBulan}</option>
+          {bulan.map((b) => <option value={b}>{bulanTahun(b, locale)}</option>)}
+        </select>
+      </div>
+    )}
+  </div>
+  {jenis === 'jasa' && jenisJasa.length > 1 && (
+    <div class="mt-3">
+      <p id="label-jenis-jasa" class="mb-1 text-sm font-semibold">{T.jenisJasa}</p>
+      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="label-jenis-jasa">
+        {[{ slug: '', label: T.semuaJenis }, ...jenisJasa].map((j) => (
+          <button
+            type="button"
+            data-jenis-pilih={j.slug}
+            aria-pressed={j.slug === '' ? 'true' : 'false'}
+            class="inline-flex min-h-10 items-center rounded-full border border-border bg-surface px-3.5 text-sm font-semibold text-text hover:border-hijau-teks aria-pressed:border-hijau-teks aria-pressed:bg-hijau-muda aria-pressed:text-hijau-teks"
+          >{j.label}</button>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+    <p data-hasil aria-live="polite" class="font-semibold text-muted"></p>
+    <button type="button" data-hapus hidden class="tautan text-sm font-semibold">{T.hapusFilter}</button>
+  </div>
+</div>
+<p data-tanpa-hasil hidden class="mt-4 rounded-[var(--radius-card)] border border-dashed border-border bg-surface p-5 text-sm font-semibold">{T.tanpaHasil}</p>
+<script>
+  import { pasang } from '../scripts/saring';
+  pasang();
+</script>

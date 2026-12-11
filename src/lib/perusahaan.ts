@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SlugKategori } from '../data/kategori';
+import { KOTA } from '../data/kota';
 
 export interface Jadwal {
   judul: string;
@@ -89,6 +90,26 @@ export function semuaPerusahaan(): Perusahaan[] {
 export const perusahaan = (slug: string) => semuaPerusahaan().find((p) => p.slug === slug);
 export const diKota = (kota: string) => semuaPerusahaan().filter((p) => p.kota === kota);
 export const denganLayanan = (k: SlugKategori) => semuaPerusahaan().filter((p) => p.layanan.includes(k));
+/** Perusahaan jasa (riksa uji, audit SMK3, konsultasi): semua layanan selain pelatihan. */
+export const jasaSaja = (p: Perusahaan) => p.layanan.filter((l) => l !== 'pelatihan');
+export const perusahaanJasa = () => semuaPerusahaan().filter((p) => jasaSaja(p).length > 0);
+
+/**
+ * Wilayah (slug KOTA) tempat sebuah jadwal diadakan, dari teks `tempat` ("Bandung", "Bekasi (blended)").
+ * Dicocokkan per kata dengan `cakupan`; nama terpanjang menang ("Tangerang Selatan" sebelum "Tangerang").
+ * "Daring" dan kota di luar delapan wilayah: undefined.
+ */
+export function wilayahTempat(tempat: string): string | undefined {
+  const t = ` ${tempat.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+  let hasil: { slug: string; panjang: number } | undefined;
+  for (const k of KOTA) {
+    for (const c of [k.nama, ...k.cakupan]) {
+      const n = c.toLowerCase();
+      if (t.includes(` ${n} `) && (!hasil || n.length > hasil.panjang)) hasil = { slug: k.slug, panjang: n.length };
+    }
+  }
+  return hasil?.slug;
+}
 
 /** Jadwal yang belum selesai pada `hariIni` (YYYY-MM-DD), urut tanggal mulai lalu nama perusahaan. */
 export function jadwalMendatang(hariIni: string, daftar: Perusahaan[] = semuaPerusahaan()): JadwalPerusahaan[] {
