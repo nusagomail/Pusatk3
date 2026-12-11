@@ -38,3 +38,16 @@ describe('llms-full.txt', () => {
     expect(txt).toMatch(/## Makassar\n\nBelum ada/);
   });
 });
+
+describe('llms versi Inggris', () => {
+  const txt = buatLlmsFull(site, [p], [{ judul: 'What is a PJK3?', deskripsi: 'Summary.', path: '/en/blog/what-is-pjk3/' }], 'en');
+  it('memakai alamat /en/ dan deskripsi Inggris, tanpa kontak', () => {
+    for (const k of KOTA) expect(txt).toContain(`https://pusatk3.id/en/cities/${k.slug}/`);
+    for (const k of KATEGORI) expect(txt).toContain(k.labelEn);
+    expect(txt).toContain('[PT Uji](https://pusatk3.id/en/companies/pt-uji/)');
+    expect(txt).toContain('PT Uji offers lifting equipment inspection in Surabaya.');
+    expect(txt).toContain('https://pusatk3.id/llms.txt');
+    expect(txt).not.toContain('031-1234567');
+    expect(txt).toMatch(/## Makassar\n\nNo companies/);
+  });
+});

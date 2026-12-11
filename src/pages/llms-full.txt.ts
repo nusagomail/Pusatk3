@@ -4,6 +4,6 @@ import { semuaPerusahaan } from '../lib/perusahaan';
 import { getSiteUrl } from '../lib/site';
 
 export const GET = async () => {
-  const artikel = (await semuaArtikel()).map((a) => ({ judul: a.data.judul, deskripsi: a.data.deskripsi, path: urlArtikel(a) }));
-  return new Response(buatLlmsFull(getSiteUrl(), semuaPerusahaan(), artikel), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const artikel = (await semuaArtikel('id')).map((a) => ({ judul: a.data.judul, deskripsi: a.data.deskripsi, path: urlArtikel(a) }));
+  return new Response(buatLlmsFull(getSiteUrl(), semuaPerusahaan(), artikel, 'id'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

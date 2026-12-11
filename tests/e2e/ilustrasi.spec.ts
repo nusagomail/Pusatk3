@@ -1,7 +1,7 @@
 // Ilustrasi bergerak: ada di halaman utama, bergerak, dan diam saat pengguna memilih kurangi gerak.
 import { test, expect } from '@playwright/test';
 
-const HALAMAN = ['/', '/pelatihan/', '/jasa/', '/kota/', '/kota/surabaya/', '/peraturan/', '/blog/'];
+const HALAMAN = ['/', '/pelatihan/', '/jasa/', '/kota/', '/kota/surabaya/', '/peraturan/', '/blog/', '/en/', '/en/services/'];
 const berjalan = () =>
   document.getAnimations().filter((a) => {
     const el = (a.effect as KeyframeEffect | null)?.target as Element | null;

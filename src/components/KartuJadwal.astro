@@ -2,10 +2,13 @@
 // Satu jadwal pelatihan. `data-selesai` dipakai skrip jadwal-lewat untuk menyembunyikan jadwal yang sudah lewat.
 import type { JadwalPerusahaan } from '../lib/perusahaan';
 import { hariBulanPendek, rentang } from '../lib/tanggal';
+import { perusahaanPath } from '../i18n/routes';
+import { localeDari, t } from '../i18n/ui';
 
 interface Props { j: JadwalPerusahaan; tampilPerusahaan?: boolean }
 const { j, tampilPerusahaan = true } = Astro.props;
-const { hari, bulan } = hariBulanPendek(j.mulai);
+const locale = localeDari(Astro.url.pathname);
+const { hari, bulan } = hariBulanPendek(j.mulai, locale);
 ---
 <li data-selesai={j.selesai} data-mulai={j.mulai} class="flex gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
   <div class="grid w-12 shrink-0 place-content-center rounded-lg bg-hijau-muda py-1.5 text-center leading-none text-hijau-teks" aria-hidden="true">
@@ -13,13 +16,13 @@ const { hari, bulan } = hariBulanPendek(j.mulai);
     <span class="mt-0.5 text-[0.6875rem] font-bold uppercase">{bulan}</span>
   </div>
   <div class="min-w-0">
-    <p class="font-bold text-hijau-teks">{j.judul}</p>
+    <p class="font-bold text-hijau-teks" lang="id" data-sumber>{j.judul}</p>
     <p class="mt-0.5 text-sm text-muted">
-      {rentang(j.mulai, j.selesai)} · {j.tempat}
-      {tampilPerusahaan && <> · <a href={`/perusahaan/${j.perusahaan.slug}/`} class="font-semibold text-text underline decoration-border underline-offset-4 hover:decoration-current">{j.perusahaan.nama}</a></>}
+      {rentang(j.mulai, j.selesai, locale)} · <span lang="id" data-sumber>{j.tempat}</span>
+      {tampilPerusahaan && <> · <a href={perusahaanPath(j.perusahaan.slug, locale)} class="font-semibold text-text underline decoration-border underline-offset-4 hover:decoration-current">{j.perusahaan.nama}</a></>}
     </p>
     <p class="mt-1 text-xs text-muted">
-      <a href={j.sumber} rel="noopener nofollow" target="_blank" class="underline underline-offset-2">Sumber jadwal</a>
+      <a href={j.sumber} rel="noopener nofollow" target="_blank" class="underline underline-offset-2">{t(locale).sumberJadwal}</a>
     </p>
   </div>
 </li>

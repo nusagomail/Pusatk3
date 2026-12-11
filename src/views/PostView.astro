@@ -3,53 +3,62 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Toc from '../components/Toc.astro';
-import { tanggalArtikel, urlArtikel, type Artikel } from '../lib/blog';
+import { localeArtikel, pasangan, tanggalArtikel, urlArtikel, type Artikel } from '../lib/blog';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { kota } from '../data/kota';
-import { kategori } from '../data/kategori';
+import { kategori, labelKategori } from '../data/kategori';
 import { peraturan } from '../lib/peraturan';
 import { pesanKoreksi, waLink } from '../data/situs';
+import { jasaPath, kotaPath, pagePath } from '../i18n/routes';
+import { t } from '../i18n/ui';
 
 interface Props { entry: Artikel }
 const { entry } = Astro.props;
 const { data } = entry;
+const locale = localeArtikel(entry);
+const en = locale === 'en';
 const { Content, headings } = await render(entry);
 const path = urlArtikel(entry);
 const site = getSiteUrl();
+const lainnya = await pasangan(entry);
+const alternates = lainnya ? { [locale]: path, [localeArtikel(lainnya)]: urlArtikel(lainnya) } : {};
 const crumbs = [
-  { name: 'Beranda', path: '/' },
-  { name: 'Blog', path: '/blog/' },
+  { name: t(locale).beranda, path: pagePath('home', locale) },
+  { name: 'Blog', path: pagePath('blog', locale) },
   { name: data.judul, path },
 ];
-const jasaAnchor: Record<string, string> = { pelatihan: '/pelatihan/', 'riksa-uji': '/jasa/#riksa-uji', 'audit-smk3': '/jasa/#audit-smk3', konsultasi: '/jasa/#konsultasi' };
 const bacaJuga = [
-  ...data.terkait.layanan.map((s) => ({ href: jasaAnchor[s], teks: kategori(s)?.label ?? s })),
-  ...data.terkait.kota.map((s) => ({ href: `/kota/${s}/`, teks: `Pelatihan dan jasa K3 di ${kota(s)?.nama ?? s}` })),
+  ...data.terkait.layanan.map((s) => ({ href: jasaPath(s, locale), teks: kategori(s) ? labelKategori(kategori(s)!, locale) : s })),
+  ...data.terkait.kota.map((s) => ({ href: kotaPath(s, locale), teks: `${en ? 'K3 training and services in' : 'Pelatihan dan jasa K3 di'} ${kota(s)?.nama ?? s}` })),
   ...data.terkait.peraturan.map((id) => {
     const p = peraturan(id);
-    return { href: `/peraturan/#${id}`, teks: p ? `${p.singkat} tentang ${p.tentang}` : id };
+    return { href: `${pagePath('regulations', locale)}#${id}`, teks: p ? (en ? p.singkat : `${p.singkat} tentang ${p.tentang}`) : id };
   }),
 ];
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
+const copy = en
+  ? { oleh: 'By', tim: 'the Pusat K3 team', terbit: 'Published', diperbarui: 'Updated', bacaJuga: 'Read also', salah: 'Spotted a mistake in this article?', kirim: 'Send a correction via WhatsApp', topik: 'Article correction' }
+  : { oleh: 'Oleh', tim: 'Tim Pusat K3', terbit: 'Terbit', diperbarui: 'Diperbarui', bacaJuga: 'Baca juga', salah: 'Ada yang keliru di artikel ini?', kirim: 'Kirim koreksi lewat WhatsApp', topik: 'Koreksi artikel' };
 ---
 <BaseLayout
   title={data.judulSeo ?? `${data.judul} | Pusat K3`}
   description={data.deskripsi}
   path={path}
   type="article"
+  alternates={alternates}
   jsonld={[
-    blogPostingJsonLd(site, { judul: data.judul, deskripsi: data.deskripsi, path, terbit: data.terbit, diperbarui: data.diperbarui, kataKunci: data.kataKunci }),
+    blogPostingJsonLd(site, { judul: data.judul, deskripsi: data.deskripsi, path, terbit: data.terbit, diperbarui: data.diperbarui, kataKunci: data.kataKunci }, locale),
     breadcrumbJsonLd(site, crumbs),
   ]}
 >
   <article>
     <PageHeader crumbs={crumbs} title={data.judul}>
-      <p class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-di-hijau-2">
-        <span>Oleh <span class="font-semibold text-di-hijau">Tim Pusat K3</span></span>
-        <span>Terbit <time datetime={data.terbit.toISOString()} class="font-semibold text-di-hijau">{tanggalArtikel(data.terbit)}</time></span>
-        {data.diperbarui && <span>Diperbarui <time datetime={data.diperbarui.toISOString()} class="font-semibold text-di-hijau">{tanggalArtikel(data.diperbarui)}</time></span>}
-      </p>
+      <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-di-hijau-2">
+        <span>{copy.oleh} <span class="font-semibold text-di-hijau">{copy.tim}</span></span>
+        <span>{copy.terbit} <time datetime={data.terbit.toISOString()} class="font-semibold text-di-hijau">{tanggalArtikel(data.terbit, locale)}</time></span>
+        {data.diperbarui && <span>{copy.diperbarui} <time datetime={data.diperbarui.toISOString()} class="font-semibold text-di-hijau">{tanggalArtikel(data.diperbarui, locale)}</time></span>}
+      </div>
     </PageHeader>
     <div class="container-site grid gap-10 py-10 sm:py-14 lg:grid-cols-[1fr_17rem] lg:gap-14">
       <div class="prose-k3 min-w-0"><Content /></div>
@@ -59,14 +68,14 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
   <div class="container-site grid gap-8 pb-14">
     {bacaJuga.length > 0 && (
       <section aria-labelledby="baca-juga" class="max-w-3xl">
-        <h2 id="baca-juga" class="text-xl font-extrabold">Baca juga</h2>
+        <h2 id="baca-juga" class="text-xl font-extrabold">{copy.bacaJuga}</h2>
         <ul class="mt-3 grid gap-2">
           {bacaJuga.map((b) => <li><a class="tautan" href={b.href}>{b.teks}</a></li>)}
         </ul>
       </section>
     )}
     <p class="max-w-3xl text-sm text-muted">
-      Ada yang keliru di artikel ini? <a class="tautan" href={waLink(pesanKoreksi(`Koreksi artikel: ${data.judul}`, new URL(path, site).href))} target="_blank" rel="noopener">Kirim koreksi lewat WhatsApp</a>.
+      {copy.salah} <a class="tautan" href={waLink(pesanKoreksi(`${copy.topik}: ${data.judul}`, new URL(path, site).href, locale))} target="_blank" rel="noopener">{copy.kirim}</a>.
     </p>
   </div>
 </BaseLayout>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { MENU, situs, waLink } from '../../src/data/situs';
+import { MENU, pesanKoreksi, situs, waLink } from '../../src/data/situs';
 
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
@@ -23,7 +23,15 @@ describe('situs', () => {
     expect(lain).toEqual([]);
   });
 
-  it('menu memakai alamat dengan garis miring di akhir', () => {
-    for (const m of MENU) expect(m.href).toMatch(/^\/([a-z-]+\/)*$/);
+  it('menu memakai alamat dengan garis miring di akhir, dalam dua bahasa', () => {
+    for (const l of ['id', 'en'] as const) {
+      for (const m of MENU(l)) expect(m.href).toMatch(/^\/([a-z-]+\/)*$/);
+    }
+    expect(MENU('en').every((m) => m.href.startsWith('/en/'))).toBe(true);
+  });
+
+  it('pesan koreksi dalam bahasa halaman', () => {
+    expect(pesanKoreksi('Data', 'https://pusatk3.id/')).toMatch(/^Halo Pusat K3/);
+    expect(pesanKoreksi('Data', 'https://pusatk3.id/en/', 'en')).toMatch(/^Hello Pusat K3/);
   });
 });

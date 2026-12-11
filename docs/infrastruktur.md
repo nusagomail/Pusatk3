@@ -70,7 +70,7 @@ pratinjau terpisah). Setelah diubah, jalankan ulang build terakhir (Retry deploy
 
 ## Khusus repo ini
 
-- Bahasa Indonesia saja (tanpa `/en/`), dengan blog.
+- Dwibahasa: Indonesia (`/`) dan Inggris (`/en/`), dengan blog di kedua bahasa.
 - Data direktori (perusahaan dan jadwal) disimpan di repo (`data/perusahaan/`), bukan di database. Jadwal yang sudah
   lewat tidak dibuat saat build, dan skrip kecil di halaman menyembunyikannya setelah situs tayang, jadi tidak perlu
   build ulang terjadwal.

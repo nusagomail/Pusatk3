@@ -1,7 +1,7 @@
 # pusatk3.id: aturan kerja untuk Claude Code
 
 Direktori K3 yang netral: perusahaan pelatihan K3, riksa uji, audit SMK3, dan konsultan K3 di kota-kota besar
-Indonesia, jadwal pelatihan, peraturan K3 dari JDIH, dan blog. Hanya bahasa Indonesia. Pengunjung menghubungi
+Indonesia, jadwal pelatihan, peraturan K3 dari JDIH, dan blog. Dwibahasa: Indonesia (`/`) dan Inggris (`/en/`). Pengunjung menghubungi
 perusahaan langsung; koreksi data lewat WhatsApp. Astro 7 statis + Tailwind 4 + MDX, di-hosting sebagai static assets
 di Cloudflare Workers (`wrangler.jsonc`). Kerangkanya sama dengan repo Coverbanserep, Multitangki, Samatva, dan
 Urusizin; pola peraturan meniru Urusizin.
@@ -27,8 +27,14 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 - Desain: hijau K3 dan kuning rambu, kesan profesional. Kepala halaman hijau dengan garis rambu (`.strip-rambu`), isi
   terang dengan kartu bersih. Logo: tulisan "Pusat" + label kuning "K3" berbingkai rambu (`Logo.astro`, `LabelK3.astro`).
 - Blog wajib ada (artikel K3 dari teks peraturan, dengan pasal).
+- Dua bahasa untuk seluruh situs, termasuk blog: klien bisa perusahaan PMA, bukan hanya PMDN. Bahasa Indonesia tetap
+  utama (`/`, `x-default`); bahasa Inggris di `/en/` dengan alamat Inggris (`/en/training/`, `/en/companies/<slug>/`).
 
 ## Aturan yang paling sering dilanggar
+
+- **Dua bahasa selalu bersamaan.** Setiap perubahan teks halaman, label, kategori, catatan peraturan, deskripsi
+  perusahaan, atau artikel dilakukan di ID dan EN. Data sumber (nama pelatihan, judul jadwal, alamat, judul resmi
+  peraturan) tidak diterjemahkan: tampil apa adanya dengan `lang="id"` dan `data-sumber`.
 
 - **Data perusahaan hanya yang tertulis di sumbernya.** Setiap berkas `data/perusahaan/<slug>.json` punya `sumber`
   (https) dan `dicek` (tanggal dibuka, maksimal 365 hari). Jadwal hanya yang tanggalnya eksplisit di situs perusahaan.
@@ -39,8 +45,8 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 - **Nomor WhatsApp Pusat K3 hanya di `src/data/situs.ts`.** Nomor perusahaan hanya di berkas datanya; tidak ikut ke
   `llms.txt`.
 - **Peraturan** dari JDIH lewat skrip, bukan diketik tangan (lihat "Peraturan").
-- **Kata kunci utama** tiap halaman (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description, dan
-  paragraf pembuka.
+- **Kata kunci utama** tiap halaman ID dan EN (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description,
+  dan paragraf pembuka.
 - **Keamanan dan performa**: tanpa atribut `style` inline, tanpa blok `<style>`, tanpa `unsafe-inline` (CSP dihasilkan
   `integrations/headers.ts`); JavaScript < 15 KB gzip per halaman; tanpa embed peta atau iframe.
 
@@ -66,8 +72,8 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 
 ## Peraturan
 
-- Daftar kurasi `data/peraturan-daftar.json` (id, `peran`: dasar/pjk3/teknis, `catatan`, `url` JDIH Kemnaker bila
-  ada). Data resmi diambil `python3 scripts/ambil_peraturan.py` ke `data/peraturan.json`: JDIH Setneg lewat API untuk
+- Daftar kurasi `data/peraturan-daftar.json` (id, `peran`: dasar/pjk3/teknis, `catatan`, `catatanEn`, `url` JDIH
+  Kemnaker bila ada). Data resmi diambil `python3 scripts/ambil_peraturan.py` ke `data/peraturan.json`: JDIH Setneg lewat API untuk
   entri tanpa `url`, JDIH Kemnaker (halaman detail) untuk entri dengan `url`. Judul harus memuat nomor dan tahun yang
   sama; status ditampilkan apa adanya.
 - Relasi diubah/dicabut di JDIH Kemnaker dimuat JavaScript, jadi tidak diambil. `catatan` hanya menyebut kaitan yang
@@ -85,15 +91,29 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
   dan menampilkan gambar lengkap. `src/scripts/ilustrasi-diam.ts` menjeda gerak di luar layar (`data-diam`). Ikon kategori
   (`Ikon.astro`) diam. Dijaga `tests/unit/ilustrasi.test.ts` dan `tests/e2e/ilustrasi.spec.ts`.
 
+## Dua bahasa
+
+- Alamat pasangan ID/EN hanya dari `src/i18n/routes.ts` (`pagePath`, `kotaPath`, `perusahaanPath`, `blogPath`,
+  `jasaPath`, `pasanganAlamat` untuk sitemap). Label UI bersama di `src/i18n/id.ts` dan `en.ts` (kunci sama, dijaga
+  `tests/unit/routes.test.ts`). Teks halaman di objek `copy` (`id`, `en`) di setiap view; komponen membaca bahasa dari
+  alamat halaman (`localeDari`).
+- Setiap halaman mengirim `alternates` ke `BaseLayout`: hreflang `id`, `en`, `x-default` (= ID) dan tombol bahasa di header.
+  Satu `404.html` untuk kedua bahasa.
+- Artikel: `src/content/blog/id/<slug>.mdx` dan `src/content/blog/en/<slug>.mdx`, saling menunjuk lewat `terjemahan`
+  dengan `terkait` yang sama (dijaga `tests/unit/blog.test.ts`). RSS `/rss.xml` dan `/en/rss.xml`; llms `/llms.txt` dan
+  `/en/llms.txt`.
+- `tests/dist/i18n.test.ts` menolak label Indonesia (Beranda, dicek, Jadwal, ...) di halaman `/en/` di luar data sumber.
+
 ## Peta kode
 
 | Ingin mengubah | File |
 |---|---|
-| Teks halaman (beranda, pelatihan, jasa, kota, perusahaan, tentang, kontak, privasi, 404) | `src/views/*View.astro` |
+| Teks halaman ID dan EN (beranda, pelatihan, jasa, kota, perusahaan, peraturan, tentang, kontak, privasi, 404) | `src/views/*View.astro` (objek `copy`) |
+| Alamat ID/EN, label UI bersama | `src/i18n/routes.ts`, `src/i18n/{ui,id,en}.ts` |
 | Data perusahaan dan jadwal | `data/perusahaan/*.json`, `src/lib/perusahaan.ts` |
-| Kategori layanan, kota | `src/data/kategori.ts`, `src/data/kota.ts` |
-| Peraturan | `data/peraturan-daftar.json`, `scripts/ambil_peraturan.py`, `src/lib/peraturan.ts`, `src/pages/peraturan/` |
-| Artikel blog | `src/content/blog/*.mdx`, `src/lib/blog.ts`, `src/views/{BlogIndexView,PostView}.astro` |
+| Kategori layanan (label ID/EN), kota | `src/data/kategori.ts`, `src/data/kota.ts` |
+| Peraturan | `data/peraturan-daftar.json`, `scripts/ambil_peraturan.py`, `src/lib/peraturan.ts`, `src/views/PeraturanView.astro` |
+| Artikel blog | `src/content/blog/{id,en}/*.mdx`, `src/lib/blog.ts`, `src/views/{BlogIndexView,PostView}.astro` |
 | Kata kunci per halaman | `src/data/kata-kunci.ts` |
 | Nama situs, WhatsApp, menu | `src/data/situs.ts` |
 | SEO, JSON-LD, sitemap, llms.txt, robots, RSS | `src/components/Seo.astro`, `src/lib/{jsonld,llms,robots,rss}.ts` |
@@ -101,7 +121,7 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 | Logo, favicon | `src/components/{Logo,LabelK3}.astro`, `public/favicon.svg` |
 | Ilustrasi bergerak dan ikon kategori | `src/components/ilustrasi/` (`Ilustrasi.astro`, `Ikon.astro`, `adegan.ts`), kelas `g-*` di `global.css` |
 
-`src/pages/` hanya pembungkus tipis yang memanggil view.
+`src/pages/` hanya pembungkus tipis yang memanggil view dengan `locale` (`src/pages/en/` untuk bahasa Inggris).
 
 ## Perintah
 
@@ -118,7 +138,7 @@ Sebelum menyatakan pekerjaan selesai, jalankan skill `cek-situs`. Jangan bilang 
 ## Skill proyek
 
 - `ubah-data`: menambah, memperbarui, atau menghapus perusahaan dan jadwal pelatihan.
-- `tulis-artikel`: menulis artikel blog dari teks peraturan.
+- `tulis-artikel`: menulis artikel blog dari teks peraturan (ID dan EN).
 - `cek-situs`: verifikasi wajib sebelum commit.
 
 ## Infrastruktur

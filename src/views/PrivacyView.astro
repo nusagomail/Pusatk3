@@ -3,28 +3,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
+import { alternatesOf, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-const path = '/kebijakan-privasi/';
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kebijakan Privasi', path }];
-const bagian = [
-  { judul: 'Tanpa akun dan formulir', teks: 'Pusat K3 tidak punya akun, formulir, atau pendaftaran. Situs ini tidak mengumpulkan data pribadi pengunjung.' },
-  { judul: 'Cookie dan penyimpanan lokal', teks: 'Situs ini tidak memasang cookie. Pilihan mode terang atau gelap hanya disimpan di penyimpanan lokal peramban Anda dan tidak dikirim ke kami.' },
-  { judul: 'WhatsApp', teks: 'Bila Anda mengirim koreksi atau usul lewat WhatsApp, percakapan berlangsung di layanan pihak ketiga dan mengikuti kebijakan privasinya. Isi pesan hanya dipakai untuk memperbaiki data situs.' },
-  { judul: 'Data perusahaan', teks: 'Direktori hanya memuat data usaha yang diumumkan perusahaan sendiri secara publik, misalnya di situs webnya, dengan tautan ke sumbernya. Tidak ada data pribadi perorangan. Perusahaan bisa meminta datanya diubah atau dihapus lewat halaman Kontak.' },
-  { judul: 'Tautan ke situs lain', teks: 'Tautan ke situs perusahaan, JDIH, dan layanan lain membawa Anda ke situs yang dikelola pihak lain, dengan kebijakan privasinya masing-masing.' },
-];
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const copy = {
+  id: {
+    title: 'Kebijakan Privasi | Pusat K3',
+    description: 'Kebijakan privasi Pusat K3: tanpa akun, formulir, atau cookie; data perusahaan hanya dari sumber publik; koreksi dan hapus data lewat WhatsApp.',
+    h1: 'Kebijakan Privasi',
+    lead: 'Pusat K3 tidak mengumpulkan data pribadi pengunjung. Halaman ini menjelaskan apa saja yang diproses.',
+    bagian: [
+      ['Tanpa akun dan formulir', 'Pusat K3 tidak punya akun, formulir, atau pendaftaran. Situs ini tidak mengumpulkan data pribadi pengunjung.'],
+      ['Cookie dan penyimpanan lokal', 'Situs ini tidak memasang cookie. Pilihan mode terang atau gelap hanya disimpan di penyimpanan lokal peramban Anda dan tidak dikirim ke kami.'],
+      ['WhatsApp', 'Bila Anda mengirim koreksi atau usul lewat WhatsApp, percakapan berlangsung di layanan pihak ketiga dan mengikuti kebijakan privasinya. Isi pesan hanya dipakai untuk memperbaiki data situs.'],
+      ['Data perusahaan', 'Direktori hanya memuat data usaha yang diumumkan perusahaan sendiri secara publik, misalnya di situs webnya, dengan tautan ke sumbernya. Tidak ada data pribadi perorangan. Perusahaan bisa meminta datanya diubah atau dihapus lewat halaman Kontak.'],
+      ['Tautan ke situs lain', 'Tautan ke situs perusahaan, JDIH, dan layanan lain membawa Anda ke situs yang dikelola pihak lain, dengan kebijakan privasinya masing-masing.'],
+    ],
+    diperbarui: 'Terakhir diperbarui: 11 Desember 2026.',
+  },
+  en: {
+    title: 'Privacy Policy | Pusat K3',
+    description: 'Pusat K3 privacy policy: no accounts, forms, or cookies; company data only from public sources; data corrections and removal via WhatsApp.',
+    h1: 'Privacy Policy',
+    lead: 'Pusat K3 does not collect visitors’ personal data. This page explains what is processed.',
+    bagian: [
+      ['No accounts or forms', 'Pusat K3 has no accounts, forms, or registration. This site does not collect visitors’ personal data.'],
+      ['Cookies and local storage', 'This site does not set cookies. Your light or dark mode choice is only stored in your browser’s local storage and is not sent to us.'],
+      ['WhatsApp', 'If you send a correction or suggestion via WhatsApp, the conversation takes place on a third-party service and is subject to its privacy policy. Message contents are only used to correct the site’s data.'],
+      ['Company data', 'The directory only contains business information that companies publish themselves, for example on their websites, with links to the source. There is no personal data about individuals. Companies can ask for their data to be changed or removed through the Contact page.'],
+      ['Links to other sites', 'Links to company websites, JDIH, and other services take you to sites run by others, each with its own privacy policy.'],
+    ],
+    diperbarui: 'Last updated: 11 December 2026.',
+  },
+}[locale];
+const path = pagePath('privacy', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.h1, path }];
 ---
-<BaseLayout
-  title="Kebijakan Privasi | Pusat K3"
-  description="Kebijakan privasi Pusat K3: tanpa akun, formulir, atau cookie; data perusahaan hanya dari sumber publik; koreksi dan hapus data lewat WhatsApp."
-  path={path}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
->
-  <PageHeader crumbs={crumbs} title="Kebijakan Privasi" lead="Pusat K3 tidak mengumpulkan data pribadi pengunjung. Halaman ini menjelaskan apa saja yang diproses." />
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('privacy')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site py-12">
     <div class="prose-k3">
-      {bagian.map((b) => (<><h2>{b.judul}</h2><p>{b.teks}</p></>))}
-      <p class="text-sm">Terakhir diperbarui: 11 Desember 2026.</p>
+      {copy.bagian.map(([judul, teks]) => (<><h2>{judul}</h2><p>{teks}</p></>))}
+      <p class="text-sm">{copy.diperbarui}</p>
     </div>
   </section>
 </BaseLayout>

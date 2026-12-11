@@ -33,6 +33,7 @@ ditulis. Fakta baru dari pemilik ditambahkan di sini dengan tanggalnya.
 
 ## Gaya bahasa
 
-- Bahasa Indonesia, sapaan "Anda", kalimat pendek.
+- Bahasa Indonesia, sapaan "Anda", kalimat pendek. Versi Inggris (`/en/`) memakai bahasa Inggris sederhana dengan
+  istilah K3 yang sama; "K3" dijelaskan sekali sebagai istilah Indonesia untuk keselamatan dan kesehatan kerja.
 - Istilah K3 dipertahankan: K3, SMK3, PJK3, riksa uji, Ahli K3 Umum, HSE, HRD, safety, operator, juru las, forklift.
 - "Riksa uji" ditulis kecil kecuali di awal kalimat.

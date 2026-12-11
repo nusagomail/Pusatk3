@@ -1,13 +1,16 @@
 ---
 import { KOTA } from '../data/kota';
+import { kotaPath } from '../i18n/routes';
+import { localeDari, t } from '../i18n/ui';
 interface Props { aktif?: string; jumlah?: Record<string, number> }
 const { aktif, jumlah } = Astro.props;
+const locale = localeDari(Astro.url.pathname);
 ---
-<ul class="flex flex-wrap gap-2" aria-label="Pilih kota">
+<ul class="flex flex-wrap gap-2" aria-label={t(locale).pilihKota}>
   {KOTA.map((k) => (
     <li>
       <a
-        href={`/kota/${k.slug}/`}
+        href={kotaPath(k.slug, locale)}
         aria-current={aktif === k.slug ? 'page' : undefined}
         class:list={[
           'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold',

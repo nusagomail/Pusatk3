@@ -34,4 +34,4 @@ npx playwright test --trace off   # end-to-end, aksesibilitas (axe), responsif
 - Perusahaan: `data/perusahaan/<slug>.json`, satu berkas per perusahaan, dengan sumber dan tanggal dicek.
 - Peraturan: `data/peraturan-daftar.json` (kurasi) lalu `python3 scripts/ambil_peraturan.py` (JDIH Kemnaker dan
   JDIH Setneg).
-- Artikel: `src/content/blog/<slug>.mdx`.
+- Artikel: `src/content/blog/id/<slug>.mdx` dan terjemahannya `src/content/blog/en/<slug>.mdx`.

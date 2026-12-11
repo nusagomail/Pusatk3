@@ -3,6 +3,7 @@
 // Logo raster diletakkan di atas latar putih bertepi agar tetap terbaca di mode gelap.
 import { inisial, type Perusahaan } from '../lib/perusahaan';
 import { ukuranLogo } from '../lib/logo';
+import { localeDari, t } from '../i18n/ui';
 
 interface Props { p: Perusahaan; ukuran?: 'kecil' | 'besar'; muat?: 'lazy' | 'eager' }
 const { p, ukuran = 'kecil', muat = 'lazy' } = Astro.props;
@@ -12,7 +13,7 @@ const dim = p.logo ? (ukuran === 'besar' ? ukuranLogo(p.logo, 112, 64) : ukuranL
 ---
 {p.logo && dim ? (
   <span class:list={[kotak, 'grid shrink-0 place-items-center overflow-hidden rounded-lg border border-border bg-white p-1.5']}>
-    <img src={`/logo/${p.logo}`} alt={`Logo ${p.nama}`} width={dim.width} height={dim.height} loading={muat} decoding="async" class="max-h-full max-w-full object-contain" />
+    <img src={`/logo/${p.logo}`} alt={t(localeDari(Astro.url.pathname)).logo(p.nama)} width={dim.width} height={dim.height} loading={muat} decoding="async" class="max-h-full max-w-full object-contain" />
   </span>
 ) : (
   <span

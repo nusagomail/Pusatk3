@@ -1,8 +1,10 @@
 ---
+import { localeDari, t } from '../i18n/ui';
 interface Props { items: { name: string; path: string }[] }
 const { items } = Astro.props;
+const T = t(localeDari(Astro.url.pathname));
 ---
-<nav aria-label="Jejak halaman" class="text-sm">
+<nav aria-label={T.jejak} class="text-sm">
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-di-hijau-2">
     {items.map((it, i) => (
       <li class="flex items-center gap-2">

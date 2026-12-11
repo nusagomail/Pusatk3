@@ -1,9 +1,11 @@
 import { situs } from '../data/situs';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath, perusahaanPath } from '../i18n/routes';
 
 const abs = (site: URL, p: string): string => new URL(p, site).href;
 
 /** Organisasi pengelola situs: hanya nama, URL, logo, dan kontak WhatsApp (tanpa alamat; situs tanpa kantor). */
-export function orgJsonLd(site: URL): object {
+export function orgJsonLd(site: URL, locale: Locale = 'id'): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -11,19 +13,19 @@ export function orgJsonLd(site: URL): object {
     name: situs.nama,
     url: abs(site, '/'),
     logo: abs(site, '/icon-512.png'),
-    description: situs.ringkas,
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `https://wa.me/${situs.waNomor}`, availableLanguage: 'id' },
+    description: t(locale).ringkasSitus,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `https://wa.me/${situs.waNomor}`, availableLanguage: ['id', 'en'] },
   };
 }
 
-export function websiteJsonLd(site: URL): object {
+export function websiteJsonLd(site: URL, locale: Locale = 'id'): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': abs(site, '/#website'),
+    '@id': abs(site, `${pagePath('home', locale)}#website`),
     name: situs.nama,
-    url: abs(site, '/'),
-    inLanguage: 'id',
+    url: abs(site, pagePath('home', locale)),
+    inLanguage: locale,
     publisher: { '@id': abs(site, '/#organization') },
   };
 }
@@ -51,12 +53,13 @@ export function itemListJsonLd(site: URL, nama: string, items: { nama: string; p
 export function perusahaanJsonLd(
   site: URL,
   p: { nama: string; slug: string; situs?: string; telepon?: string; alamat?: string; kotaNama?: string; deskripsi?: string; logo?: string },
+  locale: Locale = 'id',
 ): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: p.nama,
-    url: abs(site, `/perusahaan/${p.slug}/`),
+    url: abs(site, perusahaanPath(p.slug, locale)),
     ...(p.deskripsi ? { description: p.deskripsi } : {}),
     ...(p.logo ? { logo: abs(site, `/logo/${p.logo}`) } : {}),
     ...(p.situs ? { sameAs: [p.situs] } : {}),
@@ -70,6 +73,7 @@ export function perusahaanJsonLd(
 export function blogPostingJsonLd(
   site: URL,
   p: { judul: string; deskripsi: string; path: string; terbit: Date; diperbarui?: Date; kataKunci: string[] },
+  locale: Locale = 'id',
 ): object {
   return {
     '@context': 'https://schema.org',
@@ -81,7 +85,7 @@ export function blogPostingJsonLd(
     image: abs(site, '/og-default.png'),
     datePublished: p.terbit.toISOString(),
     dateModified: (p.diperbarui ?? p.terbit).toISOString(),
-    inLanguage: 'id',
+    inLanguage: locale,
     keywords: p.kataKunci.join(', '),
     author: { '@type': 'Organization', name: 'Tim Pusat K3' },
     publisher: { '@id': abs(site, '/#organization') },

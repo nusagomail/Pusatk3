@@ -4,29 +4,54 @@ import PageHeader from '../components/PageHeader.astro';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { pesanKoreksi, waLink } from '../data/situs';
+import { alternatesOf, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-const path = '/tentang/';
-const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Tentang', path }];
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const copy = {
+  id: {
+    title: 'Tentang Pusat K3: Direktori K3 yang Netral',
+    description: 'Pusat K3 adalah direktori K3 yang netral: perusahaan pelatihan, riksa uji, audit SMK3, dan konsultasi K3 dari sumber publik, dengan tautan sumber.',
+    crumb: 'Tentang',
+    h1: 'Tentang Pusat K3',
+    lead: 'Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 di kota-kota besar Indonesia.',
+    bagian: [
+      ['Untuk siapa', 'Untuk karyawan atau calon ahli K3 yang mencari pelatihan, dan untuk HRD atau HSE perusahaan yang mencari jasa riksa uji, audit SMK3, atau konsultan K3.'],
+      ['Netral', 'Pusat K3 tidak punya kaitan dengan perusahaan mana pun di direktori ini dan tidak menerima listing berbayar. Perusahaan diurutkan per abjad dan jadwal per tanggal. Pusat K3 tidak menjual pelatihan atau jasa; hubungi perusahaannya langsung.'],
+      ['Dari mana datanya', 'Data perusahaan dan jadwal diambil dari sumber publik, terutama situs web perusahaan itu sendiri. Setiap data ditautkan ke sumbernya dan diberi tanggal dicek. Jadwal bisa berubah sewaktu-waktu, jadi pastikan lagi ke penyelenggara sebelum mendaftar.', 'Pusat K3 tidak menyebut sebuah perusahaan "PJK3 resmi" atau "terakreditasi" kecuali ada sumber yang bisa ditunjukkan. Peraturan ditautkan ke sumber resminya.'],
+    ],
+    koreksiJudul: 'Koreksi dan hapus data',
+    koreksiTeks: 'Ada data yang keliru, perusahaan yang belum masuk, atau perusahaan Anda ingin datanya diubah atau dihapus?',
+    koreksiTopik: 'Koreksi data',
+  },
+  en: {
+    title: 'About Pusat K3: A Neutral K3 Directory',
+    description: 'Pusat K3 is a neutral K3 directory of training, inspection and testing, SMK3 audit, and K3 consulting companies from public sources, with source links.',
+    crumb: 'About',
+    h1: 'About Pusat K3',
+    lead: 'Pusat K3 is a neutral K3 directory for finding K3 training and services in major Indonesian cities. K3 is the Indonesian term for occupational safety and health.',
+    bagian: [
+      ['Who it is for', 'For employees and future K3 experts looking for training, and for HR or HSE teams looking for K3 inspection and testing, SMK3 audits, or K3 consultants, including foreign-owned (PMA) companies operating in Indonesia.'],
+      ['Neutral', 'Pusat K3 has no ties to any company in this directory and does not accept paid listings. Companies are listed alphabetically and schedules by date. Pusat K3 does not sell training or services; contact the companies directly.'],
+      ['Where the data comes from', 'Company data and schedules are taken from public sources, mainly the companies’ own websites. Every item is linked to its source and dated when it was checked. Schedules can change at any time, so confirm with the organiser before registering. Company descriptions are short summaries written by Pusat K3; source material such as training names and addresses is shown in Indonesian.', 'Pusat K3 does not describe a company as an "official PJK3" or "accredited" unless there is a source to show for it. Regulations are linked to their official sources.'],
+    ],
+    koreksiJudul: 'Correcting and removing data',
+    koreksiTeks: 'Found incorrect data or a missing company, or want your company’s data changed or removed?',
+    koreksiTopik: 'Data correction',
+  },
+}[locale];
+const path = pagePath('about', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
 const url = new URL(path, getSiteUrl()).href;
 ---
-<BaseLayout
-  title="Tentang Pusat K3: Direktori K3 yang Netral"
-  description="Pusat K3 adalah direktori K3 yang netral: perusahaan pelatihan, riksa uji, audit SMK3, dan konsultasi K3 dari sumber publik, dengan tautan sumber."
-  path={path}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
->
-  <PageHeader crumbs={crumbs} title="Tentang Pusat K3" lead="Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 di kota-kota besar Indonesia." />
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('about')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <section class="container-site py-12">
     <div class="prose-k3">
-      <h2>Untuk siapa</h2>
-      <p>Untuk karyawan atau calon ahli K3 yang mencari pelatihan, dan untuk HRD atau HSE perusahaan yang mencari jasa riksa uji, audit SMK3, atau konsultan K3.</p>
-      <h2>Netral</h2>
-      <p>Pusat K3 tidak punya kaitan dengan perusahaan mana pun di direktori ini dan tidak menerima listing berbayar. Perusahaan diurutkan per abjad dan jadwal per tanggal. Pusat K3 tidak menjual pelatihan atau jasa; hubungi perusahaannya langsung.</p>
-      <h2>Dari mana datanya</h2>
-      <p>Data perusahaan dan jadwal diambil dari sumber publik, terutama situs web perusahaan itu sendiri. Setiap data ditautkan ke sumbernya dan diberi tanggal dicek. Jadwal bisa berubah sewaktu-waktu, jadi pastikan lagi ke penyelenggara sebelum mendaftar.</p>
-      <p>Pusat K3 tidak menyebut sebuah perusahaan "PJK3 resmi" atau "terakreditasi" kecuali ada sumber yang bisa ditunjukkan. Peraturan ditautkan ke sumber resminya.</p>
-      <h2>Koreksi dan hapus data</h2>
-      <p>Ada data yang keliru, perusahaan yang belum masuk, atau perusahaan Anda ingin datanya diubah atau dihapus? <a href={waLink(pesanKoreksi('Koreksi data', url))} target="_blank" rel="noopener">Kirim lewat WhatsApp</a>.</p>
+      {copy.bagian.map(([judul, ...isi]) => (<><h2>{judul}</h2>{isi.map((p) => <p>{p}</p>)}</>))}
+      <h2>{copy.koreksiJudul}</h2>
+      <p>{copy.koreksiTeks} <a href={waLink(pesanKoreksi(copy.koreksiTopik, url, locale))} target="_blank" rel="noopener">{t(locale).kirimWa}</a>.</p>
     </div>
   </section>
 </BaseLayout>

@@ -8,9 +8,11 @@ import { KATA_KUNCI } from '../../src/data/kata-kunci';
 
 const norm = (s: string) => s.toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const cases = Object.entries(KATA_KUNCI);
-for (const f of readdirSync('src/content/blog').filter((x) => x.endsWith('.mdx'))) {
-  const fm = parse(readFileSync(`src/content/blog/${f}`, 'utf8').split('---')[1]) as { kataKunci: string[]; draft?: boolean };
-  if (!fm.draft) cases.push([`/blog/${f.replace(/\.mdx$/, '')}/`, fm.kataKunci[0]]);
+for (const locale of ['id', 'en']) {
+  for (const f of readdirSync(`src/content/blog/${locale}`).filter((x) => x.endsWith('.mdx'))) {
+    const fm = parse(readFileSync(`src/content/blog/${locale}/${f}`, 'utf8').split('---')[1]) as { kataKunci: string[]; draft?: boolean };
+    if (!fm.draft) cases.push([`${locale === 'en' ? '/en' : ''}/blog/${f.replace(/\.mdx$/, '')}/`, fm.kataKunci[0]!]);
+  }
 }
 
 /** Paragraf pertama yang cukup panjang setelah <h1>. */

@@ -1,9 +1,9 @@
 ---
 import PostView from '../../views/PostView.astro';
-import { semuaArtikel, type Artikel } from '../../lib/blog';
+import { semuaArtikel, slugArtikel, type Artikel } from '../../lib/blog';
 
 export async function getStaticPaths() {
-  return (await semuaArtikel()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return (await semuaArtikel('id')).map((entry) => ({ params: { slug: slugArtikel(entry) }, props: { entry } }));
 }
 interface Props { entry: Artikel }
 ---

@@ -1,12 +1,12 @@
 ---
-import { tanggalArtikel, urlArtikel, type Artikel } from '../lib/blog';
+import { localeArtikel, tanggalArtikel, urlArtikel, type Artikel } from '../lib/blog';
 
 interface Props { post: Artikel; headingLevel?: 'h2' | 'h3' }
 const { post, headingLevel: Heading = 'h3' } = Astro.props;
 const href = urlArtikel(post);
 ---
 <article class="flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5">
-  <time datetime={post.data.terbit.toISOString()} class="text-xs font-semibold uppercase tracking-wide text-muted">{tanggalArtikel(post.data.terbit)}</time>
+  <time datetime={post.data.terbit.toISOString()} class="text-xs font-semibold uppercase tracking-wide text-muted">{tanggalArtikel(post.data.terbit, localeArtikel(post))}</time>
   <Heading class="mt-2 text-lg font-bold leading-snug"><a href={href} class="text-hijau-teks underline decoration-transparent underline-offset-4 hover:decoration-current">{post.data.judul}</a></Heading>
   <p class="mt-2 text-sm leading-relaxed text-muted">{post.data.deskripsi}</p>
 </article>

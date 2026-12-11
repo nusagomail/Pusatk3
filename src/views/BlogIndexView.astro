@@ -3,40 +3,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PostCard from '../components/PostCard.astro';
 import Pagination from '../components/Pagination.astro';
-import { PER_HALAMAN, semuaArtikel, urlHalamanBlog } from '../lib/blog';
+import { PER_HALAMAN, semuaArtikel } from '../lib/blog';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
+import { blogIndexPath, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
 
-interface Props { page?: number }
-const { page = 1 } = Astro.props;
-const all = await semuaArtikel();
+interface Props { page?: number; locale?: Locale }
+const { page = 1, locale = 'id' } = Astro.props;
+const all = await semuaArtikel(locale);
 const last = Math.max(1, Math.ceil(all.length / PER_HALAMAN));
 const posts = all.slice((page - 1) * PER_HALAMAN, page * PER_HALAMAN);
-const path = urlHalamanBlog(page);
+const copy = {
+  id: {
+    title: page > 1 ? `Artikel K3, Halaman ${page} | Pusat K3` : 'Artikel K3: PJK3, Riksa Uji, dan Pelatihan | Pusat K3',
+    description: page > 1
+      ? `Artikel K3 dari Pusat K3, halaman ${page}: PJK3, riksa uji, pelatihan K3, dan peraturan K3 dengan bahasa sehari-hari.`
+      : 'Artikel K3 dengan bahasa sehari-hari: apa itu PJK3, bidang riksa uji, pelatihan K3, dan isi peraturan K3, lengkap dengan pasalnya.',
+    h1: 'Artikel K3',
+    lead: 'Artikel K3 dengan bahasa sehari-hari, ditulis dari teks peraturan dan selalu menyebut pasalnya.',
+    kosong: 'Belum ada artikel.',
+    rss: 'Ikuti artikel baru lewat',
+  },
+  en: {
+    title: page > 1 ? `K3 Articles, Page ${page} | Pusat K3` : 'K3 Articles: PJK3, Inspection and Testing, and Training | Pusat K3',
+    description: page > 1
+      ? `K3 articles from Pusat K3, page ${page}: PJK3, inspection and testing, K3 training, and K3 regulations in plain language.`
+      : 'K3 articles in plain language: what a PJK3 is, inspection and testing fields, K3 training, and Indonesian K3 regulations, citing the relevant articles.',
+    h1: 'K3 articles',
+    lead: 'K3 articles in plain language, written from the text of Indonesian regulations and always citing the relevant articles.',
+    kosong: 'No articles yet.',
+    rss: 'Follow new articles via',
+  },
+}[locale];
+const path = blogIndexPath(locale, page);
 const crumbs = [
-  { name: 'Beranda', path: '/' },
-  { name: 'Blog', path: '/blog/' },
-  ...(page > 1 ? [{ name: `Halaman ${page}`, path }] : []),
+  { name: t(locale).beranda, path: pagePath('home', locale) },
+  { name: 'Blog', path: pagePath('blog', locale) },
+  ...(page > 1 ? [{ name: t(locale).halamanKe(page), path }] : []),
 ];
+// Halaman lanjutan hanya berpasangan bila bahasa lain juga punya halaman itu.
+const lainAda = Math.ceil((await semuaArtikel(locale === 'id' ? 'en' : 'id')).length / PER_HALAMAN) >= page;
+const alternates = page === 1 || lainAda ? { id: blogIndexPath('id', page), en: blogIndexPath('en', page) } : {};
 ---
-<BaseLayout
-  title={page > 1 ? `Artikel K3, Halaman ${page} | Pusat K3` : 'Artikel K3: PJK3, Riksa Uji, dan Pelatihan | Pusat K3'}
-  description={page > 1
-    ? `Artikel K3 dari Pusat K3, halaman ${page}: PJK3, riksa uji, pelatihan K3, dan peraturan K3 dengan bahasa sehari-hari.`
-    : 'Artikel K3 dengan bahasa sehari-hari: apa itu PJK3, bidang riksa uji, pelatihan K3, dan isi peraturan K3, lengkap dengan pasalnya.'}
-  path={path}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
->
-  <PageHeader adegan="blog" crumbs={crumbs} title="Artikel K3" lead="Artikel K3 dengan bahasa sehari-hari, ditulis dari teks peraturan dan selalu menyebut pasalnya." />
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternates} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader adegan="blog" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
   <div class="container-site py-10 sm:py-14">
     {posts.length > 0 ? (
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => <li><PostCard post={p} headingLevel="h2" /></li>)}
       </ul>
     ) : (
-      <p class="text-muted">Belum ada artikel.</p>
+      <p class="text-muted">{copy.kosong}</p>
     )}
     <div class="mt-10"><Pagination current={page} last={last} /></div>
-    <p class="mt-10 text-sm text-muted">Ikuti artikel baru lewat <a class="tautan" href="/rss.xml">RSS</a>.</p>
+    <p class="mt-10 text-sm text-muted">{copy.rss} <a class="tautan" href={locale === 'en' ? '/en/rss.xml' : '/rss.xml'}>RSS</a>.</p>
   </div>
 </BaseLayout>

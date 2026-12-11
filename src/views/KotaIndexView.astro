@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { diKota } from '../lib/perusahaan';
+import { KOTA } from '../data/kota';
+import { alternatesOf, kotaPath, pagePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props { locale?: Locale }
+const { locale = 'id' } = Astro.props;
+const copy = {
+  id: {
+    title: 'Direktori K3 per Kota | Pusat K3',
+    description: 'Direktori K3 per kota: pelatihan K3, jasa riksa uji, audit SMK3, dan konsultan K3 di Jabodetabek, Surabaya, Bandung, Medan, dan kota besar lain.',
+    crumb: 'Kota',
+    h1: 'Direktori K3 per kota',
+    lead: 'Pilih kota untuk melihat jadwal pelatihan dan perusahaan K3 di wilayah itu.',
+  },
+  en: {
+    title: 'K3 Directory by City | Pusat K3',
+    description: 'K3 directory by city: K3 training, inspection and testing, SMK3 audits, and K3 consultants in Jabodetabek, Surabaya, Bandung, Medan, and other major cities.',
+    crumb: 'Cities',
+    h1: 'K3 directory by city',
+    lead: 'Choose a city to see training schedules and K3 companies in that area.',
+  },
+}[locale];
+const path = pagePath('cities', locale);
+const crumbs = [{ name: t(locale).beranda, path: pagePath('home', locale) }, { name: copy.crumb, path }];
+---
+<BaseLayout title={copy.title} description={copy.description} path={path} alternates={alternatesOf('cities')} jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}>
+  <PageHeader adegan="kota" crumbs={crumbs} title={copy.h1} lead={copy.lead} />
+  <section class="container-site py-10">
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {KOTA.map((k) => (
+        <li>
+          <a href={kotaPath(k.slug, locale)} class="block h-full rounded-[var(--radius-card)] border border-border bg-surface p-4 hover:border-hijau-teks">
+            <span class="block text-lg font-bold text-hijau-teks">{k.nama}</span>
+            <span class="mt-1 block text-sm text-muted">{k.cakupan.join(', ')}</span>
+            <span class="mt-2 block text-xs font-semibold">{t(locale).perusahaan(diKota(k.slug).length)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+import KotaView from '../../../views/KotaView.astro';
+import { KOTA } from '../../../data/kota';
+export function getStaticPaths() {
+  return KOTA.map((k) => ({ params: { kota: k.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+---
+<KotaView k={k} locale="en" />
