@@ -80,3 +80,13 @@ describe('pages', () => {
     expect(readDist('index.html')).toContain('wa.me/6285186800193?text=');
   });
 });
+
+describe('spasi sebelum tautan', () => {
+  it('tidak ada kata yang menempel langsung ke tautan (mis. "masuk?Usulkan")', () => {
+    for (const f of html()) {
+      const body = readDist(f).split('<body')[1] ?? '';
+      const nempel = body.match(/[A-Za-z0-9?!,:;]<a\s[^>]*>[^<]*/g) ?? [];
+      expect(nempel, f).toEqual([]);
+    }
+  });
+});

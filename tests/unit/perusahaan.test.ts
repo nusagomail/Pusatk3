@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { denganLayanan, diKota, jadwalMendatang, perusahaan, semuaPerusahaan, slugDari } from '../../src/lib/perusahaan';
 
 process.env.INCLUDE_FIXTURES = '1';
+const FIXTURE = ['pt-contoh-selamat', 'cv-contoh-aman', 'pt-aman-sehat-persero'];
 
 describe('slugDari', () => {
   it('membuang tanda baca dan bentuk badan usaha tetap ikut', () => {
@@ -21,8 +22,10 @@ describe('perusahaan (fixture)', () => {
   it('mencari per slug, kota, dan layanan', () => {
     expect(perusahaan('pt-contoh-selamat')?.kota).toBe('jabodetabek');
     expect(perusahaan('tidak-ada')).toBeUndefined();
-    expect(diKota('surabaya').map((p) => p.slug)).toEqual(['cv-contoh-aman', 'pt-aman-sehat-persero']);
-    expect(denganLayanan('audit-smk3').map((p) => p.slug)).toEqual(['cv-contoh-aman']);
+    // Data asli ikut dimuat; yang diperiksa hanya fixture dan urutannya.
+    const fx = (xs: { slug: string }[]) => xs.map((p) => p.slug).filter((s) => FIXTURE.includes(s));
+    expect(fx(diKota('surabaya'))).toEqual(['cv-contoh-aman', 'pt-aman-sehat-persero']);
+    expect(fx(denganLayanan('audit-smk3'))).toEqual(['cv-contoh-aman']);
   });
 
   it('jadwalMendatang membuang yang sudah selesai dan mengurutkan per tanggal mulai', () => {

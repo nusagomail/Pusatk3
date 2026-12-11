@@ -9,7 +9,7 @@ const url = new URL(path, getSiteUrl()).href;
 <div class="rounded-[var(--radius-card)] border border-dashed border-border bg-surface p-5 text-sm" data-kosong={cadangan ? '' : undefined} hidden={cadangan}>
   <p class="font-semibold">Belum ada {apa}.</p>
   <p class="mt-1 text-muted">
-    Tahu perusahaan atau jadwal yang belum masuk?
+    Tahu perusahaan atau jadwal yang belum masuk?{" "}
     <a href={waLink(pesanKoreksi(`Usul data: ${apa}`, url))} target="_blank" rel="noopener" class="tautan">Usulkan lewat WhatsApp</a>.
   </p>
 </div>

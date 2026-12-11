@@ -39,7 +39,7 @@ describe('direktori', () => {
       const f = `perusahaan/${p.slug}/index.html`;
       expect(ada(f), f).toBe(true);
       const html = readDist(f);
-      for (const s of p.sumber) expect(html, `${f} ${s}`).toContain(`href="${s}"`);
+      for (const s of p.sumber) expect(html, `${f} ${s}`).toContain(`href="${s.replace(/&/g, "&amp;")}"`);
       expect(html).toContain('Dicek');
       expect(html).not.toContain('href="undefined"');
       const org = types(f).find((d) => d['@type'] === 'Organization' && d.name === p.nama);

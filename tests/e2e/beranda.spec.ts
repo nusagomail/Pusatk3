@@ -19,9 +19,12 @@ test.describe('beranda', () => {
   });
 
   test('jadwal terdekat: paling banyak 6, urut tanggal mulai', async ({ page }) => {
+    // Jam asli: beranda memuat jadwal terdekat dari data asli saat build (fixture 2090 tidak masuk enam terdekat).
+    await page.clock.setFixedTime(new Date());
     await page.goto('/');
     const kartu = page.locator('#jadwal [data-selesai]:visible');
     const n = await kartu.count();
+    expect(n).toBe(Math.min(6, await page.locator('#jadwal [data-selesai]').count()));
     expect(n).toBeGreaterThan(0);
     expect(n).toBeLessThanOrEqual(6);
     const mulai = await kartu.evaluateAll((els) => els.map((e) => e.getAttribute('data-mulai') ?? ''));
