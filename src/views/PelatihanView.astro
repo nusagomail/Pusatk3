@@ -21,7 +21,7 @@ const site = getSiteUrl();
   path={path}
   jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, 'Penyelenggara pelatihan K3', penyelenggara.map((p) => ({ nama: p.nama, path: `/perusahaan/${p.slug}/` })))]}
 >
-  <PageHeader crumbs={crumbs} title="Pelatihan K3" lead="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar." />
+  <PageHeader adegan="pelatihan" crumbs={crumbs} title="Pelatihan K3" lead="Pelatihan K3 di kota-kota besar Indonesia: jadwal terdekat dan penyelenggaranya. Hubungi penyelenggara langsung untuk mendaftar." />
   <section class="container-site pt-8" aria-labelledby="judul-kota">
     <h2 id="judul-kota" class="mb-3 text-xs font-bold tracking-[0.14em] text-muted uppercase">Per kota</h2>
     <PilihKota />

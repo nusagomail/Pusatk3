@@ -15,7 +15,7 @@ const crumbs = [{ name: 'Beranda', path: '/' }, { name: 'Kota', path }];
   path={path}
   jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
 >
-  <PageHeader crumbs={crumbs} title="Direktori K3 per kota" lead="Pilih kota untuk melihat jadwal pelatihan dan perusahaan K3 di wilayah itu." />
+  <PageHeader adegan="kota" crumbs={crumbs} title="Direktori K3 per kota" lead="Pilih kota untuk melihat jadwal pelatihan dan perusahaan K3 di wilayah itu." />
   <section class="container-site py-10">
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {KOTA.map((k) => (

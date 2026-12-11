@@ -56,6 +56,26 @@
   --radius-card: 0.875rem;
 }
 
+/*
+ * Warna ilustrasi (src/components/ilustrasi/). Hanya untuk gambar, tidak berubah di mode gelap: ilustrasi memakai
+ * kelas palet-terang. static: selalu dikeluarkan, karena gradasi memakainya lewat var().
+ */
+@theme static {
+  --color-il-tinta: #1a1f1c;
+  --color-il-putih: #ffffff;
+  --color-il-langit: #dcefe4;
+  --color-il-hijau: #0b6b3a;
+  --color-il-hijau-muda: #9fd3b4;
+  --color-il-kuning: #ffc20e;
+  --color-il-oranye: #f08a24;
+  --color-il-kulit: #e3a77e;
+  --color-il-biru: #3f7fb8;
+  --color-il-abu: #cfd6d1;
+  --color-il-abu-tua: #8a968f;
+  --color-il-tanah: #f1e8d4;
+  --color-il-tanah-tua: #d8c9a6;
+}
+
 :root {
   color-scheme: light dark;
 }
@@ -268,6 +288,61 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Ilustrasi tampil diam dan utuh (keadaan dasar setiap elemen adalah gambar lengkap). */
+  .ilus,
+  .ilus * {
+    animation: none !important;
+  }
+}
+
+/*
+ * Ilustrasi bergerak. Hanya transform, opacity, dan stroke-dashoffset. Keadaan dasar = gambar utuh.
+ * Elemen bergerak tidak punya atribut transform (dibungkus <g>). [data-diam]: di luar layar, gerak dijeda.
+ */
+@layer components {
+  :where(.ilus [class*='g-']) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .ilus[data-diam] * {
+    animation-play-state: paused !important;
+  }
+
+  .ilus .tunda-1 { animation-delay: -1.2s; }
+  .ilus .tunda-2 { animation-delay: -2.4s; }
+  .ilus .urut-1 { animation-delay: 0.5s; }
+  .ilus .urut-2 { animation-delay: 1s; }
+
+  .g-awan { animation: il-awan 9s ease-in-out infinite alternate; }
+  .g-denyut { animation: il-denyut 3s ease-in-out infinite; }
+  .g-kedip { animation: il-kedip 1.6s ease-in-out infinite; }
+  .g-ayun { transform-origin: top center; animation: il-ayun 3.2s ease-in-out infinite; }
+  .g-angguk { transform-origin: bottom center; animation: il-angguk 4s ease-in-out infinite; }
+  .g-apung { animation: il-apung 4s ease-in-out infinite; }
+  .g-pin { transform-origin: bottom center; animation: il-pin 2.4s cubic-bezier(.3, 0, .4, 1) infinite; }
+  .g-bayang { animation: il-bayang 2.4s cubic-bezier(.3, 0, .4, 1) infinite; }
+  .g-jarum { transform-origin: left bottom; animation: il-jarum 2.8s ease-in-out infinite; }
+  .g-lup { animation: il-lup 5s ease-in-out infinite; }
+  .g-cap { animation: il-cap 5s ease-out infinite; }
+  .g-halaman { transform-origin: left center; animation: il-halaman 4.5s ease-in-out infinite; }
+  .g-tulis { stroke-dasharray: 1; animation: il-tulis 5s ease-out infinite; }
+  .g-centang { stroke-dasharray: 1; animation: il-tulis 5s ease-out 0.6s infinite; }
+
+  @keyframes il-awan { to { transform: translateX(18px); } }
+  @keyframes il-denyut { 50% { transform: scale(1.08); opacity: .85; } }
+  @keyframes il-kedip { 50% { opacity: .45; } }
+  @keyframes il-ayun { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  @keyframes il-angguk { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-2deg); } }
+  @keyframes il-apung { 50% { transform: translateY(-8px); } }
+  @keyframes il-pin { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-12px); } 60% { transform: translateY(0) scaleY(.94); } }
+  @keyframes il-bayang { 45% { transform: scale(.6); opacity: .5; } }
+  @keyframes il-jarum { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(10deg); } 60% { transform: rotate(4deg); } }
+  @keyframes il-lup { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-14px, -6px); } 66% { transform: translate(-4px, 8px); } }
+  @keyframes il-cap { 0%, 10% { transform: scale(0); opacity: 0; } 20% { transform: scale(1.15); opacity: 1; } 26%, 100% { transform: scale(1); } }
+  @keyframes il-halaman { 0%, 20% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 70%, 100% { transform: scaleX(1); } }
+  @keyframes il-tulis { 0%, 8% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
 }
 
 @layer components {

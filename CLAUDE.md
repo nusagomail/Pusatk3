@@ -74,6 +74,17 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
   pasti (judul) atau pasal yang sudah dibaca dari teks resminya.
 - PDF tidak di-hosting; tautan selalu ke halaman detail JDIH.
 
+## Ilustrasi
+
+- Gambar bergerak (permintaan pemilik, 2026-12-11): ilustrasi SVG inline buatan sendiri, tanpa berkas gambar atau foto stok,
+  di hero beranda dan kepala halaman pelatihan, jasa, kota, peraturan, dan blog (`PageHeader` prop `adegan`). Satu gaya:
+  garis tinta, isian lembut, panggung bergaris rambu kuning-hitam. Warna hanya token `il-*` di `global.css` (tetap terang di
+  mode gelap, kelas `palet-terang`). Ilustrasi dan ikon selalu `aria-hidden`.
+- Gerak lewat kelas `g-*` di `global.css` (hanya transform, opacity, `stroke-dashoffset`). Elemen bergerak tidak boleh punya
+  atribut `transform` (bungkus dengan `<g>`). Keadaan dasar selalu gambar utuh: `prefers-reduced-motion` mematikan gerak
+  dan menampilkan gambar lengkap. `src/scripts/ilustrasi-diam.ts` menjeda gerak di luar layar (`data-diam`). Ikon kategori
+  (`Ikon.astro`) diam. Dijaga `tests/unit/ilustrasi.test.ts` dan `tests/e2e/ilustrasi.spec.ts`.
+
 ## Peta kode
 
 | Ingin mengubah | File |
@@ -88,6 +99,7 @@ dicatat di file ini; fakta tentang situs di `docs/fakta-bisnis.md`.
 | SEO, JSON-LD, sitemap, llms.txt, robots, RSS | `src/components/Seo.astro`, `src/lib/{jsonld,llms,robots,rss}.ts` |
 | Warna dan gaya | `src/styles/global.css` (token `--color-*`, mode terang/gelap) |
 | Logo, favicon | `src/components/{Logo,LabelK3}.astro`, `public/favicon.svg` |
+| Ilustrasi bergerak dan ikon kategori | `src/components/ilustrasi/` (`Ilustrasi.astro`, `Ikon.astro`, `adegan.ts`), kelas `g-*` di `global.css` |
 
 `src/pages/` hanya pembungkus tipis yang memanggil view.
 

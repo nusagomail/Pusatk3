@@ -10,6 +10,8 @@ import { hariIniJakarta, jadwalMendatang, semuaPerusahaan } from '../lib/perusah
 import { KATEGORI } from '../data/kategori';
 import { KOTA } from '../data/kota';
 import PostCard from '../components/PostCard.astro';
+import Ilustrasi from '../components/ilustrasi/Ilustrasi.astro';
+import Ikon from '../components/ilustrasi/Ikon.astro';
 import { semuaArtikel } from '../lib/blog';
 
 const semua = semuaPerusahaan();
@@ -28,7 +30,8 @@ const artikel = (await semuaArtikel()).slice(0, 3);
   jsonld={[websiteJsonLd(getSiteUrl())]}
 >
   <section class="bg-hijau text-di-hijau">
-    <div class="container-site pt-10 pb-8 sm:pt-16 sm:pb-12">
+    <div class="container-site grid items-center gap-6 pt-10 pb-8 sm:pt-16 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div class="min-w-0">
       <h1 class="max-w-3xl text-[1.75rem] leading-tight font-extrabold sm:text-5xl">Cari pelatihan dan jasa K3 terdekat</h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-di-hijau-2 sm:text-lg">
         Pusat K3 adalah direktori K3 yang netral untuk mencari pelatihan dan jasa K3 (riksa uji, audit SMK3, dan konsultan
@@ -45,6 +48,8 @@ const artikel = (await semuaArtikel()).slice(0, 3);
           </a>
         ))}
       </div>
+      </div>
+      <Ilustrasi adegan="beranda" class="mx-auto max-w-[17rem] lg:max-w-none" />
     </div>
   </section>
   <div class="strip-rambu" aria-hidden="true"></div>
@@ -68,6 +73,7 @@ const artikel = (await semuaArtikel()).slice(0, 3);
       {KATEGORI.map((k) => (
         <li>
           <a href={k.slug === 'pelatihan' ? '/pelatihan/' : `/jasa/#${k.slug}`} class="block h-full rounded-[var(--radius-card)] border border-border bg-surface p-4 hover:border-hijau-teks">
+            <Ikon kategori={k.slug} class="mb-3" />
             <span class="block font-bold text-hijau-teks">{k.label}</span>
             <span class="mt-1 block text-sm text-muted">{k.ringkas}</span>
             <span class="mt-2 block text-xs font-semibold text-text">{semua.filter((p) => p.layanan.includes(k.slug)).length} perusahaan</span>
