@@ -24,6 +24,8 @@ describe('pages', () => {
       expect(doc.querySelectorAll('h1'), `${f} h1`).toHaveLength(1);
 
       const title = doc.querySelector('title')?.text.trim() ?? '';
+      // A long title drops its ' | brand' suffix so search results do not cut it off.
+      if (title.includes(' | ')) expect(title.length, `${f} title "${title}"`).toBeLessThanOrEqual(65);
       expect(title, `${f} title`).not.toBe('');
       expect(title.length, `${f} title "${title}"`).toBeLessThanOrEqual(75);
       expect(titles.get(title), `${f} duplicate title of ${titles.get(title)}`).toBeUndefined();

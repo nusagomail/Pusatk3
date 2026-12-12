@@ -1,4 +1,5 @@
 ---
+import { judulHalaman } from '../lib/judul';
 import { getSiteUrl, isIndexable } from '../lib/site';
 import { localeDari } from '../i18n/ui';
 import type { Alternates } from '../i18n/routes';
@@ -26,22 +27,23 @@ const hreflang = !noindex && alternates.id && alternates.en
   : [];
 const OG = { id: 'id_ID', en: 'en_US' } as const;
 const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
+const judul = judulHalaman(title);
 ---
-<title>{title}</title>
+<title>{judul}</title>
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
 {hreflang.map(([h, href]) => <link rel="alternate" hreflang={h} href={href} />)}
 {robots && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Pusat K3" />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={judul} />
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={ogImage} />
 <meta property="og:locale" content={OG[locale]} />
 {hreflang.length > 0 && <meta property="og:locale:alternate" content={OG[locale === 'id' ? 'en' : 'id']} />}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
+<meta name="twitter:title" content={judul} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 {ld.map((j) => <script type="application/ld+json" set:html={j} />)}
