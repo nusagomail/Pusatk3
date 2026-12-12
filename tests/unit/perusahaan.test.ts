@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { denganLayanan, diKota, jadwalMendatang, inisial, perusahaan, semuaPerusahaan, slugDari } from '../../src/lib/perusahaan';
+import { alamatWilayahKosong, denganLayanan, diKota, jadwalMendatang, inisial, perusahaan, semuaPerusahaan, slugDari, wilayahKosong, type Perusahaan } from '../../src/lib/perusahaan';
 
 process.env.INCLUDE_FIXTURES = '1';
 const FIXTURE = ['pt-contoh-selamat', 'cv-contoh-aman', 'pt-aman-sehat-persero'];
@@ -61,5 +61,30 @@ describe('wilayahTempat', () => {
     expect(wilayahTempat('Daring')).toBeUndefined();
     expect(wilayahTempat('Yogyakarta')).toBeUndefined();
     expect(wilayahTempat('Bandungan')).toBeUndefined();
+  });
+});
+
+describe('wilayahKosong', () => {
+  const p = (o: Partial<Perusahaan>): Perusahaan => ({
+    slug: 'x', nama: 'X', kota: 'medan', layanan: ['riksa-uji'], jadwal: [], sumber: [], dicek: '2026-12-01',
+    deskripsi: { id: 'a', en: 'b' }, deskripsiSumber: 'https://x.com', ...o,
+  }) as Perusahaan;
+  const jadwal = { judul: 'AK3U', mulai: '2026-12-20', selesai: '2026-12-31', tempat: 'Bandung', sumber: 'https://x.com', dicek: '2026-12-01' };
+  it('jasa: kosong bila tidak ada perusahaan jasa yang berkantor di wilayah itu', () => {
+    const d = [p({ kota: 'medan', layanan: ['pelatihan'] })];
+    expect(wilayahKosong('jasa', 'medan', '2026-12-12', d)).toBe(true);
+    expect(wilayahKosong('jasa', 'medan', '2026-12-12', [p({ kota: 'medan' })])).toBe(false);
+  });
+  it('pelatihan: terisi oleh penyelenggara di wilayah itu atau jadwal mendatang yang diadakan di sana', () => {
+    expect(wilayahKosong('pelatihan', 'bandung', '2026-12-12', [p({ kota: 'medan' })])).toBe(true);
+    expect(wilayahKosong('pelatihan', 'bandung', '2026-12-12', [p({ kota: 'medan', jadwal: [jadwal] })])).toBe(false);
+    expect(wilayahKosong('pelatihan', 'bandung', '2027-01-05', [p({ kota: 'medan', jadwal: [jadwal] })])).toBe(true);
+    expect(wilayahKosong('pelatihan', 'medan', '2026-12-12', [p({ kota: 'medan', layanan: ['pelatihan'] })])).toBe(false);
+  });
+  it('alamat halaman kosong mencakup ID dan EN', () => {
+    const a = alamatWilayahKosong('2026-12-12', [p({ kota: 'medan', layanan: ['pelatihan'] })]);
+    expect(a).toContain('/jasa/medan/');
+    expect(a.some((x) => x.startsWith('/en/') && x.endsWith('/medan/'))).toBe(true);
+    expect(a).not.toContain('/pelatihan/medan/');
   });
 });

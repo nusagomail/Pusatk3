@@ -146,6 +146,7 @@ Sebelum menyatakan pekerjaan selesai, jalankan skill `cek-situs`. Jangan bilang 
 
 - `ubah-data`: menambah, memperbarui, atau menghapus perusahaan dan jadwal pelatihan.
 - `tulis-artikel`: menulis artikel blog dari teks peraturan (ID dan EN).
+- `seo-geo`: pedoman SEO dan jawaban AI (judul, JSON-LD, robots, sitemap, IndexNow, cek "kenapa tidak muncul").
 - `cek-situs`: verifikasi wajib sebelum commit.
 
 ## Infrastruktur

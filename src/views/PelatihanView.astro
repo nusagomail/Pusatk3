@@ -10,7 +10,7 @@ import KartuPerusahaan from '../components/KartuPerusahaan.astro';
 import Kosong from '../components/Kosong.astro';
 import { breadcrumbJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { denganLayanan, hariIniJakarta, jadwalMendatang, wilayahTempat } from '../lib/perusahaan';
+import { denganLayanan, hariIniJakarta, jadwalMendatang, wilayahTempat, wilayahKosong } from '../lib/perusahaan';
 import type { Kota } from '../data/kota';
 import { alternatesOf, pagePath, pelatihanKotaPath, perusahaanPath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
@@ -69,6 +69,7 @@ const site = getSiteUrl();
   title={copy.title}
   description={copy.description.slice(0, 160)}
   path={path}
+  noindex={k ? wilayahKosong('pelatihan', k.slug) : false}
   alternates={alternates}
   jsonld={[breadcrumbJsonLd(site, crumbs), itemListJsonLd(site, copy.penyelenggara, penyelenggara.map((p) => ({ nama: p.nama, path: perusahaanPath(p.slug, locale) })))]}
 >

@@ -4,7 +4,10 @@ import { existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { listHtml, loadHtml, readDist } from './helpers';
+import { alamatWilayahKosong } from '../../src/lib/perusahaan';
 
+// Halaman wilayah tanpa data sengaja noindex (lihat wilayahKosong di src/lib/perusahaan.ts).
+const wilayahKosong = new Set(alamatWilayahKosong().map((p) => `${p.slice(1)}index.html`));
 const PREVIEW = 'dist-preview';
 const PROD = 'dist';
 
@@ -29,7 +32,7 @@ describe('production build', () => {
     expect(readDist('_headers', PROD)).not.toContain('X-Robots-Tag');
     for (const f of listHtml(PROD)) {
       const m = loadHtml(f, PROD).querySelector('meta[name=robots]');
-      if (f === '404.html') continue;
+      if (f === '404.html' || wilayahKosong.has(f)) continue;
       expect(m?.getAttribute('content') ?? '', f).not.toContain('noindex');
     }
   });
@@ -45,6 +48,18 @@ describe('production build', () => {
     expect(sm).toContain('<loc>https://pusatk3.id/en/</loc>');
     expect(sm).toContain('<xhtml:link rel="alternate" hreflang="en-US" href="https://pusatk3.id/en/training/"/>');
     expect(sm).toContain('<xhtml:link rel="alternate" hreflang="id-ID" href="https://pusatk3.id/pelatihan/"/>');
+  });
+  it('halaman noindex tidak masuk sitemap; halaman wilayah kosong noindex', () => {
+    const sm = readDist('sitemap-0.xml', PROD);
+    const kosong = alamatWilayahKosong();
+    for (const f of listHtml(PROD)) {
+      const rel = f.replace(/\\/g, '/');
+      const path = '/' + rel.replace(/index\.html$/, '');
+      if (rel === '404.html') continue;
+      const noindex = (loadHtml(rel, PROD).querySelector('meta[name=robots]')?.getAttribute('content') ?? '').includes('noindex');
+      expect(noindex, path).toBe(kosong.includes(path));
+      expect(sm.includes(`<loc>https://pusatk3.id${path}</loc>`), path).toBe(!noindex);
+    }
   });
   it('llms.txt dan llms-full.txt ada, tanpa nomor telepon', () => {
     for (const f of ['llms.txt', 'llms-full.txt', 'en/llms.txt', 'en/llms-full.txt']) {
