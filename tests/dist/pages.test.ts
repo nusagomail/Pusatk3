@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { listHtml, loadHtml, readDist } from './helpers';
+import { alamatWilayahKosong } from '../../src/lib/perusahaan';
+// Halaman wilayah tanpa data sengaja noindex (lihat wilayahKosong di src/lib/perusahaan.ts).
+const wilayahKosong = new Set(alamatWilayahKosong().map((p) => `${p.slice(1)}index.html`));
+
 
 const SITE = 'https://pusatk3.id';
 
@@ -38,7 +42,7 @@ describe('pages', () => {
       expect(doc.querySelector('html')?.getAttribute('lang'), `${f} lang`).toBe(f.startsWith('en/') ? 'en' : 'id');
 
       const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
-      if (f === '404.html') {
+      if (f === '404.html' || wilayahKosong.has(f)) {
         expect(doc.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain('noindex');
         expect(canonical, '404 must not declare a canonical').toBeUndefined();
       } else {

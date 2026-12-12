@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SlugKategori } from '../data/kategori';
 import { KOTA } from '../data/kota';
+import { jasaKotaPath, pelatihanKotaPath } from '../i18n/routes';
 
 export interface Jadwal {
   judul: string;
@@ -121,4 +122,26 @@ export function jadwalMendatang(hariIni: string, daftar: Perusahaan[] = semuaPer
 /** Tanggal hari ini di zona Asia/Jakarta (YYYY-MM-DD). */
 export function hariIniJakarta(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(now);
+}
+
+/**
+ * Halaman wilayah tanpa data: tidak ada perusahaan (dan, untuk pelatihan, tidak ada jadwal mendatang yang diadakan
+ * di sana). Halaman ini tetap ada untuk pengunjung, tetapi `noindex` dan tidak masuk sitemap, karena Google
+ * menggolongkan halaman templat tanpa isi sebagai konten tipis.
+ */
+export function wilayahKosong(
+  jenis: 'pelatihan' | 'jasa', kota: string, hariIni: string = hariIniJakarta(), daftar: Perusahaan[] = semuaPerusahaan(),
+): boolean {
+  if (jenis === 'jasa') return !daftar.some((p) => p.kota === kota && jasaSaja(p).length > 0);
+  const penyelenggara = daftar.some((p) => p.kota === kota && p.layanan.includes('pelatihan'));
+  const jadwal = jadwalMendatang(hariIni, daftar).some((j) => wilayahTempat(j.tempat) === kota);
+  return !penyelenggara && !jadwal;
+}
+
+/** Alamat ID dan EN semua halaman wilayah yang kosong (untuk filter sitemap). */
+export function alamatWilayahKosong(hariIni: string = hariIniJakarta(), daftar: Perusahaan[] = semuaPerusahaan()): string[] {
+  return KOTA.flatMap((k) => [
+    ...(wilayahKosong('pelatihan', k.slug, hariIni, daftar) ? [pelatihanKotaPath(k.slug, 'id'), pelatihanKotaPath(k.slug, 'en')] : []),
+    ...(wilayahKosong('jasa', k.slug, hariIni, daftar) ? [jasaKotaPath(k.slug, 'id'), jasaKotaPath(k.slug, 'en')] : []),
+  ]);
 }

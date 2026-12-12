@@ -1,10 +1,13 @@
 // Dua bahasa di build produksi: lang, hreflang yang saling menunjuk, tombol bahasa, dan teks /en/ tanpa sisa label ID.
 import { describe, expect, it } from 'vitest';
+import { alamatWilayahKosong } from '../../src/lib/perusahaan';
 import { listHtml, loadHtml } from './helpers';
 
 const SITE = 'https://pusatk3.id';
 const urlPath = (rel: string) => '/' + rel.replace(/index\.html$/, '');
-const pages = listHtml().filter((f) => f !== '404.html');
+// Halaman wilayah tanpa data sengaja noindex (lihat wilayahKosong di src/lib/perusahaan.ts).
+const wilayahKosong = new Set(alamatWilayahKosong().map((p) => `${p.slice(1)}index.html`));
+const pages = listHtml().filter((f) => f !== '404.html' && !wilayahKosong.has(f));
 const en = pages.filter((f) => f.startsWith('en/'));
 const id = pages.filter((f) => !f.startsWith('en/'));
 const relOf = (url: string) => url.replace(SITE + '/', '') + 'index.html';
